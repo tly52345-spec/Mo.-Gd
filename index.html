@@ -3,9 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>سريع موف | نقل وتغليف الأثاث الفاخر</title>
+  <title>SAREE MOVE | نقل وتغليف الأثاث الفاخر</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&family=Cinzel+Decorative:wght@700;900&family=IBM+Plex+Sans+Arabic:wght@500;600;700&display=swap" rel="stylesheet" />
   <script>
-    // كشف مبكر لنوع الجهاز قبل الرسم لتفادي وميض التخطيط
     (function () {
       var isTouch = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
       var isSmall = window.innerWidth <= 900;
@@ -17,967 +19,644 @@
   </script>
   <style>
     :root {
-      --bg: #0c0d10;
-      --surface: #ffffff;
-      --dark: #0b0b0c;
-      --dark-soft: #161618;
-      --ink: #111113;
-      --muted: #66666e;
-      --gold: #c9a24b;
-      --gold-dark: #a68030;
-      --gold-light: #f6efe0;
-      --line: #e8e5dd;
-      --radius: 22px;
+      --bg: #07131d;
+      --surface: rgba(255, 255, 255, 0.84);
+      --dark: #07111a;
+      --dark-soft: rgba(13, 27, 42, 0.86);
+      --ink: #0f172a;
+      --muted: #475569;
+      --line: rgba(255, 255, 255, 0.42);
       --mx: 50%;
       --my: 50%;
+      --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-snappy: cubic-bezier(0.2, 0.8, 0.2, 1);
+      --font-brand: "Cinzel Decorative", "Cairo", system-ui, sans-serif;
+      --font-body: "Cairo", system-ui, sans-serif;
+      --font-tx: "IBM Plex Sans Arabic", "Cairo", sans-serif;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; scroll-padding-top: 82px; }
 
     body {
-      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
-      background:
-        radial-gradient(circle at 18% 12%, rgba(201, 162, 75, 0.14), transparent 34%),
-        radial-gradient(circle at 85% 28%, rgba(201, 162, 75, 0.09), transparent 38%),
-        radial-gradient(circle at 50% 88%, rgba(201, 162, 75, 0.11), transparent 42%),
-        var(--bg);
+      font-family: var(--font-body);
+      background: #000000;
       color: var(--ink);
-      line-height: 1.55;
+      line-height: 1.6;
       font-size: 14.5px;
       overflow-x: hidden;
     }
 
-    /* إضاءة تتبع المؤشر في الصفحة */
-    body::after {
-      content: "";
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 20;
-      background: radial-gradient(
-        460px circle at var(--mx) var(--my),
-        rgba(201, 162, 75, 0.1),
-        transparent 65%
-      );
+    body.site-ready {
+      background:
+        radial-gradient(circle at 12% 16%, rgba(14, 165, 233, 0.28), transparent 42%),
+        radial-gradient(circle at 86% 20%, rgba(236, 72, 153, 0.22), transparent 40%),
+        radial-gradient(circle at 52% 58%, rgba(16, 185, 129, 0.22), transparent 46%),
+        radial-gradient(circle at 80% 90%, rgba(245, 158, 11, 0.24), transparent 44%),
+        linear-gradient(155deg, #061322 0%, #0d1b2e 45%, #161029 100%);
     }
 
-    /* ===== الواجهة السينمائية التفاعلية ===== */
+    body.intro-active #siteShell,
+    body.intro-active .floating-call-wrap,
+    body.intro-active .scroll-progress { display: none !important; }
+
+    #siteShell { opacity: 0; transition: opacity 0.9s var(--ease-editorial); }
+    body.site-ready #siteShell { opacity: 1; }
+
+    .scroll-progress {
+      position: fixed; top: 0; right: 0; height: 3px; width: 0%; z-index: 80;
+      background: linear-gradient(90deg, #06b6d4, #3b82f6, #a855f7, #ec4899, #f59e0b, #10b981);
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.65);
+      pointer-events: none;
+    }
+
+    body.site-ready::after {
+      content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 20;
+      background: radial-gradient(520px circle at var(--mx) var(--my), rgba(56, 189, 248, 0.14), transparent 68%);
+    }
+
+    /* ===== بداية السواد والسلو موشن ===== */
     #cinematic-intro {
-      position: fixed;
-      inset: 0;
-      z-index: 9999;
-      background: radial-gradient(circle at var(--mx) var(--my), #241e12 0%, #09090a 58%, #000000 100%);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.75s;
+      position: fixed; inset: 0; z-index: 9999; background: #000000;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      overflow: hidden; opacity: 1; transition: opacity 1.1s var(--ease-editorial);
     }
-    #cinematic-intro.hide {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
+    #cinematic-intro.done { display: none; }
+    #intro-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+    .abyss-smoke {
+      position: absolute; inset: -20%; pointer-events: none;
+      background:
+        radial-gradient(ellipse 65% 42% at 50% 54%, rgba(56, 189, 248, 0.08), transparent 68%),
+        radial-gradient(ellipse 80% 50% at 35% 65%, rgba(168, 85, 247, 0.07), transparent 75%);
+      filter: blur(42px); animation: smokeSlow 16s ease-in-out infinite alternate;
+      transition: opacity 1.3s ease, transform 1.5s ease;
     }
-    #intro-canvas {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-    }
+    #cinematic-intro.fade-out .abyss-smoke { opacity: 0; transform: scale(1.12); }
+
     .intro-content {
-      position: relative;
-      z-index: 2;
-      text-align: center;
-      padding: 0 24px;
-      transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
-      transition: transform 0.14s ease-out;
+      position: relative; z-index: 2; text-align: center; padding: 0 24px; direction: ltr;
+      transition: opacity 1.35s ease, transform 1.5s ease, filter 1.35s ease;
     }
-    .intro-eye {
-      width: 82px;
-      height: 42px;
-      margin: 0 auto 14px;
-      border-radius: 999px;
-      border: 1.5px solid rgba(201, 162, 75, 0.65);
-      background: rgba(201, 162, 75, 0.08);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 0 26px rgba(201, 162, 75, 0.25);
-    }
-    .intro-pupil {
-      width: 16px;
-      height: 16px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 35% 35%, #fff3cf, var(--gold) 65%, var(--gold-dark));
-      box-shadow: 0 0 14px rgba(201, 162, 75, 0.9);
-      transform: translate(var(--px, 0px), var(--py, 0px));
-      transition: transform 0.08s linear;
-    }
-    .intro-kicker {
-      color: var(--gold);
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 2px;
-      margin-bottom: 10px;
-      opacity: 0;
-      transform: translateY(12px);
-      animation: fadeUp 0.6s ease forwards 0.15s;
-    }
-    .intro-title {
-      font-size: clamp(2.3rem, 7vw, 4.4rem);
-      font-weight: 900;
-      color: #ffffff;
-      line-height: 1.1;
-      opacity: 0;
-      transform: scale(0.94);
-      animation: zoomIn 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards 0.3s;
-    }
-    .intro-title span {
-      color: var(--gold);
-      text-shadow: 0 0 28px rgba(201, 162, 75, 0.55);
-    }
-    .intro-sub {
-      color: #b4b4bc;
-      font-size: 0.95rem;
-      margin-top: 10px;
-      opacity: 0;
-      transform: translateY(12px);
-      animation: fadeUp 0.6s ease forwards 0.6s;
-    }
-    .intro-actions {
-      margin-top: 18px;
-      display: flex;
-      gap: 10px;
-      justify-content: center;
-      flex-wrap: wrap;
-      opacity: 0;
-      animation: fadeUp 0.5s ease forwards 0.75s;
-    }
-    .intro-bar {
-      width: 200px;
-      height: 2px;
-      background: rgba(255, 255, 255, 0.12);
-      border-radius: 99px;
-      margin: 18px auto 0;
-      overflow: hidden;
-    }
-    .intro-bar-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, var(--gold-dark), var(--gold), #f3e2b8);
-      animation: loadBar 2.2s cubic-bezier(0.4, 0, 0.2, 1) forwards 0.4s;
-    }
+    #cinematic-intro.fade-out .intro-content { opacity: 0; transform: scale(1.04); filter: blur(10px); }
 
-    @keyframes zoomIn { to { opacity: 1; transform: scale(1); } }
+    .intro-kicker { color: rgba(125, 211, 252, 0.68); font-size: 0.72rem; font-weight: 700; letter-spacing: 6px; text-transform: uppercase; margin-bottom: 22px; opacity: 0; animation: slowFadeIn 2.2s ease forwards 0.4s; }
+    .backlit-word-wrap { position: relative; display: inline-flex; align-items: center; justify-content: center; padding: 20px 32px; }
+    .backlit-glow {
+      position: absolute; inset: 8px -18px; border-radius: 999px;
+      background: radial-gradient(ellipse at center, rgba(56, 189, 248, 0.45) 0%, rgba(168, 85, 247, 0.22) 48%, transparent 76%);
+      filter: blur(26px); opacity: 0; transform: scale(0.84); animation: glowSlowMo 4.6s ease forwards 0.4s; pointer-events: none;
+    }
+    .intro-title { position: relative; z-index: 2; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.16em; font-family: var(--font-brand); font-size: clamp(2.2rem, 7.2vw, 4.5rem); font-weight: 900; letter-spacing: 0.16em; line-height: 1.08; }
+    .intro-title .char {
+      display: inline-block; color: #000000; -webkit-text-stroke: 1px rgba(125, 211, 252, 0.72);
+      text-shadow: 0 0 18px rgba(56, 189, 248, 0.8), 0 0 42px rgba(168, 85, 247, 0.45);
+      opacity: 0; transform: translateY(10px) scale(0.96); filter: blur(12px);
+      animation: charSlowMo 2.6s ease forwards; animation-delay: calc(0.65s + var(--i, 0) * 0.18s);
+    }
+    .intro-title .space { width: 0.45em; }
+    .intro-sub { direction: rtl; color: rgba(203, 213, 225, 0.72); font-size: 0.92rem; margin-top: 18px; opacity: 0; animation: slowFadeIn 2.2s ease forwards 2.7s; }
+    .intro-actions { margin-top: 26px; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; opacity: 0; animation: slowFadeIn 1.8s ease forwards 3.4s; }
+    .intro-bar { width: 240px; height: 1.5px; background: rgba(255, 255, 255, 0.08); border-radius: 99px; margin: 20px auto 0; overflow: hidden; }
+    .intro-bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #06b6d4, #a855f7, #ec4899); animation: loadBarSlow 6.6s linear forwards 0.4s; }
+
+    @keyframes smokeSlow { 0% { transform: translate3d(-1.5%, -1%, 0) scale(1); } 100% { transform: translate3d(1.5%, 1.2%, 0) scale(1.06); } }
+    @keyframes glowSlowMo { 0% { opacity: 0; transform: scale(0.82); } 45% { opacity: 0.95; transform: scale(1.04); } 100% { opacity: 0.72; transform: scale(1.08); } }
+    @keyframes charSlowMo { 0% { opacity: 0; transform: translateY(12px) scale(0.95); filter: blur(14px); } 65% { opacity: 0.85; filter: blur(3px); } 100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); } }
+    @keyframes slowFadeIn { to { opacity: 1; } }
+    @keyframes loadBarSlow { to { width: 100%; } }
     @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
-    @keyframes loadBar { to { width: 100%; } }
-    @keyframes floatOrbit {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-9px); }
+    @keyframes floatOrbit { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-6px); } }
+    @keyframes kenBurns { 0% { transform: scale(1) translate3d(0, 0, 0); } 50% { transform: scale(1.07) translate3d(-1.5%, -1%, 0); } 100% { transform: scale(1) translate3d(0, 0, 0); } }
+    @keyframes liquidGlint {
+      0% { transform: translateX(150%) skewX(-20deg); opacity: 0; }
+      35% { opacity: 0.55; }
+      100% { transform: translateX(-240%) skewX(-20deg); opacity: 0; }
+    }
+    @keyframes waterRipple {
+      0%, 100% { border-radius: 28px 24px 30px 25px; }
+      50% { border-radius: 24px 30px 25px 28px; }
     }
 
-    /* ===== العام ===== */
+    /* ===== الهيدر الزجاجي الملون ===== */
     .container { max-width: 1240px; margin: 0 auto; padding: 0 28px; position: relative; z-index: 2; }
 
     header {
       position: sticky; top: 0; z-index: 40;
-      background: rgba(11, 11, 12, 0.92);
-      backdrop-filter: blur(14px);
-      border-bottom: 1px solid rgba(201, 162, 75, 0.28);
+      background: rgba(8, 22, 38, 0.58);
+      backdrop-filter: blur(22px) saturate(175%);
+      -webkit-backdrop-filter: blur(22px) saturate(175%);
+      border-bottom: 1px solid rgba(125, 211, 252, 0.35);
+      transition: background 0.35s var(--ease-editorial), box-shadow 0.35s var(--ease-editorial);
     }
-    .nav {
-      display: flex; align-items: center; justify-content: space-between;
-      height: 64px; gap: 16px;
+    header.scrolled { background: rgba(7, 18, 32, 0.84); box-shadow: 0 14px 34px rgba(2, 132, 199, 0.22); }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 66px; gap: 16px; }
+    .brand {
+      font-family: var(--font-brand); font-weight: 900; font-size: 1.18rem;
+      color: #f8fafc; text-decoration: none; letter-spacing: 0.08em; white-space: nowrap;
+      text-shadow: 0 0 18px rgba(56, 189, 248, 0.35);
     }
-    .brand { font-weight: 900; font-size: 1.25rem; color: #fff; text-decoration: none; letter-spacing: -0.3px; white-space: nowrap; }
-    .brand span { color: var(--gold); }
+    .brand span {
+      background: linear-gradient(90deg, #38bdf8, #c084fc, #f472b6, #fbbf24);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
 
     .nav-links { display: flex; gap: 22px; list-style: none; }
-    .nav-links a {
-      text-decoration: none; color: #d4d4d8; font-weight: 600; font-size: 0.85rem;
-      transition: 0.2s; white-space: nowrap;
-    }
-    .nav-links a:hover { color: var(--gold); }
+    .nav-links a { position: relative; text-decoration: none; color: #e2e8f0; font-weight: 700; font-size: 0.85rem; transition: color 0.3s var(--ease-editorial); white-space: nowrap; }
+    .nav-links a::after { content: ""; position: absolute; right: 0; bottom: -5px; width: 100%; height: 2px; background: linear-gradient(90deg, #38bdf8, #f472b6); transform: scaleX(0); transform-origin: left; transition: transform 0.38s var(--ease-editorial); }
+    .nav-links a:hover, .nav-links a.active { color: #7dd3fc; }
+    .nav-links a:hover::after, .nav-links a.active::after { transform: scaleX(1); }
 
     .header-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center;
-      padding: 9px 16px; border-radius: 10px; border: 1px solid transparent;
-      font-weight: 700; font-size: 0.82rem; cursor: pointer;
-      text-decoration: none; transition: 0.2s ease; white-space: nowrap;
-    }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 9px 16px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.28); font-weight: 800; font-size: 0.82rem; cursor: pointer; text-decoration: none; transition: transform 0.35s var(--ease-editorial), filter 0.25s var(--ease-snappy); white-space: nowrap; }
+    .btn:active { transform: scale(0.97); }
     .btn-sm { padding: 6px 12px; font-size: 0.78rem; }
-    .btn-gold { background: var(--gold); color: var(--dark); }
-    .btn-gold:hover { background: #dbb662; }
-    .btn-dark { background: var(--dark); color: #fff; }
-    .btn-dark:hover { background: #232326; }
-    .btn-outline-light { background: transparent; color: #fff; border-color: rgba(255,255,255,0.28); }
-    .btn-outline-light:hover { border-color: var(--gold); color: var(--gold); }
-    .btn-outline-dark { background: #fff; color: var(--dark); border-color: var(--line); }
-    .btn-outline-dark:hover { border-color: var(--gold); color: var(--gold-dark); }
-    .btn-danger { background: #fff; color: #991b1b; border-color: #fecaca; }
-    .btn-danger:hover { background: #fef2f2; }
+    .btn-aqua { background: linear-gradient(135deg, #06b6d4, #3b82f6); color: #fff; box-shadow: 0 8px 20px rgba(6, 182, 212, 0.35); }
+    .btn-aqua:hover { filter: brightness(1.1); transform: translateY(-1.5px); }
+    .btn-violet { background: linear-gradient(135deg, #8b5cf6, #ec4899); color: #fff; box-shadow: 0 8px 20px rgba(168, 85, 247, 0.35); }
+    .btn-violet:hover { filter: brightness(1.1); transform: translateY(-1.5px); }
+    .btn-emerald { background: linear-gradient(135deg, #10b981, #0ea5e9); color: #fff; box-shadow: 0 8px 20px rgba(16, 185, 129, 0.32); }
+    .btn-outline-light { background: rgba(255,255,255,0.08); color: #f8fafc; border-color: rgba(125, 211, 252, 0.45); backdrop-filter: blur(10px); }
+    .btn-outline-light:hover { border-color: #f472b6; color: #fbcfe8; }
+    .btn-outline-dark { background: rgba(255,255,255,0.75); color: #0f172a; border-color: rgba(15, 23, 42, 0.16); }
+    .btn-outline-dark:hover { border-color: #0284c7; color: #0369a1; }
+    .btn-danger { background: rgba(254, 226, 226, 0.9); color: #991b1b; border-color: #fca5a5; }
 
-    /* شارة نوع الجهاز الصغيرة */
-    .device-pill {
-      font-size: 0.7rem;
-      padding: 3px 9px;
-      border-radius: 999px;
-      border: 1px solid rgba(201, 162, 75, 0.45);
-      background: rgba(201, 162, 75, 0.14);
-      color: var(--gold);
-      cursor: pointer;
-      font-weight: 700;
-    }
+    .device-pill { font-size: 0.7rem; padding: 3px 9px; border-radius: 999px; border: 1px solid rgba(56, 189, 248, 0.55); background: rgba(14, 165, 233, 0.2); color: #bae6fd; cursor: pointer; font-weight: 700; }
 
-    /* ===== الهيرو التفاعلي ===== */
-    .hero {
-      position: relative;
-      background: linear-gradient(135deg, #0b0b0c 0%, #171512 100%);
-      color: #fff;
-      padding: 58px 0 54px;
-      border-bottom: 1px solid rgba(201, 162, 75, 0.3);
-      overflow: hidden;
-    }
-    #hero-canvas {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      opacity: 0.85;
-    }
-    .hero-grid {
-      display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 38px; align-items: center;
-    }
-    .badge {
-      display: inline-block;
-      background: rgba(201, 162, 75, 0.14);
-      border: 1px solid rgba(201, 162, 75, 0.4);
-      color: var(--gold);
-      padding: 5px 14px; border-radius: 999px;
-      font-size: 0.76rem; font-weight: 700; margin-bottom: 12px;
-    }
-    h1 {
-      font-size: clamp(1.7rem, 3.3vw, 2.45rem);
-      line-height: 1.24; margin-bottom: 12px; font-weight: 800; color: #fff;
-    }
-    h1 span { color: var(--gold); }
-    .hero p.lead { color: #b4b4bc; font-size: 0.96rem; margin-bottom: 18px; max-width: 580px; }
+    /* ===== الهيرو الزجاجي المائي ===== */
+    .hero { position: relative; background: linear-gradient(135deg, rgba(6, 24, 42, 0.92) 0%, rgba(24, 14, 48, 0.9) 55%, rgba(7, 36, 46, 0.92) 100%); color: #fff; padding: 58px 0 54px; border-bottom: 1px solid rgba(125, 211, 252, 0.32); overflow: hidden; }
+    #hero-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0.85; }
+    .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 38px; align-items: center; }
+    .badge { display: inline-block; background: linear-gradient(90deg, rgba(6, 182, 212, 0.24), rgba(236, 72, 153, 0.24)); border: 1px solid rgba(165, 243, 252, 0.55); color: #e0f2fe; padding: 5px 14px; border-radius: 999px; font-size: 0.76rem; font-weight: 800; margin-bottom: 12px; backdrop-filter: blur(8px); }
+    h1 { font-size: clamp(1.7rem, 3.3vw, 2.45rem); line-height: 1.24; margin-bottom: 12px; font-weight: 900; color: #fff; }
+    h1 span { background: linear-gradient(90deg, #38bdf8, #34d399, #fbbf24); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .hero p.lead { color: #cbd5e1; font-size: 0.96rem; margin-bottom: 18px; max-width: 580px; }
     .hero-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 20px; }
 
-    .orbit-frame {
-      position: relative;
-      border-radius: 28px;
-      padding: 12px;
-      background: radial-gradient(circle at 50% 50%, rgba(201, 162, 75, 0.22), rgba(201, 162, 75, 0.02) 72%);
-      border: 1px solid rgba(201, 162, 75, 0.34);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.42), 0 0 0 6px rgba(201, 162, 75, 0.05);
-      animation: floatOrbit 6.5s ease-in-out infinite;
-    }
-    .orbit-frame::before {
-      content: "";
-      position: absolute;
-      inset: -14px;
-      border-radius: 999px;
-      border: 1px dashed rgba(201, 162, 75, 0.22);
-      pointer-events: none;
-    }
+    .orbit-frame { position: relative; border-radius: 30px; padding: 12px; background: linear-gradient(135deg, rgba(56, 189, 248, 0.25), rgba(168, 85, 247, 0.22)); border: 1px solid rgba(255, 255, 255, 0.35); backdrop-filter: blur(14px); box-shadow: 0 24px 60px rgba(2, 132, 199, 0.28); animation: floatOrbit 8.5s var(--ease-editorial) infinite, waterRipple 9s ease-in-out infinite; }
+    .hero-img-box { width: 100%; border-radius: 20px; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.4); position: relative; height: 210px; }
+    .hero-img-box img { width: 100%; height: 100%; object-fit: cover; animation: kenBurns 18s var(--ease-editorial) infinite; }
+    .hero-img-tag { position: absolute; bottom: 10px; right: 10px; background: rgba(7, 22, 38, 0.82); backdrop-filter: blur(10px); border: 1px solid rgba(56, 189, 248, 0.65); color: #7dd3fc; font-size: 0.74rem; font-weight: 700; padding: 4px 12px; border-radius: 999px; }
 
-    .hero-img-box {
-      width: 100%; border-radius: 20px; overflow: hidden;
-      border: 1px solid rgba(201, 162, 75, 0.35);
-      position: relative; height: 210px;
-      transform-style: preserve-3d;
-      transition: transform 0.15s ease-out, border-color 0.2s ease;
-    }
-    .hero-img-box img {
-      width: 100%; height: 100%; object-fit: cover; opacity: 0.95;
-      transform: scale(1.06) translate(var(--ix, 0px), var(--iy, 0px));
-      transition: transform 0.15s ease-out;
-    }
-    .hero-img-tag {
-      position: absolute; bottom: 10px; right: 10px;
-      background: rgba(11,11,12,0.88); border: 1px solid rgba(201,162,75,0.45);
-      color: var(--gold); font-size: 0.74rem; font-weight: 600;
-      padding: 4px 11px; border-radius: 999px;
-    }
+    /* ===== لمعة الزجاج والانسيابية المائية ===== */
+    .glass-sheen { position: relative; overflow: hidden; backdrop-filter: blur(18px) saturate(165%); -webkit-backdrop-filter: blur(18px) saturate(165%); }
+    .glass-sheen::after { content: ""; position: absolute; inset: 0; width: 42%; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.46), transparent); pointer-events: none; animation: liquidGlint 6.2s var(--ease-editorial) infinite; }
 
-    /* ===== الحاسبة والكروت العائمة في دوائر ===== */
+    /* خط المعاملات الواضح داخل الحاسبة */
     .calc-card {
-      background: var(--surface); color: var(--ink);
-      border: 1.5px solid var(--gold);
-      border-radius: 28px;
-      padding: 22px;
-      box-shadow: 0 24px 55px rgba(0,0,0,0.42), 0 0 0 8px rgba(201, 162, 75, 0.08);
-      transform-style: preserve-3d;
-      transition: transform 0.16s ease-out, box-shadow 0.2s ease;
-      animation: floatOrbit 5.8s ease-in-out infinite reverse;
+      font-family: var(--font-tx);
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.9), rgba(224, 242, 254, 0.82));
+      color: var(--ink); border: 1.5px solid rgba(56, 189, 248, 0.7);
+      border-radius: 28px; padding: 22px;
+      box-shadow: 0 24px 55px rgba(14, 165, 233, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      animation: floatOrbit 8s var(--ease-editorial) infinite reverse, waterRipple 10s ease-in-out infinite;
     }
-    .calc-card h3 { font-size: 1.08rem; font-weight: 800; margin-bottom: 2px; }
+    .calc-card h3 { font-size: 1.1rem; font-weight: 800; color: #0369a1; margin-bottom: 2px; }
     .calc-card .sub { color: var(--muted); font-size: 0.78rem; margin-bottom: 12px; }
+    .selected-pkg-banner { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 7px 11px; border-radius: 12px; background: linear-gradient(90deg, rgba(6, 182, 212, 0.16), rgba(168, 85, 247, 0.16)); border: 1px solid rgba(14, 165, 233, 0.45); color: #0f172a; font-size: 0.76rem; font-weight: 800; margin-bottom: 4px; }
 
+    /* ألوان متعددة لكل كارت */
     .card {
-      position: relative;
-      background: var(--surface); border: 1px solid rgba(201, 162, 75, 0.35);
-      border-radius: 26px; padding: 20px;
-      overflow: hidden;
-      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.28), 0 0 0 6px rgba(201, 162, 75, 0.05);
-      transform-style: preserve-3d;
-      transition: transform 0.18s ease-out, border-color 0.2s ease, box-shadow 0.2s ease;
-      animation: floatOrbit 7s ease-in-out infinite;
+      position: relative; background: var(--surface); border: 1px solid var(--line);
+      border-radius: 26px; padding: 20px; overflow: hidden;
+      box-shadow: 0 18px 42px rgba(2, 6, 23, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.75);
+      transition: transform 0.48s var(--ease-editorial), border-color 0.35s var(--ease-editorial), box-shadow 0.45s var(--ease-editorial);
+      animation: floatOrbit 9.5s var(--ease-editorial) infinite;
     }
-    .card::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      opacity: 0;
-      transition: opacity 0.2s ease;
-      background: radial-gradient(
-        280px circle at var(--cx, 50%) var(--cy, 50%),
-        rgba(201, 162, 75, 0.18),
-        transparent 70%
-      );
-    }
-    .card:hover::before { opacity: 1; }
-    .card:hover {
-      border-color: var(--gold);
-      box-shadow: 0 24px 52px rgba(201, 162, 75, 0.18), 0 0 0 8px rgba(201, 162, 75, 0.12);
-    }
+    .card:hover { transform: translateY(-5px); }
+    .tone-cyan { background: linear-gradient(155deg, rgba(236, 254, 255, 0.92), rgba(207, 250, 254, 0.78)); border-color: rgba(6, 182, 212, 0.65); }
+    .tone-rose { background: linear-gradient(155deg, rgba(255, 241, 242, 0.92), rgba(254, 205, 211, 0.78)); border-color: rgba(244, 63, 94, 0.6); }
+    .tone-emerald { background: linear-gradient(155deg, rgba(236, 253, 245, 0.92), rgba(167, 243, 208, 0.78)); border-color: rgba(16, 185, 129, 0.62); }
+    .tone-amber { background: linear-gradient(155deg, rgba(255, 251, 235, 0.92), rgba(254, 243, 199, 0.8)); border-color: rgba(245, 158, 11, 0.65); }
+    .tone-violet { background: linear-gradient(155deg, rgba(245, 243, 255, 0.92), rgba(233, 213, 255, 0.8)); border-color: rgba(139, 92, 246, 0.62); }
+    .tone-blue { background: linear-gradient(155deg, rgba(239, 246, 255, 0.92), rgba(191, 219, 254, 0.8)); border-color: rgba(59, 130, 246, 0.62); }
 
-    .reveal {
-      opacity: 0;
-      transform: translateY(20px);
-      transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
+    .card.is-selected-pkg { box-shadow: 0 24px 56px rgba(56, 189, 248, 0.35), 0 0 0 3px rgba(236, 72, 153, 0.55); }
 
-    /* ===== شريط الإحصائيات ===== */
+    .reveal { opacity: 0; transform: translateY(26px) scale(0.985); transition: opacity 0.9s var(--ease-editorial), transform 1.05s var(--ease-editorial); transition-delay: var(--reveal-delay, 0ms); }
+    .reveal.visible { opacity: 1; transform: translateY(0) scale(1); }
+    .mask-title { overflow: hidden; display: block; }
+    .mask-title > * { display: block; transform: translateY(105%); transition: transform 1s var(--ease-editorial); }
+    .reveal.visible .mask-title > * { transform: translateY(0); }
+
+    /* شريط الإحصائيات بألوان مختلفة */
     .stats-bar { background: transparent; padding: 34px 0 8px; }
-    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; text-align: center; }
-    .stats-grid > div {
-      background: rgba(255, 255, 255, 0.96);
-      border: 1px solid rgba(201, 162, 75, 0.35);
-      border-radius: 999px;
-      padding: 18px 16px;
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.25);
-      animation: floatOrbit 6.2s ease-in-out infinite;
-    }
-    .stat-num { font-size: 1.4rem; font-weight: 900; color: var(--dark); line-height: 1.2; }
-    .stat-num span { color: var(--gold-dark); }
-    .stat-lbl { font-size: 0.78rem; color: var(--muted); font-weight: 600; }
+    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; text-align: center; }
+    .stats-grid > div { border-radius: 999px; padding: 18px 16px; backdrop-filter: blur(14px); box-shadow: 0 14px 36px rgba(0, 0, 0, 0.25); animation: floatOrbit 8.8s var(--ease-editorial) infinite; }
+    .stats-grid > div:nth-child(1) { background: rgba(6, 182, 212, 0.22); border: 1.5px solid rgba(34, 211, 238, 0.7); color: #ecfeff; }
+    .stats-grid > div:nth-child(2) { background: rgba(168, 85, 247, 0.22); border: 1.5px solid rgba(192, 132, 252, 0.7); color: #f3e8ff; }
+    .stats-grid > div:nth-child(3) { background: rgba(16, 185, 129, 0.22); border: 1.5px solid rgba(52, 211, 153, 0.7); color: #d1fae5; }
+    .stats-grid > div:nth-child(4) { background: rgba(245, 158, 11, 0.22); border: 1.5px solid rgba(251, 191, 36, 0.7); color: #fef3c7; }
+    .stat-num { font-family: var(--font-tx); font-size: 1.45rem; font-weight: 800; line-height: 1.2; font-variant-numeric: tabular-nums; }
+    .stat-lbl { font-size: 0.8rem; font-weight: 700; opacity: 0.92; }
 
-    /* ===== الأقسام المتباعدة ===== */
-    section { padding: 62px 0; }
-    section.alt { background: rgba(255, 255, 255, 0.03); border-top: 1px dashed rgba(201, 162, 75, 0.18); border-bottom: 1px dashed rgba(201, 162, 75, 0.18); }
-    section.dark-sec { background: rgba(11, 11, 12, 0.72); color: #fff; }
-    .section-head { text-align: center; margin-bottom: 34px; }
-    .section-tag {
-      color: var(--gold); font-size: 0.76rem; font-weight: 800;
-      letter-spacing: 0.5px; margin-bottom: 6px; display: block;
-    }
-    .section-title { font-size: 1.6rem; font-weight: 800; margin-bottom: 6px; color: #fff; }
-    .section-sub { color: #b4b4bc; font-size: 0.9rem; max-width: 620px; margin: 0 auto; }
+    section { padding: 68px 0; position: relative; }
+    section.alt { background: rgba(255, 255, 255, 0.04); border-top: 1px dashed rgba(125, 211, 252, 0.24); border-bottom: 1px dashed rgba(244, 114, 182, 0.24); }
+    section.dark-sec { background: rgba(7, 18, 34, 0.72); color: #fff; }
+    .section-head { text-align: center; margin-bottom: 34px; position: relative; z-index: 1; }
+    .section-tag { color: #7dd3fc; font-size: 0.78rem; font-weight: 800; letter-spacing: 0.6px; margin-bottom: 6px; display: block; }
+    .section-title { font-size: 1.62rem; font-weight: 900; margin-bottom: 6px; color: #fff; }
+    .section-sub { color: #cbd5e1; font-size: 0.9rem; max-width: 620px; margin: 0 auto; }
 
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 34px; }
-    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+    .card-img { width: 100%; height: 155px; object-fit: cover; border-radius: 16px; margin-bottom: 12px; display: block; animation: kenBurns 20s var(--ease-editorial) infinite; }
+    .service h3 { margin-bottom: 5px; font-size: 1.04rem; font-weight: 900; }
+    .service p { color: var(--muted); font-size: 0.85rem; }
 
-    .card-img {
-      width: 100%; height: 155px; object-fit: cover;
-      border-radius: 16px; margin-bottom: 12px; display: block;
-    }
-    .service h3 { margin-bottom: 5px; font-size: 1.02rem; font-weight: 800; }
-    .service p { color: var(--muted); font-size: 0.84rem; }
+    .feat-icon { width: 42px; height: 42px; border-radius: 999px; background: rgba(255,255,255,0.85); color: #0f172a; border: 1.5px solid currentColor; display: inline-flex; align-items: center; justify-content: center; font-weight: 900; font-size: 0.88rem; margin-bottom: 10px; }
+    .feat h4 { font-size: 0.96rem; font-weight: 800; margin-bottom: 4px; }
+    .feat p { font-size: 0.83rem; color: var(--muted); }
 
-    .feat-icon {
-      width: 42px; height: 42px; border-radius: 999px;
-      background: var(--gold-light); color: var(--gold-dark);
-      border: 1px solid rgba(201, 162, 75, 0.5);
-      display: inline-flex; align-items: center; justify-content: center;
-      font-weight: 900; font-size: 0.88rem; margin-bottom: 10px;
-    }
-    .feat h4 { font-size: 0.94rem; font-weight: 800; margin-bottom: 4px; }
-    .feat p { font-size: 0.82rem; color: var(--muted); }
+    .step-card { border-radius: 28px; padding: 22px; backdrop-filter: blur(14px); box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28); transition: transform 0.55s var(--ease-editorial); animation: floatOrbit 9.2s var(--ease-editorial) infinite; }
+    .step-card:nth-child(1) { background: rgba(6, 182, 212, 0.16); border: 1.5px solid rgba(34, 211, 238, 0.65); }
+    .step-card:nth-child(2) { background: rgba(59, 130, 246, 0.16); border: 1.5px solid rgba(96, 165, 250, 0.65); }
+    .step-card:nth-child(3) { background: rgba(168, 85, 247, 0.16); border: 1.5px solid rgba(192, 132, 252, 0.65); }
+    .step-card:nth-child(4) { background: rgba(16, 185, 129, 0.16); border: 1.5px solid rgba(52, 211, 153, 0.65); }
+    .step-card:hover { transform: translateY(-6px); }
+    .step-num { display: inline-block; color: #fde68a; font-size: 0.8rem; font-weight: 900; margin-bottom: 6px; }
+    .step-card h4 { font-size: 0.98rem; margin-bottom: 4px; color: #fff; }
+    .step-card p { font-size: 0.83rem; color: #e2e8f0; }
 
-    .step-card {
-      background: var(--dark-soft);
-      border: 1px solid rgba(201, 162, 75, 0.35);
-      border-radius: 28px;
-      padding: 22px;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35), 0 0 0 6px rgba(201, 162, 75, 0.06);
-      transition: transform 0.18s ease, border-color 0.2s ease;
-      animation: floatOrbit 6.8s ease-in-out infinite;
-    }
-    .step-card:hover { transform: translateY(-6px); border-color: var(--gold); }
-    .step-num { display: inline-block; color: var(--gold); font-size: 0.8rem; font-weight: 900; margin-bottom: 6px; }
-    .step-card h4 { font-size: 0.96rem; margin-bottom: 4px; color: #fff; }
-    .step-card p { font-size: 0.82rem; color: #a1a1aa; }
+    .bento-gallery { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+    .gallery-item { position: relative; border-radius: 28px; overflow: hidden; height: 225px; border: 2px solid rgba(255, 255, 255, 0.45); box-shadow: 0 20px 44px rgba(0, 0, 0, 0.35); animation: floatOrbit 9s var(--ease-editorial) infinite; }
+    .gallery-item:nth-child(1) { border-color: rgba(34, 211, 238, 0.85); }
+    .gallery-item:nth-child(2) { border-color: rgba(244, 114, 182, 0.85); }
+    .gallery-item:nth-child(3) { border-color: rgba(52, 211, 153, 0.85); }
+    .gallery-item:nth-child(4) { border-color: rgba(251, 191, 36, 0.85); }
+    html.device-desktop .bento-gallery .gallery-item:first-child, html.device-desktop .bento-gallery .gallery-item:last-child { grid-column: span 2; height: 250px; }
+    .gallery-item img { width: 100%; height: 100%; object-fit: cover; animation: kenBurns 22s var(--ease-editorial) infinite; }
+    .gallery-caption { position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(transparent, rgba(7, 18, 34, 0.9)); backdrop-filter: blur(8px); color: #f8fafc; padding: 18px 16px 14px; font-size: 0.84rem; font-weight: 800; text-align: right; }
 
-    .gallery-item {
-      position: relative; border-radius: 999px; overflow: hidden; height: 220px;
-      border: 2px solid rgba(201, 162, 75, 0.45);
-      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.38), 0 0 0 8px rgba(201, 162, 75, 0.08);
-      animation: floatOrbit 6.4s ease-in-out infinite;
-    }
-    .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.35s ease; }
-    .gallery-item:hover img { transform: scale(1.08); }
-    .gallery-caption {
-      position: absolute; bottom: 0; left: 0; right: 0;
-      background: linear-gradient(transparent, rgba(11,11,12,0.92));
-      color: var(--gold); padding: 18px 12px 14px; font-size: 0.78rem; font-weight: 700; text-align: center;
-    }
+    .bento-reviews { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
+    html.device-desktop .bento-reviews .review:first-child { grid-column: span 2; }
 
-    .pkg-card h3 { font-size: 1.04rem; font-weight: 800; }
-    .price { font-size: 1.32rem; font-weight: 900; color: var(--gold-dark); margin: 5px 0 12px; }
-    .pkg-featured { background: var(--dark); color: #fff; border: 1.5px solid var(--gold); }
-    .pkg-featured .price { color: var(--gold); }
-    .pkg-featured .list { color: #d4d4d8; }
-    .pkg-featured .list li { border-bottom-color: rgba(255,255,255,0.12); }
-
+    .pkg-card h3 { font-size: 1.06rem; font-weight: 900; }
+    .price { font-family: var(--font-tx); font-size: 1.32rem; font-weight: 800; color: #0f172a; margin: 5px 0 12px; }
     .list { list-style: none; color: var(--muted); font-size: 0.84rem; margin-bottom: 14px; }
-    .list li { padding: 5px 0; border-bottom: 1px dashed var(--line); }
+    .list li { padding: 5px 0; border-bottom: 1px dashed rgba(15, 23, 42, 0.14); }
 
-    .review p { font-size: 0.84rem; color: var(--muted); margin-bottom: 8px; }
-    .review-author { font-size: 0.82rem; font-weight: 800; color: var(--dark); }
-    .stars { color: var(--gold); font-size: 0.82rem; margin-bottom: 6px; }
+    .review p { font-size: 0.88rem; color: #1e293b; margin-bottom: 8px; }
+    .review-author { font-size: 0.82rem; font-weight: 800; color: #0f172a; }
+    .stars { color: #f59e0b; font-size: 0.86rem; margin-bottom: 6px; }
 
-    .faq-wrap { max-width: 820px; margin: 0 auto; display: grid; gap: 18px; }
-    details.faq {
-      background: #fff; border: 1px solid rgba(201, 162, 75, 0.35);
-      border-radius: 24px; padding: 14px 20px;
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.22);
-    }
-    details.faq summary {
-      font-size: 0.9rem; font-weight: 700; cursor: pointer; list-style: none;
-      display: flex; justify-content: space-between; align-items: center;
-    }
-    details.faq summary::after { content: "+"; color: var(--gold-dark); font-weight: 900; font-size: 1.05rem; }
-    details.faq[open] summary::after { content: "−"; }
-    details.faq p { font-size: 0.84rem; color: var(--muted); margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--line); }
+    .faq-wrap { max-width: 820px; margin: 0 auto; display: grid; gap: 16px; }
+    details.faq { background: rgba(255, 255, 255, 0.86); backdrop-filter: blur(14px); border: 1.5px solid rgba(125, 211, 252, 0.55); border-radius: 24px; padding: 14px 20px; box-shadow: 0 14px 32px rgba(0, 0, 0, 0.22); }
+    details.faq summary { font-size: 0.92rem; font-weight: 800; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; color: #0f172a; }
+    details.faq summary::after { content: "+"; color: #0284c7; font-weight: 900; font-size: 1.1rem; }
+    details.faq[open] summary::after { content: "−"; color: #db2777; }
+    details.faq p { font-size: 0.85rem; color: var(--muted); margin-top: 8px; padding-top: 8px; border-top: 1px dashed rgba(15, 23, 42, 0.15); animation: fadeUp 0.45s var(--ease-editorial) both; }
 
-    /* ===== منطقة حفظ المعلومات ===== */
-    .vault-layout { display: grid; grid-template-columns: 0.92fr 1.08fr; gap: 32px; align-items: start; }
-    .vault-toolbar {
-      display: flex; gap: 8px; flex-wrap: wrap; justify-content: space-between;
-      align-items: center; margin-bottom: 12px;
-    }
-    .vault-list { display: grid; gap: 10px; max-height: 420px; overflow-y: auto; padding-left: 4px; }
-    .vault-item {
-      background: #fafafa; border: 1px solid var(--line); border-right: 4px solid var(--gold);
-      border-radius: 16px; padding: 12px 14px;
-    }
+    /* ===== خط المعاملات في الأرشيف والحجز ===== */
+    .vault-layout { display: grid; grid-template-columns: 0.92fr 1.08fr; gap: 30px; align-items: start; }
+    .vault-toolbar { display: flex; gap: 8px; flex-wrap: wrap; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .vault-list { display: grid; gap: 10px; max-height: 420px; overflow-y: auto; padding-left: 4px; font-family: var(--font-tx); }
+    .vault-item { background: rgba(255, 255, 255, 0.9); border: 1px solid rgba(14, 165, 233, 0.3); border-right: 5px solid #06b6d4; border-radius: 16px; padding: 12px 14px; transition: transform 0.35s var(--ease-editorial); }
+    .vault-item:nth-child(2n) { border-right-color: #a855f7; }
+    .vault-item:nth-child(3n) { border-right-color: #10b981; }
+    .vault-item:hover { transform: translateX(-3px); }
     .vault-top { display: flex; justify-content: space-between; gap: 8px; align-items: center; margin-bottom: 4px; }
-    .vault-name { font-weight: 800; font-size: 0.88rem; color: var(--dark); }
-    .vault-tag {
-      background: var(--gold-light); color: var(--gold-dark);
-      font-size: 0.72rem; font-weight: 700; padding: 2px 9px; border-radius: 999px;
-    }
-    .vault-meta { font-size: 0.78rem; color: var(--muted); margin-bottom: 6px; }
+    .vault-name { font-weight: 800; font-size: 0.9rem; color: #0f172a; }
+    .vault-tag { background: rgba(14, 165, 233, 0.16); color: #0369a1; font-size: 0.72rem; font-weight: 700; padding: 2px 9px; border-radius: 999px; }
+    .vault-meta { font-size: 0.78rem; color: var(--muted); margin-bottom: 6px; font-variant-numeric: tabular-nums; }
     .vault-actions { display: flex; gap: 6px; flex-wrap: wrap; }
-    .vault-empty {
-      text-align: center; color: var(--muted); font-size: 0.84rem;
-      padding: 32px 14px; border: 1px dashed var(--line); border-radius: 16px;
-    }
+    .vault-empty { text-align: center; color: var(--muted); font-size: 0.84rem; padding: 32px 14px; border: 1px dashed rgba(14, 165, 233, 0.45); border-radius: 16px; }
 
-    form, .calc-box { display: grid; gap: 9px; }
+    form, .calc-box { display: grid; gap: 9px; font-family: var(--font-tx); }
     .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    label { display: block; font-size: 0.78rem; font-weight: 700; margin-bottom: 3px; color: var(--ink); }
-    input, select, textarea {
-      width: 100%; padding: 9px 12px; border-radius: 10px;
-      border: 1px solid #d4d4d8; font-family: inherit; font-size: 0.84rem;
-      background: #fff; color: var(--ink);
-    }
-    input:focus, select:focus, textarea:focus {
-      outline: 2px solid rgba(201, 162, 75, 0.25); border-color: var(--gold);
-    }
-    .calc-summary {
-      margin-top: 4px; padding-top: 8px; border-top: 1px dashed var(--line);
-      display: flex; justify-content: space-between; align-items: center;
-    }
-    .calc-note {
-      font-size: 0.74rem; color: var(--muted); background: #f8f7f4;
-      padding: 7px 10px; border-radius: 10px; border: 1px solid var(--line);
-    }
+    label { display: block; font-size: 0.79rem; font-weight: 700; margin-bottom: 3px; color: #0f172a; }
+    input, select, textarea { width: 100%; padding: 9px 12px; border-radius: 12px; border: 1px solid rgba(15, 23, 42, 0.18); font-family: var(--font-tx); font-size: 0.85rem; background: rgba(255, 255, 255, 0.92); color: #0f172a; font-variant-numeric: tabular-nums; }
+    input:focus, select:focus, textarea:focus { outline: 2px solid rgba(14, 165, 233, 0.35); border-color: #0284c7; }
+    .calc-summary { margin-top: 4px; padding-top: 8px; border-top: 1px dashed rgba(15, 23, 42, 0.18); display: flex; justify-content: space-between; align-items: center; }
+    .calc-note { font-size: 0.75rem; color: #0f172a; background: rgba(255, 255, 255, 0.72); padding: 7px 10px; border-radius: 12px; border: 1px solid rgba(14, 165, 233, 0.3); font-variant-numeric: tabular-nums; }
 
-    /* ===== زر الاتصال العائم ===== */
-    .floating-call-wrap {
-      position: fixed;
-      bottom: 22px;
-      left: 22px;
-      z-index: 60;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 10px;
-    }
-    .call-menu {
-      display: none;
-      flex-direction: column;
-      gap: 8px;
-      background: rgba(11, 11, 12, 0.96);
-      border: 1.5px solid var(--gold);
-      border-radius: 20px;
-      padding: 12px;
-      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.5);
-      min-width: 225px;
-    }
-    .floating-call-wrap.open .call-menu { display: flex; }
-    .call-option {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 9px 12px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(201, 162, 75, 0.25);
-      color: #fff;
-      text-decoration: none;
-      font-size: 0.84rem;
-      font-weight: 700;
-      transition: 0.2s;
-    }
-    .call-option:hover { border-color: var(--gold); background: rgba(201, 162, 75, 0.16); color: var(--gold); }
-    .call-option span { color: var(--gold); font-size: 0.74rem; }
-    .floating-call-btn {
-      width: 62px;
-      height: 62px;
-      border-radius: 999px;
-      background: linear-gradient(135deg, #e0bd6c, var(--gold-dark));
-      color: var(--dark);
-      border: 2px solid #fff3cf;
-      box-shadow: 0 14px 34px rgba(201, 162, 75, 0.45);
-      font-weight: 900;
-      font-size: 0.84rem;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      transition: transform 0.2s ease;
-    }
-    .floating-call-btn:hover { transform: scale(1.07); }
+    .floating-call-wrap { position: fixed; bottom: 22px; left: 22px; z-index: 60; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+    .call-menu { display: none; flex-direction: column; gap: 8px; background: rgba(9, 24, 42, 0.86); backdrop-filter: blur(18px) saturate(160%); border: 1.5px solid rgba(56, 189, 248, 0.75); border-radius: 20px; padding: 12px; box-shadow: 0 20px 44px rgba(0, 0, 0, 0.45); min-width: 225px; }
+    .floating-call-wrap.open .call-menu { display: flex; animation: fadeUp 0.35s var(--ease-editorial) both; }
+    .call-option { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 12px; border-radius: 12px; background: rgba(255, 255, 255, 0.08); color: #fff; text-decoration: none; font-size: 0.84rem; font-weight: 700; font-family: var(--font-tx); }
+    .call-option span { color: #7dd3fc; font-size: 0.76rem; }
+    .floating-call-btn { width: 62px; height: 62px; border-radius: 999px; background: linear-gradient(135deg, #06b6d4, #8b5cf6, #ec4899); color: #fff; border: 2px solid rgba(255, 255, 255, 0.75); box-shadow: 0 14px 34px rgba(56, 189, 248, 0.45); font-weight: 900; font-size: 0.84rem; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; transition: transform 0.38s var(--ease-editorial); }
+    .floating-call-btn:hover { transform: scale(1.06); }
 
-    footer {
-      padding: 28px 0;
-      background: var(--dark);
-      border-top: 2px solid var(--gold);
-      color: #a1a1aa;
-      font-size: 0.84rem;
-      text-align: center;
-    }
-    footer a { color: var(--gold); font-weight: 700; text-decoration: none; }
+    footer { padding: 28px 0; background: rgba(6, 15, 28, 0.92); border-top: 2px solid rgba(56, 189, 248, 0.6); color: #cbd5e1; font-size: 0.84rem; text-align: center; }
+    footer a { color: #7dd3fc; font-weight: 700; text-decoration: none; }
 
-    /* ===== تخصيص واجهة الموبايل التلقائية ===== */
     html.device-mobile .container { padding: 0 16px; }
     html.device-mobile .nav { height: auto; min-height: 58px; padding: 8px 0; flex-wrap: wrap; }
     html.device-mobile .nav-links { display: none; }
     html.device-mobile .header-actions .btn-outline-light { display: none; }
     html.device-mobile .hero { padding: 28px 0 26px; }
-    html.device-mobile .hero-grid,
-    html.device-mobile .vault-layout,
-    html.device-mobile .grid-3,
-    html.device-mobile .grid-4,
-    html.device-mobile .stats-grid,
-    html.device-mobile .row-2 { grid-template-columns: 1fr; gap: 16px; }
+    html.device-mobile .hero-grid, html.device-mobile .vault-layout, html.device-mobile .grid-3, html.device-mobile .grid-4, html.device-mobile .bento-gallery, html.device-mobile .bento-reviews, html.device-mobile .stats-grid, html.device-mobile .row-2 { grid-template-columns: 1fr; gap: 16px; }
     html.device-mobile section { padding: 34px 0; }
     html.device-mobile .section-head { margin-bottom: 20px; }
     html.device-mobile .section-title { font-size: 1.32rem; }
-    html.device-mobile .orbit-frame,
-    html.device-mobile .calc-card,
-    html.device-mobile .card,
-    html.device-mobile .step-card,
-    html.device-mobile .stats-grid > div {
-      animation: none;
-      border-radius: 18px;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
-    }
-    html.device-mobile .orbit-frame::before { display: none; }
+    html.device-mobile .orbit-frame, html.device-mobile .calc-card, html.device-mobile .card, html.device-mobile .step-card, html.device-mobile .stats-grid > div { animation: none; border-radius: 18px; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25); }
+    html.device-mobile .glass-sheen::after, html.device-mobile .abyss-smoke { display: none; }
     html.device-mobile .gallery-item { border-radius: 22px; height: 180px; animation: none; }
+    html.device-mobile .gallery-item img, html.device-mobile .card-img, html.device-mobile .hero-img-box img { animation: none; }
     html.device-mobile .stats-grid { grid-template-columns: 1fr 1fr; }
     html.device-mobile .stats-grid > div { border-radius: 18px; padding: 14px 12px; }
     html.device-mobile .floating-call-wrap { bottom: 14px; left: 14px; }
     html.device-mobile .floating-call-btn { width: 54px; height: 54px; font-size: 0.78rem; }
-    html.device-mobile body::after { display: none; }
+    html.device-mobile body.site-ready::after, html.device-mobile .scroll-progress { display: none; }
 
     @media (prefers-reduced-motion: reduce) {
-      #intro-canvas, #hero-canvas, body::after { display: none; }
-      .reveal, .card, .calc-card, .orbit-frame, .step-card, .gallery-item, .stats-grid > div {
-        opacity: 1; transform: none; transition: none; animation: none;
-      }
+      html { scroll-behavior: auto; }
+      #intro-canvas, #hero-canvas, body.site-ready::after, .scroll-progress, .glass-sheen::after, .abyss-smoke, .backlit-glow { display: none; }
+      .reveal, .card, .calc-card, .orbit-frame, .step-card, .gallery-item, .stats-grid > div, .card-img, .gallery-item img, .hero-img-box img, .intro-title .char { opacity: 1; transform: none; transition: none; animation: none; filter: none; }
+      .mask-title > * { transform: none; transition: none; }
     }
   </style>
 </head>
-<body>
+<body class="intro-active">
 
-  <!-- الواجهة السينمائية التفاعلية -->
+  <!-- بداية السواد والسلو موشن -->
   <div id="cinematic-intro" role="presentation">
     <canvas id="intro-canvas"></canvas>
+    <div class="abyss-smoke" aria-hidden="true"></div>
     <div class="intro-content" id="introContent">
-      <div class="intro-eye" aria-hidden="true">
-        <div class="intro-pupil" id="introPupil"></div>
+      <div class="intro-kicker">ABYSSAL SILENCE</div>
+      <div class="backlit-word-wrap">
+        <div class="backlit-glow" aria-hidden="true"></div>
+        <div class="intro-title" id="introWord"></div>
       </div>
-      <div class="intro-kicker">فخامة • أمان • التزام</div>
-      <div class="intro-title">سريع <span>موف</span></div>
-      <div class="intro-sub">تجربة نقل وتغليف أثاث بمعايير استثنائية</div>
+      <div class="intro-sub">نقل وتغليف أثاث بمعايير استثنائية</div>
       <div class="intro-bar"><div class="intro-bar-fill"></div></div>
       <div class="intro-actions">
-        <button type="button" class="btn btn-gold" id="enterSiteBtn">دخول للموقع</button>
-        <button type="button" class="btn btn-outline-light" id="skipIntro">تخطي</button>
+        <button type="button" class="btn btn-outline-light" id="skipIntro">تخطي المقدمة</button>
       </div>
     </div>
   </div>
 
-  <header>
-    <div class="container nav">
-      <a class="brand" href="#">سريع <span>موف</span></a>
-      <ul class="nav-links">
-        <li><a href="#services">الخدمات</a></li>
-        <li><a href="#why">مميزاتنا</a></li>
-        <li><a href="#gallery">أعمالنا</a></li>
-        <li><a href="#packages">الباقات</a></li>
-        <li><a href="#vault">المحفوظات</a></li>
-        <li><a href="#booking">احجز الآن</a></li>
-      </ul>
-      <div class="header-actions">
-        <button type="button" class="device-pill" id="deviceToggleBtn" title="تبديل وضع العرض">تلقائي: PC</button>
-        <a class="btn btn-outline-light btn-sm" href="tel:01067159079">01067159079</a>
-        <a class="btn btn-outline-light btn-sm" href="tel:01158283025">01158283025</a>
-        <a class="btn btn-gold btn-sm" href="#booking">احجز الآن</a>
-      </div>
-    </div>
-  </header>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
-  <main>
-    <!-- الهيرو التفاعلي -->
-    <section class="hero" id="heroSec">
-      <canvas id="hero-canvas"></canvas>
-      <div class="container hero-grid">
-        <div>
-          <span class="badge">تغليف فندقي • فك وتركيب • ونش هيدروليكي</span>
-          <h1>نقل أثاثك بأناقة وأمان <span>بدون خدش واحد</span></h1>
-          <p class="lead">
-            في «سريع موف» نحول يوم النقل من عبء مرهق إلى تجربة منظمة وهادئة؛ فريق مدرب، مواد تغليف مستوردة،
-            سيارات مغلقة ومبطنة، والتزام دقيق بالموعد في القاهرة وجميع المحافظات.
-          </p>
-          <div class="hero-actions">
-            <a class="btn btn-gold" href="#booking">تأكيد الحجز بالواتساب</a>
-            <a class="btn btn-outline-light" href="https://wa.me/201067159079" target="_blank" rel="noopener">واتساب 1</a>
-            <a class="btn btn-outline-light" href="https://wa.me/201158283025" target="_blank" rel="noopener">واتساب 2</a>
-          </div>
-          <div class="orbit-frame">
-            <div class="hero-img-box" data-tilt="8">
-              <img src="https://nobili-design.com/frontend/img/nd-projects/contemporary-apartment-warm-neutrals/contemporary-apartment-warm-neutrals-living-room-1-1086.webp" alt="غرفة معيشة عصرية جاهزة للنقل" />
-              <div class="hero-img-tag">عناية فائقة بكل قطعة أثاث</div>
-            </div>
-          </div>
+  <div id="siteShell">
+    <header id="mainHeader">
+      <div class="container nav">
+        <a class="brand" href="#">SAREE <span>MOVE</span></a>
+        <ul class="nav-links">
+          <li><a href="#services" data-nav="services">الخدمات</a></li>
+          <li><a href="#why" data-nav="why">مميزاتنا</a></li>
+          <li><a href="#gallery" data-nav="gallery">أعمالنا</a></li>
+          <li><a href="#packages" data-nav="packages">الباقات</a></li>
+          <li><a href="#vault" data-nav="vault">المحفوظات</a></li>
+          <li><a href="#booking" data-nav="booking">احجز الآن</a></li>
+        </ul>
+        <div class="header-actions">
+          <button type="button" class="device-pill" id="deviceToggleBtn" title="تبديل وضع العرض">تلقائي: PC</button>
+          <a class="btn btn-outline-light btn-sm" href="tel:01067159079">01067159079</a>
+          <a class="btn btn-outline-light btn-sm" href="tel:01158283025">01158283025</a>
+          <a class="btn btn-aqua btn-sm" href="#booking">احجز الآن</a>
         </div>
+      </div>
+    </header>
 
-        <div class="calc-card" data-tilt="6">
-          <h3>حاسبة تقديرية سريعة</h3>
-          <div class="sub">اختياراتك تُضاف تلقائياً إلى رسالة الحجز والمحفوظات</div>
-          <div class="calc-box">
-            <div>
-              <label for="rooms">حجم الشقة / عدد الغرف</label>
-              <select id="rooms">
-                <option value="1800">غرفة واحدة / استوديو</option>
-                <option value="3200" selected>شقة غرفتين</option>
-                <option value="4800">شقة 3 غرف</option>
-                <option value="7500">فيلا / مكتب كبير</option>
-              </select>
+    <main>
+      <section class="hero" id="heroSec">
+        <canvas id="hero-canvas"></canvas>
+        <div class="container hero-grid">
+          <div>
+            <span class="badge">تغليف فندقي • فك وتركيب • ونش هيدروليكي</span>
+            <h1>نقل أثاثك بأناقة وأمان <span>بدون خدش واحد</span></h1>
+            <p class="lead">
+              في «SAREE MOVE» نحول يوم النقل من عبء مرهق إلى تجربة منظمة وهادئة؛ فريق مدرب، مواد تغليف مستوردة،
+              سيارات مغلقة ومبطنة، والتزام دقيق بالموعد في القاهرة وجميع المحافظات.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-aqua" href="#booking">تأكيد الحجز بالواتساب</a>
+              <a class="btn btn-outline-light" href="https://wa.me/201067159079" target="_blank" rel="noopener">واتساب 1</a>
+              <a class="btn btn-outline-light" href="https://wa.me/201158283025" target="_blank" rel="noopener">واتساب 2</a>
             </div>
-            <div>
-              <label for="area">المحافظة / المنطقة</label>
-              <select id="area">
-                <option value="0" selected>القاهرة (مدينة نصر / مصر الجديدة / المعادي)</option>
-                <option value="350">القاهرة الجديدة / التجمع / الشروق / العبور</option>
-                <option value="300">الجيزة / الدقي / المهندسين / فيصل / الهرم</option>
-                <option value="500">6 أكتوبر / الشيخ زايد / حدائق الأهرام</option>
-                <option value="1200">القليوبية / بنها / الشرقية</option>
-                <option value="2200">الإسكندرية / الساحل</option>
-                <option value="2000">المنصورة / طنطا / دمياط / بورسعيد</option>
-                <option value="1800">بني سويف / الفيوم / المنيا</option>
-              </select>
+            <div class="orbit-frame">
+              <div class="hero-img-box">
+                <img src="https://nobili-design.com/frontend/img/nd-projects/contemporary-apartment-warm-neutrals/contemporary-apartment-warm-neutrals-living-room-1-1086.webp" alt="غرفة معيشة عصرية جاهزة للنقل" />
+                <div class="hero-img-tag">عناية فائقة بكل قطعة أثاث</div>
+              </div>
             </div>
-            <div class="row-2">
+          </div>
+
+          <div class="calc-card glass-sheen">
+            <h3>حاسبة تقديرية سريعة</h3>
+            <div class="sub">اختياراتك تُضاف تلقائياً إلى رسالة الحجز والمحفوظات</div>
+            <div class="calc-box">
+              <div class="selected-pkg-banner">
+                <span>الباقة المختارة:</span>
+                <strong id="selectedPkgLabel">نقل + تغليف جزئي</strong>
+              </div>
               <div>
-                <label for="floor">الدور</label>
-                <select id="floor">
-                  <option value="0">أرضي / أول</option>
-                  <option value="2">الثاني</option>
-                  <option value="3" selected>الثالث</option>
-                  <option value="4">الرابع</option>
-                  <option value="5">الخامس</option>
-                  <option value="6">السادس</option>
-                  <option value="7">السابع</option>
-                  <option value="8">الثامن</option>
-                  <option value="10">العاشر</option>
-                  <option value="12">الـ 12 فأعلى</option>
+                <label for="rooms">حجم الشقة / عدد الغرف</label>
+                <select id="rooms">
+                  <option value="1800">غرفة واحدة / استوديو</option>
+                  <option value="3200" selected>شقة غرفتين</option>
+                  <option value="4800">شقة 3 غرف</option>
+                  <option value="7500">فيلا / مكتب كبير</option>
                 </select>
               </div>
               <div>
-                <label for="liftType">طريقة الرفع</label>
-                <select id="liftType">
-                  <option value="elevator" selected>أسانسير متاح</option>
-                  <option value="stairs">سلم يدوي</option>
-                  <option value="winch">ونش هيدروليكي</option>
+                <label for="area">المحافظة / المنطقة</label>
+                <select id="area">
+                  <option value="0" selected>القاهرة (مدينة نصر / مصر الجديدة / المعادي)</option>
+                  <option value="350">القاهرة الجديدة / التجمع / الشروق / العبور</option>
+                  <option value="300">الجيزة / الدقي / المهندسين / فيصل / الهرم</option>
+                  <option value="500">6 أكتوبر / الشيخ زايد / حدائق الأهرام</option>
+                  <option value="1200">القليوبية / بنها / الشرقية</option>
+                  <option value="2200">الإسكندرية / الساحل</option>
+                  <option value="2000">المنصورة / طنطا / دمياط / بورسعيد</option>
+                  <option value="1800">بني سويف / الفيوم / المنيا</option>
                 </select>
               </div>
-            </div>
-            <label style="display:flex; align-items:center; gap:6px; cursor:pointer; margin-top:2px;">
-              <input type="checkbox" id="packOpt" checked style="width:auto;" />
-              إضافة تغليف كامل وكراتين
-            </label>
-            <div class="calc-summary">
-              <span style="color:var(--muted); font-size:0.8rem; font-weight:700;">التقدير المبدئي:</span>
-              <strong id="estPrice" style="font-size:1.15rem; color:var(--dark);">0 ج.م</strong>
-            </div>
-            <div class="calc-note" id="calcBreakdown"></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- شريط الإحصائيات -->
-    <div class="stats-bar">
-      <div class="container stats-grid">
-        <div><div class="stat-num">+2,500<span>+</span></div><div class="stat-lbl">عملية نقل ناجحة</div></div>
-        <div><div class="stat-num">9<span>+</span></div><div class="stat-lbl">سنوات خبرة</div></div>
-        <div><div class="stat-num">100<span>%</span></div><div class="stat-lbl">التزام بالمواعيد</div></div>
-        <div><div class="stat-num">24<span>/7</span></div><div class="stat-lbl">دعم ومتابعة</div></div>
-      </div>
-    </div>
-
-    <!-- الخدمات -->
-    <section id="services">
-      <div class="container">
-        <div class="section-head reveal">
-          <span class="section-tag">خدمات متكاملة</span>
-          <h2 class="section-title">كل ما تحتاجه لنقل آمن</h2>
-          <p class="section-sub">نغطي جميع مراحل النقل باحترافية دقيقة من الباب للباب.</p>
-        </div>
-        <div class="grid-3">
-          <div class="card service reveal" data-tilt="5">
-            <img class="card-img" src="https://www.packagingfirst.co.uk/wp-content/uploads/2022/12/box-covered-by-bubble-wrap-for-protection.jpg" alt="تغليف أثاث بالبابلز" />
-            <h3>تغليف احترافي</h3>
-            <p>بابلز سميك، استرتش صناعي، كراتين مزدوجة، وزوايا حماية للشاشات والرخام والتحف.</p>
-          </div>
-          <div class="card service reveal" data-tilt="5">
-            <img class="card-img" src="https://seatup.com/blog/wp-content/uploads/2024/09/woodworking-chair.jpg" alt="نجار يركب أثاثاً خشبياً" />
-            <h3>فك وتركيب</h3>
-            <p>نجارون متخصصون لغرف النوم والمطابخ والستائر مع ترقيم دقيق لكل قطعة لضمان التركيب.</p>
-          </div>
-          <div class="card service reveal" data-tilt="5">
-            <img class="card-img" src="https://i0.wp.com/picjumbo.com/wp-content/uploads/white-delivery-van-in-motion-driving-on-highway.jpg?w=2210&quality=70" alt="سيارة نقل مغلقة على الطريق" />
-            <h3>نقل وونش هيدروليكي</h3>
-            <p>سيارات مغلقة ومبطنة لحماية العفش من الأتربة والاحتكاك مع ونش للأدوار المرتفعة.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ليه تختارنا -->
-    <section id="why" class="alt">
-      <div class="container">
-        <div class="section-head reveal">
-          <span class="section-tag">لماذا سريع موف؟</span>
-          <h2 class="section-title">معايير تضمن لك راحة البال</h2>
-        </div>
-        <div class="grid-4">
-          <div class="card feat reveal" data-tilt="4"><div class="feat-icon">01</div><h4>ضمان سلامة الأثاث</h4><p>عناية مشددة بالزجاج والأجهزة الحساسة طوال مراحل النقل.</p></div>
-          <div class="card feat reveal" data-tilt="4"><div class="feat-icon">02</div><h4>أسعار شفافة</h4><p>اتفاق واضح قبل التنفيذ بدون أي رسوم مفاجئة بعد الانتهاء.</p></div>
-          <div class="card feat reveal" data-tilt="4"><div class="feat-icon">03</div><h4>فريق مدرب</h4><p>عمالة منظمة ونجارون ذوو خبرة طويلة في التعامل مع الأثاث.</p></div>
-          <div class="card feat reveal" data-tilt="4"><div class="feat-icon">04</div><h4>سرعة في التنفيذ</h4><p>خطة عمل مرتبة تُنجز النقل في أقل وقت وبأعلى جودة.</p></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- كيف نعمل -->
-    <section id="how" class="dark-sec">
-      <div class="container">
-        <div class="section-head reveal">
-          <span class="section-tag">خطوات بسيطة</span>
-          <h2 class="section-title">كيف ننفذ عملية النقل؟</h2>
-          <p class="section-sub">أربع خطوات واضحة لنقل منزلك أو مكتبك بدون أي تعقيد.</p>
-        </div>
-        <div class="grid-4">
-          <div class="step-card reveal"><span class="step-num">الخطوة 1</span><h4>احجز عبر واتساب</h4><p>حدد التفاصيل في الحاسبة وأرسل طلبك في ثوانٍ.</p></div>
-          <div class="step-card reveal"><span class="step-num">الخطوة 2</span><h4>تأكيد السعر والموعد</h4><p>نتواصل معك فوراً لتأكيد السعر النهائي وموعد الوصول.</p></div>
-          <div class="step-card reveal"><span class="step-num">الخطوة 3</span><h4>التغليف والفك</h4><p>يصل الفريق بمواد التغليف الكاملة لفك وحماية كل قطعة.</p></div>
-          <div class="step-card reveal"><span class="step-num">الخطوة 4</span><h4>النقل والتركيب</h4><p>نقل آمن وترتيب وتركيب الأثاث في مكانك الجديد.</p></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- معرض الأعمال -->
-    <section id="gallery" class="alt">
-      <div class="container">
-        <div class="section-head reveal">
-          <span class="section-tag">معرض الأعمال</span>
-          <h2 class="section-title">لقطات من تنفيذاتنا</h2>
-        </div>
-        <div class="grid-4">
-          <div class="gallery-item reveal"><img src="https://www.cardboardboxes.co.uk/wp-content/uploads/2026/02/35.png" alt="كراتين مقواة وشريط لاصق" /><div class="gallery-caption">تعبئة وكراتين مقواة</div></div>
-          <div class="gallery-item reveal"><img src="https://www.packagingfirst.co.uk/wp-content/uploads/2022/12/box-covered-by-bubble-wrap-for-protection.jpg" alt="تغليف بابلز للأثاث" /><div class="gallery-caption">تغليف بابلز متكامل</div></div>
-          <div class="gallery-item reveal"><img src="https://img.magnific.com/free-photo/warehouse-with-boxes-delivery-truck_23-2151998655.jpg?semt=ais_hybrid&w=740&q=80" alt="سيارة شحن داخل مخزن كراتين" /><div class="gallery-caption">سيارات نقل ومخازن</div></div>
-          <div class="gallery-item reveal"><img src="https://rrmachinery.sg/wp-content/uploads/elementor/thumbs/Lifting-steel-beam-at-construction-site-rmpeht52u716k282t0p9f9z5u3pf92wkf8tqnguvpc.webp" alt="ونش رفع معدات" /><div class="gallery-caption">رفع بالونش الهيدروليكي</div></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- الباقات -->
-    <section id="packages">
-      <div class="container">
-        <div class="section-head reveal">
-          <span class="section-tag">باقات مرنة</span>
-          <h2 class="section-title">اختر الباقة المناسبة لك</h2>
-        </div>
-        <div class="grid-3">
-          <div class="card pkg-card reveal" data-tilt="5">
-            <h3>نقل فقط</h3>
-            <div class="price">اقتصادية</div>
-            <ul class="list"><li>سيارة مغلقة مجهزة وسائق</li><li>تحميل وتنزيل العفش</li><li>مناسبة للأثاث المغلف مسبقاً</li></ul>
-            <a class="btn btn-outline-dark" style="width:100%" href="#booking">اختيار الباقة</a>
-          </div>
-          <div class="card pkg-card pkg-featured reveal" data-tilt="5">
-            <h3>نقل + تغليف جزئي</h3>
-            <div class="price">الأكثر طلباً</div>
-            <ul class="list"><li>تغليف الزجاج والشاشات والرفائع</li><li>فك وتركيب الغرف الأساسية</li><li>عمالة منظمة ومدربة</li></ul>
-            <a class="btn btn-gold" style="width:100%" href="#booking">اختيار الباقة</a>
-          </div>
-          <div class="card pkg-card reveal" data-tilt="5">
-            <h3>شامل (VIP)</h3>
-            <div class="price">تسليم مفتاح</div>
-            <ul class="list"><li>تغليف كامل بكراتين وبابلز</li><li>فك وتركيب كامل + ونش عند الحاجة</li><li>أولوية في المواعيد والمتابعة</li></ul>
-            <a class="btn btn-outline-dark" style="width:100%" href="#booking">اختيار الباقة</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- منطقة حفظ المعلومات -->
-    <section id="vault" class="dark-sec">
-      <div class="container">
-        <div class="section-head reveal">
-          <span class="section-tag">أرشيف محلي آمن</span>
-          <h2 class="section-title">منطقة حفظ المعلومات والملاحظات</h2>
-          <p class="section-sub">تُحفظ تلقائياً على متصفحك (طلبات الحجز + ملاحظاتك الخاصة) مع إمكانية البحث والتصدير.</p>
-        </div>
-
-        <div class="vault-layout">
-          <div class="card reveal" style="color:var(--ink);" data-tilt="3">
-            <h3 style="font-size:0.95rem; font-weight:800; margin-bottom:8px;">إضافة سجل / ملاحظة جديدة</h3>
-            <form id="vaultForm">
-              <div>
-                <label for="vTitle">العنوان / اسم العميل</label>
-                <input id="vTitle" required placeholder="مثال: حجز أستاذ محمود - التجمع" />
-              </div>
               <div class="row-2">
                 <div>
-                  <label for="vPhone">الموبايل</label>
-                  <input id="vPhone" placeholder="01xxxxxxxxx" />
+                  <label for="floor">الدور</label>
+                  <select id="floor">
+                    <option value="0">أرضي / أول</option>
+                    <option value="2">الثاني</option>
+                    <option value="3" selected>الثالث</option>
+                    <option value="4">الرابع</option>
+                    <option value="5">الخامس</option>
+                    <option value="6">السادس</option>
+                    <option value="7">السابع</option>
+                    <option value="8">الثامن</option>
+                    <option value="10">العاشر</option>
+                    <option value="12">الـ 12 فأعلى</option>
+                  </select>
                 </div>
                 <div>
-                  <label for="vDate">الموعد / التاريخ</label>
-                  <input id="vDate" type="date" />
+                  <label for="liftType">طريقة الرفع</label>
+                  <select id="liftType">
+                    <option value="elevator" selected>أسانسير متاح</option>
+                    <option value="stairs">سلم يدوي</option>
+                    <option value="winch">ونش هيدروليكي</option>
+                  </select>
                 </div>
+              </div>
+              <label style="display:flex; align-items:center; gap:6px; cursor:pointer; margin-top:2px;">
+                <input type="checkbox" id="packOpt" checked style="width:auto;" />
+                إضافة تغليف كامل وكراتين
+              </label>
+              <div class="calc-summary">
+                <span style="color:var(--muted); font-size:0.8rem; font-weight:700;">التقدير المبدئي:</span>
+                <strong id="estPrice" style="font-size:1.18rem; color:#0369a1;">0 ج.م</strong>
+              </div>
+              <div class="calc-note" id="calcBreakdown"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="stats-bar" id="statsBar">
+        <div class="container stats-grid">
+          <div><div class="stat-num" data-target="2500" data-prefix="+" data-suffix="+" data-format="comma">0+</div><div class="stat-lbl">عملية نقل ناجحة</div></div>
+          <div><div class="stat-num" data-target="9" data-suffix="+" data-duration="1150">0+</div><div class="stat-lbl">سنوات خبرة</div></div>
+          <div><div class="stat-num" data-target="100" data-suffix="%" data-duration="1350">0%</div><div class="stat-lbl">التزام بالمواعيد</div></div>
+          <div><div class="stat-num" data-target="24" data-suffix="/7" data-duration="1200">0/7</div><div class="stat-lbl">دعم ومتابعة</div></div>
+        </div>
+      </div>
+
+      <section id="services">
+        <div class="container">
+          <div class="section-head reveal"><span class="section-tag">خدمات متكاملة</span><h2 class="section-title mask-title"><span>كل ما تحتاجه لنقل آمن</span></h2><p class="section-sub">نغطي جميع مراحل النقل باحترافية دقيقة من الباب للباب.</p></div>
+          <div class="grid-3">
+            <div class="card service tone-cyan glass-sheen reveal"><img class="card-img" src="https://www.packagingfirst.co.uk/wp-content/uploads/2022/12/box-covered-by-bubble-wrap-for-protection.jpg" alt="تغليف أثاث بالبابلز" /><h3>تغليف احترافي</h3><p>بابلز سميك، استرتش صناعي، كراتين مزدوجة، وزوايا حماية للشاشات والرخام والتحف.</p></div>
+            <div class="card service tone-violet glass-sheen reveal"><img class="card-img" src="https://seatup.com/blog/wp-content/uploads/2024/09/woodworking-chair.jpg" alt="نجار يركب أثاثاً خشبياً" /><h3>فك وتركيب</h3><p>نجارون متخصصون لغرف النوم والمطابخ والستائر مع ترقيم دقيق لكل قطعة لضمان التركيب.</p></div>
+            <div class="card service tone-emerald glass-sheen reveal"><img class="card-img" src="https://i0.wp.com/picjumbo.com/wp-content/uploads/white-delivery-van-in-motion-driving-on-highway.jpg?w=2210&quality=70" alt="سيارة نقل مغلقة على الطريق" /><h3>نقل وونش هيدروليكي</h3><p>سيارات مغلقة ومبطنة لحماية العفش من الأتربة والاحتكاك مع ونش للأدوار المرتفعة.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="why" class="alt">
+        <div class="container">
+          <div class="section-head reveal"><span class="section-tag">لماذا SAREE MOVE؟</span><h2 class="section-title mask-title"><span>معايير تضمن لك راحة البال</span></h2></div>
+          <div class="grid-4">
+            <div class="card feat tone-cyan glass-sheen reveal"><div class="feat-icon" style="color:#0891b2;">01</div><h4>ضمان سلامة الأثاث</h4><p>عناية مشددة بالزجاج والأجهزة الحساسة طوال مراحل النقل.</p></div>
+            <div class="card feat tone-amber glass-sheen reveal"><div class="feat-icon" style="color:#d97706;">02</div><h4>أسعار شفافة</h4><p>اتفاق واضح قبل التنفيذ بدون أي رسوم مفاجئة بعد الانتهاء.</p></div>
+            <div class="card feat tone-violet glass-sheen reveal"><div class="feat-icon" style="color:#7c3aed;">03</div><h4>فريق مدرب</h4><p>عمالة منظمة ونجارون ذوو خبرة طويلة في التعامل مع الأثاث.</p></div>
+            <div class="card feat tone-rose glass-sheen reveal"><div class="feat-icon" style="color:#e11d48;">04</div><h4>سرعة في التنفيذ</h4><p>خطة عمل مرتبة تُنجز النقل في أقل وقت وبأعلى جودة.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="how" class="dark-sec">
+        <div class="container">
+          <div class="section-head reveal"><span class="section-tag">خطوات بسيطة</span><h2 class="section-title mask-title"><span>كيف ننفذ عملية النقل؟</span></h2><p class="section-sub">أربع خطوات واضحة لنقل منزلك أو مكتبك بدون أي تعقيد.</p></div>
+          <div class="grid-4">
+            <div class="step-card reveal"><span class="step-num">الخطوة 1</span><h4>احجز عبر واتساب</h4><p>حدد التفاصيل في الحاسبة وأرسل طلبك في ثوانٍ.</p></div>
+            <div class="step-card reveal"><span class="step-num">الخطوة 2</span><h4>تأكيد السعر والموعد</h4><p>نتواصل معك فوراً لتأكيد السعر النهائي وموعد الوصول.</p></div>
+            <div class="step-card reveal"><span class="step-num">الخطوة 3</span><h4>التغليف والفك</h4><p>يصل الفريق بمواد التغليف الكاملة لفك وحماية كل قطعة.</p></div>
+            <div class="step-card reveal"><span class="step-num">الخطوة 4</span><h4>النقل والتركيب</h4><p>نقل آمن وترتيب وتركيب الأثاث في مكانك الجديد.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="gallery" class="alt">
+        <div class="container">
+          <div class="section-head reveal"><span class="section-tag">معرض الأعمال</span><h2 class="section-title mask-title"><span>لقطات من تنفيذاتنا</span></h2></div>
+          <div class="bento-gallery">
+            <div class="gallery-item reveal"><img src="https://www.cardboardboxes.co.uk/wp-content/uploads/2026/02/35.png" alt="كراتين مقواة وشريط لاصق" /><div class="gallery-caption">تعبئة وكراتين مقواة</div></div>
+            <div class="gallery-item reveal"><img src="https://www.packagingfirst.co.uk/wp-content/uploads/2022/12/box-covered-by-bubble-wrap-for-protection.jpg" alt="تغليف بابلز للأثاث" /><div class="gallery-caption">تغليف بابلز متكامل</div></div>
+            <div class="gallery-item reveal"><img src="https://img.magnific.com/free-photo/warehouse-with-boxes-delivery-truck_23-2151998655.jpg?semt=ais_hybrid&w=740&q=80" alt="سيارة شحن داخل مخزن كراتين" /><div class="gallery-caption">سيارات نقل ومخازن</div></div>
+            <div class="gallery-item reveal"><img src="https://rrmachinery.sg/wp-content/uploads/elementor/thumbs/Lifting-steel-beam-at-construction-site-rmpeht52u716k282t0p9f9z5u3pf92wkf8tqnguvpc.webp" alt="ونش رفع معدات" /><div class="gallery-caption">رفع بالونش الهيدروليكي</div></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="packages">
+        <div class="container">
+          <div class="section-head reveal"><span class="section-tag">باقات مرنة</span><h2 class="section-title mask-title"><span>اختر الباقة المناسبة لك</span></h2></div>
+          <div class="grid-3">
+            <div class="card pkg-card tone-blue glass-sheen reveal" data-pkg="نقل فقط" data-pack="false" data-rooms="3200"><h3>نقل فقط</h3><div class="price">اقتصادية</div><ul class="list"><li>سيارة مغلقة مجهزة وسائق</li><li>تحميل وتنزيل العفش</li><li>مناسبة للأثاث المغلف مسبقاً</li></ul><button type="button" class="btn btn-outline-dark pkg-select-btn" style="width:100%">اختيار ومزامنة الباقة</button></div>
+            <div class="card pkg-card tone-violet glass-sheen is-selected-pkg reveal" data-pkg="نقل + تغليف جزئي" data-pack="true" data-rooms="3200"><h3>نقل + تغليف جزئي</h3><div class="price">الأكثر طلباً</div><ul class="list"><li>تغليف الزجاج والشاشات والرفائع</li><li>فك وتركيب الغرف الأساسية</li><li>عمالة منظمة ومدربة</li></ul><button type="button" class="btn btn-violet pkg-select-btn" style="width:100%">اختيار ومزامنة الباقة</button></div>
+            <div class="card pkg-card tone-emerald glass-sheen reveal" data-pkg="شامل (VIP)" data-pack="true" data-rooms="4800"><h3>شامل (VIP)</h3><div class="price">تسليم مفتاح</div><ul class="list"><li>تغليف كامل بكراتين وبابلز</li><li>فك وتركيب كامل + ونش عند الحاجة</li><li>أولوية في المواعيد والمتابعة</li></ul><button type="button" class="btn btn-emerald pkg-select-btn" style="width:100%">اختيار ومزامنة الباقة</button></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="vault" class="dark-sec">
+        <div class="container">
+          <div class="section-head reveal"><span class="section-tag">أرشيف محلي آمن</span><h2 class="section-title mask-title"><span>منطقة حفظ المعلومات والملاحظات</span></h2><p class="section-sub">تُحفظ تلقائياً على متصفحك (طلبات الحجز + ملاحظاتك الخاصة) مع إمكانية البحث والتصدير.</p></div>
+          <div class="vault-layout">
+            <div class="card tone-cyan glass-sheen reveal">
+              <h3 style="font-size:0.98rem; font-weight:900; margin-bottom:8px; color:#0369a1;">إضافة سجل / ملاحظة جديدة</h3>
+              <form id="vaultForm">
+                <div><label for="vTitle">العنوان / اسم العميل</label><input id="vTitle" required placeholder="مثال: حجز أستاذ محمود - التجمع" /></div>
+                <div class="row-2">
+                  <div><label for="vPhone">الموبايل</label><input id="vPhone" placeholder="01xxxxxxxxx" /></div>
+                  <div><label for="vDate">الموعد / التاريخ</label><input id="vDate" type="date" /></div>
+                </div>
+                <div class="row-2">
+                  <div><label for="vFrom">من</label><input id="vFrom" placeholder="مدينة نصر" /></div>
+                  <div><label for="vTo">إلى</label><input id="vTo" placeholder="الشيخ زايد" /></div>
+                </div>
+                <div><label for="vNotes">ملاحظات وتفاصيل</label><textarea id="vNotes" rows="3" placeholder="سعر متفق عليه، عدد كراتين، قطع حساسة..."></textarea></div>
+                <button class="btn btn-aqua" type="submit">حفظ في الأرشيف</button>
+              </form>
+            </div>
+            <div class="card tone-violet glass-sheen reveal">
+              <div class="vault-toolbar">
+                <input id="vaultSearch" placeholder="ابحث بالاسم، المنطقة، أو الملاحظات..." style="max-width:260px;" />
+                <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                  <button type="button" class="btn btn-outline-dark btn-sm" id="exportVault">تصدير JSON</button>
+                  <button type="button" class="btn btn-danger btn-sm" id="clearVault">مسح الكل</button>
+                </div>
+              </div>
+              <div class="vault-list" id="vaultList"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="alt">
+        <div class="container">
+          <div class="section-head reveal"><span class="section-tag">آراء عملائنا</span><h2 class="section-title mask-title"><span>ثقة نعتز بها</span></h2></div>
+          <div class="bento-reviews">
+            <div class="card review tone-amber glass-sheen reveal"><div class="stars">★★★★★</div><p>«نقلوا شقتي في التجمع بالكامل في يوم واحد، التغليف كان ممتاز ومافيش ولا قطعة اتخدشت.»</p><div class="review-author">م. كريم عادل — التجمع الخامس</div></div>
+            <div class="card review tone-rose glass-sheen reveal"><div class="stars">★★★★★</div><p>«النجارين فكوا وركبوا المطبخ وغرف النوم بدقة شديدة، والمواعيد مضبوطة جداً.»</p><div class="review-author">أ. سارة حسن — مدينة نصر</div></div>
+            <div class="card review tone-emerald glass-sheen reveal"><div class="stars">★★★★★</div><p>«الونش الهيدروليكي سهّل رفع العفش للدور التاسع بكل أمان وبسعر واضح من الأول.»</p><div class="review-author">د. محمد فؤاد — الشيخ زايد</div></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="faq">
+        <div class="container">
+          <div class="section-head reveal"><span class="section-tag">أسئلة شائعة</span><h2 class="section-title mask-title"><span>إجابات سريعة قبل الحجز</span></h2></div>
+          <div class="faq-wrap">
+            <details class="faq reveal"><summary>هل التغليف يشمل الكراتين والبابلز؟</summary><p>نعم، عند اختيار خدمة التغليف الكامل نوفر جميع الكراتين المقواة، رولات البابلز، والاسترتش الصناعي.</p></details>
+            <details class="faq reveal"><summary>كم يستغرق نقل شقة 3 غرف؟</summary><p>عادةً ما بين 5 إلى 8 ساعات شاملة الفك والتغليف والنقل والتركيب حسب الدور والمسافة.</p></details>
+            <details class="faq reveal"><summary>هل السعر في الحاسبة نهائي؟</summary><p>السعر في الحاسبة تقديري مبدئي، ويتم تأكيد السعر النهائي معك بعد مراجعة التفاصيل على واتساب.</p></details>
+          </div>
+        </div>
+      </section>
+
+      <section id="booking" class="alt">
+        <div class="container">
+          <div class="card tone-blue glass-sheen reveal" style="max-width: 780px; margin: 0 auto;">
+            <div class="section-head" style="margin-bottom: 14px;"><span class="section-tag" style="color:#0284c7;">تواصل سريع</span><h2 class="section-title" style="color:#0f172a;">احجز موعد النقل الآن</h2><p class="section-sub" style="color:var(--muted);">املأ البيانات لتجهيز رسالة واتساب وحفظ نسخة تلقائية في منطقة المحفوظات.</p></div>
+            <form id="bookingForm">
+              <div class="row-2">
+                <div><label for="name">الاسم</label><input id="name" required placeholder="مثال: أحمد محمود" /></div>
+                <div><label for="phone">رقم الموبايل</label><input id="phone" required placeholder="01xxxxxxxxx" /></div>
               </div>
               <div class="row-2">
-                <div>
-                  <label for="vFrom">من</label>
-                  <input id="vFrom" placeholder="مدينة نصر" />
-                </div>
-                <div>
-                  <label for="vTo">إلى</label>
-                  <input id="vTo" placeholder="الشيخ زايد" />
-                </div>
+                <div><label for="fromArea">من منطقة / شارع</label><input id="fromArea" required placeholder="مثال: مدينة نصر - عباس العقاد" /></div>
+                <div><label for="toArea">إلى منطقة / شارع</label><input id="toArea" required placeholder="مثال: التجمع الخامس - النرجس" /></div>
               </div>
-              <div>
-                <label for="vNotes">ملاحظات وتفاصيل</label>
-                <textarea id="vNotes" rows="3" placeholder="سعر متفق عليه، عدد كراتين، قطع حساسة..."></textarea>
-              </div>
-              <button class="btn btn-gold" type="submit">حفظ في الأرشيف</button>
+              <div><label for="notes">ملاحظات إضافية</label><textarea id="notes" rows="2" placeholder="قطع حساسة، موعد مفضل، أو طلبات خاصة..."></textarea></div>
+              <button class="btn btn-violet" type="submit" style="padding:11px;">إرسال الطلب عبر واتساب وحفظه</button>
             </form>
           </div>
-
-          <div class="card reveal" style="color:var(--ink);" data-tilt="3">
-            <div class="vault-toolbar">
-              <input id="vaultSearch" placeholder="ابحث بالاسم، المنطقة، أو الملاحظات..." style="max-width:260px;" />
-              <div style="display:flex; gap:6px; flex-wrap:wrap;">
-                <button type="button" class="btn btn-outline-dark btn-sm" id="exportVault">تصدير JSON</button>
-                <button type="button" class="btn btn-danger btn-sm" id="clearVault">مسح الكل</button>
-              </div>
-            </div>
-            <div class="vault-list" id="vaultList"></div>
-          </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </main>
 
-    <!-- آراء العملاء -->
-    <section class="alt">
+    <footer>
       <div class="container">
-        <div class="section-head reveal">
-          <span class="section-tag">آراء عملائنا</span>
-          <h2 class="section-title">ثقة نعتز بها</h2>
-        </div>
-        <div class="grid-3">
-          <div class="card review reveal" data-tilt="4"><div class="stars">★★★★★</div><p>«نقلوا شقتي في التجمع بالكامل في يوم واحد، التغليف كان ممتاز ومافيش ولا قطعة اتخدشت.»</p><div class="review-author">م. كريم عادل — التجمع الخامس</div></div>
-          <div class="card review reveal" data-tilt="4"><div class="stars">★★★★★</div><p>«النجارين فكوا وركبوا المطبخ وغرف النوم بدقة شديدة، والمواعيد مضبوطة جداً.»</p><div class="review-author">أ. سارة حسن — مدينة نصر</div></div>
-          <div class="card review reveal" data-tilt="4"><div class="stars">★★★★★</div><p>«الونش الهيدروليكي سهّل رفع العفش للدور التاسع بكل أمان وبسعر واضح من الأول.»</p><div class="review-author">د. محمد فؤاد — الشيخ زايد</div></div>
-        </div>
+        SAREE MOVE لنقل وتغليف الأثاث — للتواصل المباشر:
+        <a href="tel:01067159079">01067159079</a> / <a href="tel:01158283025">01158283025</a>
+        — جميع الحقوق محفوظة © 2026
       </div>
-    </section>
+    </footer>
+  </div>
 
-    <!-- الأسئلة الشائعة -->
-    <section id="faq">
-      <div class="container">
-        <div class="section-head reveal">
-          <span class="section-tag">أسئلة شائعة</span>
-          <h2 class="section-title">إجابات سريعة قبل الحجز</h2>
-        </div>
-        <div class="faq-wrap">
-          <details class="faq reveal"><summary>هل التغليف يشمل الكراتين والبابلز؟</summary><p>نعم، عند اختيار خدمة التغليف الكامل نوفر جميع الكراتين المقواة، رولات البابلز، والاسترتش الصناعي.</p></details>
-          <details class="faq reveal"><summary>كم يستغرق نقل شقة 3 غرف؟</summary><p>عادةً ما بين 5 إلى 8 ساعات شاملة الفك والتغليف والنقل والتركيب حسب الدور والمسافة.</p></details>
-          <details class="faq reveal"><summary>هل السعر في الحاسبة نهائي؟</summary><p>السعر في الحاسبة تقديري مبدئي، ويتم تأكيد السعر النهائي معك بعد مراجعة التفاصيل على واتساب.</p></details>
-        </div>
-      </div>
-    </section>
-
-    <!-- الحجز -->
-    <section id="booking" class="alt">
-      <div class="container">
-        <div class="card reveal" style="max-width: 780px; margin: 0 auto; border-color: var(--gold);" data-tilt="3">
-          <div class="section-head" style="margin-bottom: 14px;">
-            <span class="section-tag">تواصل سريع</span>
-            <h2 class="section-title" style="color:var(--ink);">احجز موعد النقل الآن</h2>
-            <p class="section-sub" style="color:var(--muted);">املأ البيانات لتجهيز رسالة واتساب وحفظ نسخة تلقائية في منطقة المحفوظات.</p>
-          </div>
-          <form id="bookingForm">
-            <div class="row-2">
-              <div><label for="name">الاسم</label><input id="name" required placeholder="مثال: أحمد محمود" /></div>
-              <div><label for="phone">رقم الموبايل</label><input id="phone" required placeholder="01xxxxxxxxx" /></div>
-            </div>
-            <div class="row-2">
-              <div><label for="fromArea">من منطقة / شارع</label><input id="fromArea" required placeholder="مثال: مدينة نصر - عباس العقاد" /></div>
-              <div><label for="toArea">إلى منطقة / شارع</label><input id="toArea" required placeholder="مثال: التجمع الخامس - النرجس" /></div>
-            </div>
-            <div><label for="notes">ملاحظات إضافية</label><textarea id="notes" rows="2" placeholder="قطع حساسة، موعد مفضل، أو طلبات خاصة..."></textarea></div>
-            <button class="btn btn-gold" type="submit" style="padding:11px;">إرسال الطلب عبر واتساب وحفظه</button>
-          </form>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- زر عائم للاتصال -->
   <div class="floating-call-wrap" id="floatingCallWrap">
     <div class="call-menu" role="menu">
       <a class="call-option" href="tel:01067159079">اتصال 1 <span>01067159079</span></a>
@@ -986,21 +665,65 @@
     <button type="button" class="floating-call-btn" id="floatingCallBtn" aria-label="اتصال سريع">اتصال</button>
   </div>
 
-  <footer>
-    <div class="container">
-      سريع موف لنقل وتغليف الأثاث — للتواصل المباشر:
-      <a href="tel:01067159079">01067159079</a> / <a href="tel:01158283025">01158283025</a>
-      — جميع الحقوق محفوظة © 2026
-    </div>
-  </footer>
-
   <script>
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    // ===== كشف تلقائي للجهاز (موبايل / كمبيوتر) =====
-    const deviceToggleBtn = document.getElementById("deviceToggleBtn");
-    let manualDeviceMode = null; // null = تلقائي
+    const introWordEl = document.getElementById("introWord");
+    if (introWordEl) {
+      const text = "SAREE MOVE";
+      let charIndex = 0;
+      for (const ch of text) {
+        if (ch === " ") {
+          const sp = document.createElement("span"); sp.className = "space"; sp.setAttribute("aria-hidden", "true"); introWordEl.appendChild(sp);
+        } else {
+          const span = document.createElement("span"); span.className = "char"; span.style.setProperty("--i", String(charIndex++)); span.textContent = ch; introWordEl.appendChild(span);
+        }
+      }
+    }
 
+    const introEl = document.getElementById("cinematic-intro");
+    const skipBtn = document.getElementById("skipIntro");
+    let introFinished = false, fadeTimer = null, doneTimer = null;
+
+    function finishIntro() {
+      if (introFinished) return;
+      introFinished = true; clearTimeout(fadeTimer); clearTimeout(doneTimer);
+      if (introEl) introEl.classList.add("fade-out");
+      setTimeout(() => {
+        if (introEl) introEl.classList.add("done");
+        document.body.classList.remove("intro-active"); document.body.classList.add("site-ready"); updateScrollEffects();
+      }, 1350);
+    }
+    fadeTimer = setTimeout(() => { if (!introFinished && introEl) introEl.classList.add("fade-out"); }, 6700);
+    doneTimer = setTimeout(finishIntro, 8100);
+    if (skipBtn) skipBtn.addEventListener("click", finishIntro);
+
+    function initAbyssSmokeCanvas() {
+      const canvas = document.getElementById("intro-canvas");
+      if (!canvas || prefersReducedMotion) return;
+      const ctx = canvas.getContext("2d");
+      let w = 0, h = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+      function resize() { w = Math.max(window.innerWidth, 1); h = Math.max(window.innerHeight, 1); canvas.width = w * dpr; canvas.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+      resize(); window.addEventListener("resize", resize, { passive: true });
+      const wisps = Array.from({ length: 5 }, (_, i) => ({ x: w * (0.22 + i * 0.14), y: h * (0.48 + (i % 2 === 0 ? 0.08 : -0.06)), r: 130 + i * 32, vx: (i % 2 === 0 ? 1 : -1) * 0.14, vy: -0.05, a: 0.024 }));
+      function tick() {
+        if (introFinished) return;
+        ctx.fillStyle = "#000000"; ctx.fillRect(0, 0, w, h);
+        for (const p of wisps) {
+          p.x += p.vx; p.y += p.vy;
+          if (p.x < -p.r) p.x = w + p.r; if (p.x > w + p.r) p.x = -p.r;
+          const g = ctx.createRadialGradient(p.x, p.y, 10, p.x, p.y, p.r);
+          g.addColorStop(0, `rgba(125, 211, 252, ${p.a})`); g.addColorStop(1, "rgba(0, 0, 0, 0)");
+          ctx.fillStyle = g; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+        }
+        requestAnimationFrame(tick);
+      }
+      tick();
+    }
+    initAbyssSmokeCanvas();
+
+    const deviceToggleBtn = document.getElementById("deviceToggleBtn");
+    let manualDeviceMode = null;
     function detectDeviceMode() {
       if (manualDeviceMode) return manualDeviceMode;
       const isTouch = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
@@ -1008,424 +731,164 @@
       const isMobileUA = /Android|iPhone|iPad|iPod|Mobile|Opera Mini|IEMobile/i.test(navigator.userAgent);
       return (isSmall || (isTouch && isMobileUA)) ? "mobile" : "desktop";
     }
-
     function applyDeviceMode() {
       const mode = detectDeviceMode();
       document.documentElement.classList.remove("device-mobile", "device-desktop");
       document.documentElement.classList.add(mode === "mobile" ? "device-mobile" : "device-desktop");
-      if (deviceToggleBtn) {
-        const prefix = manualDeviceMode ? "يدوي: " : "تلقائي: ";
-        deviceToggleBtn.textContent = prefix + (mode === "mobile" ? "موبايل" : "PC");
-      }
+      if (deviceToggleBtn) deviceToggleBtn.textContent = (manualDeviceMode ? "يدوي: " : "تلقائي: ") + (mode === "mobile" ? "موبايل" : "PC");
     }
+    applyDeviceMode(); window.addEventListener("resize", applyDeviceMode, { passive: true });
+    if (deviceToggleBtn) deviceToggleBtn.addEventListener("click", () => { manualDeviceMode = detectDeviceMode() === "mobile" ? "desktop" : "mobile"; applyDeviceMode(); });
 
-    applyDeviceMode();
-    window.addEventListener("resize", applyDeviceMode, { passive: true });
-    if (deviceToggleBtn) {
-      deviceToggleBtn.addEventListener("click", () => {
-        const current = detectDeviceMode();
-        manualDeviceMode = current === "mobile" ? "desktop" : "mobile";
-        applyDeviceMode();
-      });
+    const scrollProgressEl = document.getElementById("scrollProgress"), mainHeaderEl = document.getElementById("mainHeader"), navLinks = Array.from(document.querySelectorAll(".nav-links a[data-nav]")), trackedSections = navLinks.map(a => document.getElementById(a.dataset.nav)).filter(Boolean);
+    let scrollTicking = false;
+    function updateScrollEffects() {
+      const maxScroll = Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
+      if (scrollProgressEl) scrollProgressEl.style.width = Math.min(Math.max((window.scrollY / maxScroll) * 100, 0), 100).toFixed(2) + "%";
+      if (mainHeaderEl) mainHeaderEl.classList.toggle("scrolled", window.scrollY > 24);
+      const marker = window.scrollY + 150; let activeId = "";
+      for (const sec of trackedSections) if (sec.offsetTop <= marker) activeId = sec.id;
+      navLinks.forEach(a => a.classList.toggle("active", a.dataset.nav === activeId));
+      scrollTicking = false;
     }
+    window.addEventListener("scroll", () => { if (!scrollTicking) { scrollTicking = true; requestAnimationFrame(updateScrollEffects); } }, { passive: true });
 
-    // ===== زر الاتصال العائم =====
-    const callWrap = document.getElementById("floatingCallWrap");
-    const callBtn = document.getElementById("floatingCallBtn");
-    callBtn.addEventListener("click", (e) => {
-      e.stopPropagation();
-      callWrap.classList.toggle("open");
-    });
-    document.addEventListener("click", (e) => {
-      if (!callWrap.contains(e.target)) callWrap.classList.remove("open");
-    });
+    const callWrap = document.getElementById("floatingCallWrap"), callBtn = document.getElementById("floatingCallBtn");
+    callBtn.addEventListener("click", (e) => { e.stopPropagation(); callWrap.classList.toggle("open"); });
+    document.addEventListener("click", (e) => { if (!callWrap.contains(e.target)) callWrap.classList.remove("open"); });
 
-    // ===== تتبع الماوس العام + العين التفاعلية في البداية =====
-    const introEl = document.getElementById("cinematic-intro");
-    const introContent = document.getElementById("introContent");
-    const introPupil = document.getElementById("introPupil");
-    const enterSiteBtn = document.getElementById("enterSiteBtn");
-    const skipBtn = document.getElementById("skipIntro");
-
-    function closeIntro() {
-      if (introEl && !introEl.classList.contains("hide")) {
-        introEl.classList.add("hide");
-      }
-    }
-    const introTimer = setTimeout(closeIntro, 3600);
-    if (enterSiteBtn) enterSiteBtn.addEventListener("click", () => { clearTimeout(introTimer); closeIntro(); });
-    if (skipBtn) skipBtn.addEventListener("click", () => { clearTimeout(introTimer); closeIntro(); });
-
-    let pointerX = window.innerWidth * 0.5;
-    let pointerY = window.innerHeight * 0.5;
-
+    let pointerX = window.innerWidth * 0.5, pointerY = window.innerHeight * 0.5;
     window.addEventListener("pointermove", (e) => {
-      pointerX = e.clientX;
-      pointerY = e.clientY;
-      const mxPct = (pointerX / window.innerWidth) * 100;
-      const myPct = (pointerY / window.innerHeight) * 100;
-      document.documentElement.style.setProperty("--mx", mxPct.toFixed(1) + "%");
-      document.documentElement.style.setProperty("--my", myPct.toFixed(1) + "%");
-
-      if (!prefersReducedMotion && detectDeviceMode() === "desktop" && introEl && !introEl.classList.contains("hide")) {
-        const nx = (pointerX / window.innerWidth - 0.5) * 2;
-        const ny = (pointerY / window.innerHeight - 0.5) * 2;
-        if (introContent) {
-          introContent.style.setProperty("--rx", (-ny * 7).toFixed(2) + "deg");
-          introContent.style.setProperty("--ry", (nx * 9).toFixed(2) + "deg");
-        }
-        if (introPupil) {
-          introPupil.style.setProperty("--px", (nx * 18).toFixed(1) + "px");
-          introPupil.style.setProperty("--py", (ny * 8).toFixed(1) + "px");
-        }
-      }
+      pointerX = e.clientX; pointerY = e.clientY;
+      document.documentElement.style.setProperty("--mx", ((pointerX / window.innerWidth) * 100).toFixed(1) + "%");
+      document.documentElement.style.setProperty("--my", ((pointerY / window.innerHeight) * 100).toFixed(1) + "%");
     }, { passive: true });
 
-    // ===== خلفية Canvas تفاعلية (للبداية والهيرو) =====
-    function initParticleField(canvasId, count) {
-      const canvas = document.getElementById(canvasId);
+    // أمواج مائية انسيابية في Canvas الهيرو
+    function initHeroWaves() {
+      const canvas = document.getElementById("hero-canvas");
       if (!canvas || prefersReducedMotion) return;
       const ctx = canvas.getContext("2d");
-      let w = 0, h = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const pts = [];
-
-      function resize() {
-        const rect = canvas.parentElement.getBoundingClientRect();
-        w = Math.max(rect.width, 1);
-        h = Math.max(rect.height, 1);
-        canvas.width = w * dpr;
-        canvas.height = h * dpr;
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      }
-
-      resize();
-      window.addEventListener("resize", resize, { passive: true });
-
-      const actualCount = detectDeviceMode() === "mobile" ? Math.max(16, Math.floor(count * 0.45)) : count;
-      for (let i = 0; i < actualCount; i++) {
-        pts.push({
-          x: Math.random() * w,
-          y: Math.random() * h,
-          vx: (Math.random() - 0.5) * 0.45,
-          vy: (Math.random() - 0.5) * 0.45,
-          r: 1.2 + Math.random() * 2.1
-        });
-      }
-
+      let w = 0, h = 0, dpr = Math.min(window.devicePixelRatio || 1, 2), t = 0;
+      function resize() { const r = canvas.parentElement.getBoundingClientRect(); w = Math.max(r.width, 1); h = Math.max(r.height, 1); canvas.width = w * dpr; canvas.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+      resize(); window.addEventListener("resize", resize, { passive: true });
+      const waves = [
+        { amp: 24, len: 0.006, speed: 0.015, y: 0.35, color: "rgba(56, 189, 248, 0.22)" },
+        { amp: 18, len: 0.009, speed: -0.012, y: 0.62, color: "rgba(192, 132, 252, 0.18)" },
+        { amp: 22, len: 0.007, speed: 0.009, y: 0.84, color: "rgba(52, 211, 153, 0.18)" }
+      ];
       function tick() {
-        ctx.clearRect(0, 0, w, h);
-        const rect = canvas.getBoundingClientRect();
-        const lx = pointerX - rect.left;
-        const ly = pointerY - rect.top;
-
-        for (let i = 0; i < pts.length; i++) {
-          const p = pts[i];
-          const dx = lx - p.x;
-          const dy = ly - p.y;
-          const dist = Math.hypot(dx, dy);
-
-          if (dist < 170 && dist > 1) {
-            p.vx += (dx / dist) * 0.03;
-            p.vy += (dy / dist) * 0.03;
+        t += 1; ctx.clearRect(0, 0, w, h);
+        for (const wave of waves) {
+          ctx.beginPath(); ctx.moveTo(0, h);
+          for (let x = 0; x <= w; x += 14) {
+            const y = h * wave.y + Math.sin(x * wave.len + t * wave.speed) * wave.amp;
+            ctx.lineTo(x, y);
           }
-
-          p.x += p.vx;
-          p.y += p.vy;
-          p.vx *= 0.985;
-          p.vy *= 0.985;
-
-          if (p.x < 0) p.x = w;
-          if (p.x > w) p.x = 0;
-          if (p.y < 0) p.y = h;
-          if (p.y > h) p.y = 0;
-
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-          ctx.fillStyle = "rgba(201, 162, 75, 0.72)";
-          ctx.fill();
-
-          for (let j = i + 1; j < pts.length; j++) {
-            const q = pts[j];
-            const d = Math.hypot(p.x - q.x, p.y - q.y);
-            if (d < 105) {
-              ctx.beginPath();
-              ctx.moveTo(p.x, p.y);
-              ctx.lineTo(q.x, q.y);
-              ctx.strokeStyle = `rgba(201, 162, 75, ${(1 - d / 105) * 0.22})`;
-              ctx.lineWidth = 0.8;
-              ctx.stroke();
-            }
-          }
+          ctx.lineTo(w, h); ctx.closePath(); ctx.fillStyle = wave.color; ctx.fill();
         }
         requestAnimationFrame(tick);
       }
       tick();
     }
+    initHeroWaves();
 
-    initParticleField("intro-canvas", 42);
-    initParticleField("hero-canvas", 48);
-
-    // ===== ميل ثلاثي الأبعاد + إضاءة متابعة للكروت (كمبيوتر فقط) =====
-    if (!prefersReducedMotion) {
-      document.querySelectorAll("[data-tilt]").forEach((el) => {
-        const maxDeg = Number(el.dataset.tilt) || 5;
-        const img = el.querySelector("img");
-
-        el.addEventListener("pointermove", (e) => {
-          if (detectDeviceMode() !== "desktop") return;
-          const r = el.getBoundingClientRect();
-          const px = (e.clientX - r.left) / r.width;
-          const py = (e.clientY - r.top) / r.height;
-          const ry = (px - 0.5) * maxDeg * 2;
-          const rx = (0.5 - py) * maxDeg * 2;
-
-          el.style.setProperty("--cx", (px * 100).toFixed(1) + "%");
-          el.style.setProperty("--cy", (py * 100).toFixed(1) + "%");
-          el.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
-
-          if (img) {
-            img.style.setProperty("--ix", ((0.5 - px) * 14).toFixed(1) + "px");
-            img.style.setProperty("--iy", ((0.5 - py) * 10).toFixed(1) + "px");
-          }
-        });
-
-        el.addEventListener("pointerleave", () => {
-          el.style.transform = "";
-          if (img) {
-            img.style.setProperty("--ix", "0px");
-            img.style.setProperty("--iy", "0px");
-          }
-        });
-      });
+    function formatStatValue(val, el) {
+      const formatted = el.dataset.format === "comma" ? Math.round(val).toLocaleString("en-US") : String(Math.round(val));
+      return `${el.dataset.prefix || ""}${formatted}${el.dataset.suffix || ""}`;
+    }
+    function runStatCounter(el) {
+      if (el.dataset.counted === "true") return;
+      el.dataset.counted = "true";
+      const target = Number(el.dataset.target) || 0, duration = Number(el.dataset.duration) || 1550;
+      if (prefersReducedMotion) { el.textContent = formatStatValue(target, el); return; }
+      const startTime = performance.now(), easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
+      function step(now) { const p = Math.min((now - startTime) / duration, 1); el.textContent = formatStatValue(target * easeOutCubic(p), el); if (p < 1) requestAnimationFrame(step); }
+      requestAnimationFrame(step);
+    }
+    const statsBarEl = document.getElementById("statsBar"), statEls = Array.from(document.querySelectorAll(".stat-num[data-target]"));
+    if (statsBarEl && statEls.length) {
+      const statsObs = new IntersectionObserver((entries) => { entries.forEach((entry) => { if (entry.isIntersecting) { statEls.forEach((el, i) => setTimeout(() => runStatCounter(el), i * 110)); statsObs.unobserve(entry.target); } }); }, { threshold: 0.25 });
+      statsObs.observe(statsBarEl);
     }
 
-    // ===== ظهور العناصر عند التمرير =====
-    const revealObs = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("visible");
-          revealObs.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.12 });
+    document.querySelectorAll(".grid-3, .grid-4, .stats-grid, .bento-gallery, .bento-reviews").forEach((group) => {
+      Array.from(group.children).forEach((child, idx) => { if (child.classList.contains("reveal")) child.style.setProperty("--reveal-delay", `${Math.min(idx * 90, 270)}ms`); });
+    });
+    const revealObs = new IntersectionObserver((entries) => { entries.forEach((entry) => { if (entry.isIntersecting) { entry.target.classList.add("visible"); revealObs.unobserve(entry.target); } }); }, { threshold: 0.12, rootMargin: "0px 0px -30px 0px" });
     document.querySelectorAll(".reveal").forEach((el) => revealObs.observe(el));
 
-    // ===== الحاسبة التقديرية =====
-    const roomsEl = document.getElementById("rooms");
-    const areaEl = document.getElementById("area");
-    const floorEl = document.getElementById("floor");
-    const liftTypeEl = document.getElementById("liftType");
-    const packOptEl = document.getElementById("packOpt");
-    const estPriceEl = document.getElementById("estPrice");
-    const calcBreakdownEl = document.getElementById("calcBreakdown");
-
-    function getSelectedText(el) {
-      if (!el || !el.options || el.selectedIndex < 0) return "";
-      return el.options[el.selectedIndex].text.trim();
+    const roomsEl = document.getElementById("rooms"), areaEl = document.getElementById("area"), floorEl = document.getElementById("floor"), liftTypeEl = document.getElementById("liftType"), packOptEl = document.getElementById("packOpt"), estPriceEl = document.getElementById("estPrice"), calcBreakdownEl = document.getElementById("calcBreakdown"), selectedPkgLabelEl = document.getElementById("selectedPkgLabel");
+    let currentPackageName = "نقل + تغليف جزئي", displayedPrice = 0, priceRafId = null;
+    function getSelectedText(el) { return (!el || !el.options || el.selectedIndex < 0) ? "" : el.options[el.selectedIndex].text.trim(); }
+    function animatePriceTo(targetTotal) {
+      if (priceRafId) cancelAnimationFrame(priceRafId);
+      if (prefersReducedMotion) { displayedPrice = targetTotal; estPriceEl.textContent = targetTotal.toLocaleString("ar-EG") + " ج.م"; return; }
+      const start = displayedPrice || targetTotal, startTime = performance.now(), duration = 420, easeOut = (t) => 1 - Math.pow(1 - t, 3);
+      function frame(now) { const p = Math.min((now - startTime) / duration, 1); estPriceEl.textContent = Math.round(start + (targetTotal - start) * easeOut(p)).toLocaleString("ar-EG") + " ج.م"; if (p < 1) priceRafId = requestAnimationFrame(frame); else { displayedPrice = targetTotal; estPriceEl.textContent = targetTotal.toLocaleString("ar-EG") + " ج.م"; } }
+      priceRafId = requestAnimationFrame(frame);
     }
-
     function updateEstimate() {
-      const base = Number(roomsEl.value) || 0;
-      const areaFee = Number(areaEl.value) || 0;
-      const floor = Number(floorEl.value) || 0;
-      const liftType = liftTypeEl.value;
-      const packing = packOptEl.checked ? 1000 : 0;
-
-      let liftFee = 0;
-      let liftNote = "أسانسير متاح (بدون رسوم رفع)";
-      if (liftType === "stairs" && floor > 1) {
-        liftFee = (floor - 1) * 200;
-        liftNote = "سلم يدوي: " + liftFee.toLocaleString("ar-EG") + " ج.م";
-      } else if (liftType === "winch") {
-        liftFee = 1200 + (floor > 4 ? (floor - 4) * 150 : 0);
-        liftNote = "ونش هيدروليكي: " + liftFee.toLocaleString("ar-EG") + " ج.م";
-      }
-
-      const total = base + areaFee + liftFee + packing;
-      estPriceEl.textContent = total.toLocaleString("ar-EG") + " ج.م";
-      calcBreakdownEl.textContent =
-        "أساسي: " + base.toLocaleString("ar-EG") +
-        " | منطقة: " + areaFee.toLocaleString("ar-EG") +
-        " | " + liftNote +
-        " | تغليف: " + packing.toLocaleString("ar-EG");
+      const base = Number(roomsEl.value) || 0, areaFee = Number(areaEl.value) || 0, floor = Number(floorEl.value) || 0, liftType = liftTypeEl.value, packing = packOptEl.checked ? 1000 : 0;
+      let liftFee = 0, liftNote = "أسانسير متاح (بدون رسوم رفع)";
+      if (liftType === "stairs" && floor > 1) { liftFee = (floor - 1) * 200; liftNote = "سلم يدوي: " + liftFee.toLocaleString("ar-EG") + " ج.م"; }
+      else if (liftType === "winch") { liftFee = 1200 + (floor > 4 ? (floor - 4) * 150 : 0); liftNote = "ونش هيدروليكي: " + liftFee.toLocaleString("ar-EG") + " ج.م"; }
+      animatePriceTo(base + areaFee + liftFee + packing);
+      calcBreakdownEl.textContent = "باقة: " + currentPackageName + " | أساسي: " + base.toLocaleString("ar-EG") + " | منطقة: " + areaFee.toLocaleString("ar-EG") + " | " + liftNote + " | تغليف: " + packing.toLocaleString("ar-EG");
     }
-
     [roomsEl, areaEl, floorEl, liftTypeEl, packOptEl].forEach(el => el && el.addEventListener("change", updateEstimate));
     updateEstimate();
 
-    // ===== منطقة حفظ المعلومات (localStorage) =====
-    const VAULT_KEY = "saree_move_vault_v1";
-    const vaultListEl = document.getElementById("vaultList");
-    const vaultSearchEl = document.getElementById("vaultSearch");
-
-    function loadVault() {
-      try {
-        const raw = localStorage.getItem(VAULT_KEY);
-        return raw ? JSON.parse(raw) : [];
-      } catch {
-        return [];
-      }
-    }
-
-    function saveVault(items) {
-      localStorage.setItem(VAULT_KEY, JSON.stringify(items));
-    }
-
-    function escapeHtml(str) {
-      return String(str || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-
-    function addVaultRecord(record) {
-      const items = loadVault();
-      items.unshift({
-        id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
-        createdAt: new Date().toLocaleString("ar-EG"),
-        ...record
+    const pkgCards = Array.from(document.querySelectorAll(".pkg-card[data-pkg]"));
+    pkgCards.forEach(card => {
+      const btn = card.querySelector(".pkg-select-btn");
+      if (!btn) return;
+      btn.addEventListener("click", () => {
+        currentPackageName = card.dataset.pkg || "نقل + تغليف جزئي";
+        if (selectedPkgLabelEl) selectedPkgLabelEl.textContent = currentPackageName;
+        if (card.dataset.pack !== undefined) packOptEl.checked = card.dataset.pack === "true";
+        if (card.dataset.rooms) roomsEl.value = card.dataset.rooms;
+        pkgCards.forEach(c => c.classList.remove("is-selected-pkg")); card.classList.add("is-selected-pkg");
+        updateEstimate(); document.getElementById("booking").scrollIntoView({ behavior: "smooth" });
       });
-      saveVault(items);
-      renderVault();
-    }
+    });
 
+    const VAULT_KEY = "saree_move_vault_v1", vaultListEl = document.getElementById("vaultList"), vaultSearchEl = document.getElementById("vaultSearch");
+    function loadVault() { try { return JSON.parse(localStorage.getItem(VAULT_KEY) || "[]"); } catch { return []; } }
+    function saveVault(items) { localStorage.setItem(VAULT_KEY, JSON.stringify(items)); }
+    function escapeHtml(str) { return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+    function addVaultRecord(record) { const items = loadVault(); items.unshift({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), createdAt: new Date().toLocaleString("ar-EG"), ...record }); saveVault(items); renderVault(); }
     function renderVault() {
       const q = (vaultSearchEl.value || "").trim().toLowerCase();
-      const items = loadVault().filter(item => {
-        const hay = [item.title, item.phone, item.from, item.to, item.notes, item.price, item.tag]
-          .join(" ").toLowerCase();
-        return !q || hay.includes(q);
-      });
-
-      if (!items.length) {
-        vaultListEl.innerHTML = '<div class="vault-empty">لا توجد سجلات محفوظة بعد. أضف ملاحظة أو أرسل طلب حجز ليُحفظ تلقائياً.</div>';
-        return;
-      }
-
+      const items = loadVault().filter(item => [item.title, item.phone, item.from, item.to, item.notes, item.price, item.tag].join(" ").toLowerCase().includes(q));
+      if (!items.length) { vaultListEl.innerHTML = '<div class="vault-empty">لا توجد سجلات محفوظة بعد.</div>'; return; }
       vaultListEl.innerHTML = items.map(item => `
         <div class="vault-item" data-id="${escapeHtml(item.id)}">
-          <div class="vault-top">
-            <span class="vault-name">${escapeHtml(item.title)}</span>
-            <span class="vault-tag">${escapeHtml(item.tag || "ملاحظة")}${item.price ? " • " + escapeHtml(item.price) : ""}</span>
-          </div>
-          <div class="vault-meta">
-            ${item.phone ? "موبايل: " + escapeHtml(item.phone) + " | " : ""}
-            ${item.date ? "موعد: " + escapeHtml(item.date) + " | " : ""}
-            ${(item.from || item.to) ? escapeHtml(item.from || "-") + " ← " + escapeHtml(item.to || "-") + " | " : ""}
-            حُفظ: ${escapeHtml(item.createdAt)}
-          </div>
+          <div class="vault-top"><span class="vault-name">${escapeHtml(item.title)}</span><span class="vault-tag">${escapeHtml(item.tag || "ملاحظة")}${item.price ? " • " + escapeHtml(item.price) : ""}</span></div>
+          <div class="vault-meta">${item.phone ? "موبايل: " + escapeHtml(item.phone) + " | " : ""}${item.date ? "موعد: " + escapeHtml(item.date) + " | " : ""}${(item.from || item.to) ? escapeHtml(item.from || "-") + " ← " + escapeHtml(item.to || "-") + " | " : ""}حُفظ: ${escapeHtml(item.createdAt)}</div>
           ${item.notes ? `<div style="font-size:0.8rem; color:var(--ink); margin-bottom:6px;">${escapeHtml(item.notes)}</div>` : ""}
-          <div class="vault-actions">
-            <button type="button" class="btn btn-outline-dark btn-sm" data-action="fill">نقل للحجز</button>
-            <button type="button" class="btn btn-danger btn-sm" data-action="delete">حذف</button>
-          </div>
+          <div class="vault-actions"><button type="button" class="btn btn-outline-dark btn-sm" data-action="fill">نقل للحجز</button><button type="button" class="btn btn-danger btn-sm" data-action="delete">حذف</button></div>
         </div>
       `).join("");
     }
-
-    document.getElementById("vaultForm").addEventListener("submit", function (e) {
-      e.preventDefault();
-      addVaultRecord({
-        title: document.getElementById("vTitle").value.trim(),
-        phone: document.getElementById("vPhone").value.trim(),
-        date: document.getElementById("vDate").value,
-        from: document.getElementById("vFrom").value.trim(),
-        to: document.getElementById("vTo").value.trim(),
-        notes: document.getElementById("vNotes").value.trim(),
-        price: estPriceEl.textContent,
-        tag: "يدوي"
-      });
-      this.reset();
-    });
-
+    document.getElementById("vaultForm").addEventListener("submit", function (e) { e.preventDefault(); addVaultRecord({ title: document.getElementById("vTitle").value.trim(), phone: document.getElementById("vPhone").value.trim(), date: document.getElementById("vDate").value, from: document.getElementById("vFrom").value.trim(), to: document.getElementById("vTo").value.trim(), notes: document.getElementById("vNotes").value.trim(), price: estPriceEl.textContent, tag: "يدوي" }); this.reset(); });
     vaultListEl.addEventListener("click", function (e) {
-      const btn = e.target.closest("button[data-action]");
-      if (!btn) return;
-      const card = btn.closest(".vault-item");
-      const id = card?.dataset.id;
-      const items = loadVault();
-      const target = items.find(i => i.id === id);
+      const btn = e.target.closest("button[data-action]"); if (!btn) return;
+      const id = btn.closest(".vault-item")?.dataset.id, items = loadVault(), target = items.find(i => i.id === id);
       if (!target) return;
-
-      if (btn.dataset.action === "delete") {
-        saveVault(items.filter(i => i.id !== id));
-        renderVault();
-      } else if (btn.dataset.action === "fill") {
-        document.getElementById("name").value = target.title || "";
-        document.getElementById("phone").value = target.phone || "";
-        document.getElementById("fromArea").value = target.from || "";
-        document.getElementById("toArea").value = target.to || "";
-        document.getElementById("notes").value = target.notes || "";
-        document.getElementById("booking").scrollIntoView({ behavior: "smooth" });
-      }
+      if (btn.dataset.action === "delete") { saveVault(items.filter(i => i.id !== id)); renderVault(); }
+      else if (btn.dataset.action === "fill") { document.getElementById("name").value = target.title || ""; document.getElementById("phone").value = target.phone || ""; document.getElementById("fromArea").value = target.from || ""; document.getElementById("toArea").value = target.to || ""; document.getElementById("notes").value = target.notes || ""; document.getElementById("booking").scrollIntoView({ behavior: "smooth" }); }
     });
-
     vaultSearchEl.addEventListener("input", renderVault);
-
-    document.getElementById("exportVault").addEventListener("click", function () {
-      const data = JSON.stringify(loadVault(), null, 2);
-      const blob = new Blob([data], { type: "application/json" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "saree-move-vault.json";
-      a.click();
-      URL.revokeObjectURL(url);
-    });
-
-    document.getElementById("clearVault").addEventListener("click", function () {
-      if (!loadVault().length) return;
-      if (confirm("هل أنت متأكد من مسح كل السجلات المحفوظة؟")) {
-        saveVault([]);
-        renderVault();
-      }
-    });
-
+    document.getElementById("exportVault").addEventListener("click", function () { const url = URL.createObjectURL(new Blob([JSON.stringify(loadVault(), null, 2)], { type: "application/json" })); const a = document.createElement("a"); a.href = url; a.download = "saree-move-vault.json"; a.click(); URL.revokeObjectURL(url); });
+    document.getElementById("clearVault").addEventListener("click", function () { if (loadVault().length && confirm("هل أنت متأكد من مسح كل السجلات المحفوظة؟")) { saveVault([]); renderVault(); } });
     renderVault();
 
-    // ===== الحجز + حفظ تلقائي =====
     document.getElementById("bookingForm").addEventListener("submit", function (e) {
       e.preventDefault();
-      const waNumber = "201067159079";
-      const name = document.getElementById("name").value.trim();
-      const phone = document.getElementById("phone").value.trim();
-      const fromArea = document.getElementById("fromArea").value.trim();
-      const toArea = document.getElementById("toArea").value.trim();
-      const notes = document.getElementById("notes").value.trim();
-
-      addVaultRecord({
-        title: name,
-        phone,
-        from: fromArea,
-        to: toArea,
-        notes: [
-          getSelectedText(roomsEl),
-          getSelectedText(areaEl),
-          getSelectedText(floorEl),
-          getSelectedText(liftTypeEl),
-          packOptEl.checked ? "تغليف كامل" : "بدون تغليف كامل",
-          notes
-        ].filter(Boolean).join(" • "),
-        price: estPriceEl.textContent,
-        tag: "طلب واتساب"
-      });
-
-      const lines = [
-        "طلب نقل وتغليف أثاث:",
-        "الاسم: " + name,
-        "الموبايل: " + phone,
-        "المحافظة/المنطقة: " + getSelectedText(areaEl),
-        "حجم العفش: " + getSelectedText(roomsEl),
-        "الدور: " + getSelectedText(floorEl),
-        "طريقة الرفع: " + getSelectedText(liftTypeEl),
-        "تغليف كامل: " + (packOptEl.checked ? "نعم" : "لا"),
-        "من: " + fromArea,
-        "إلى: " + toArea,
-        "التقدير المبدئي: " + estPriceEl.textContent,
-        "ملاحظات: " + (notes || "لا يوجد")
-      ];
-
+      const waNumber = "201067159079", name = document.getElementById("name").value.trim(), phone = document.getElementById("phone").value.trim(), fromArea = document.getElementById("fromArea").value.trim(), toArea = document.getElementById("toArea").value.trim(), notes = document.getElementById("notes").value.trim();
+      addVaultRecord({ title: name, phone, from: fromArea, to: toArea, notes: ["الباقة: " + currentPackageName, getSelectedText(roomsEl), getSelectedText(areaEl), getSelectedText(floorEl), getSelectedText(liftTypeEl), packOptEl.checked ? "تغليف كامل" : "بدون تغليف كامل", notes].filter(Boolean).join(" • "), price: estPriceEl.textContent, tag: "طلب واتساب" });
+      const lines = ["طلب نقل وتغليف أثاث:", "الباقة: " + currentPackageName, "الاسم: " + name, "الموبايل: " + phone, "المحافظة/المنطقة: " + getSelectedText(areaEl), "حجم العفش: " + getSelectedText(roomsEl), "الدور: " + getSelectedText(floorEl), "طريقة الرفع: " + getSelectedText(liftTypeEl), "تغليف كامل: " + (packOptEl.checked ? "نعم" : "لا"), "من: " + fromArea, "إلى: " + toArea, "التقدير المبدئي: " + estPriceEl.textContent, "ملاحظات: " + (notes || "لا يوجد")];
       window.open("https://wa.me/" + waNumber + "?text=" + encodeURIComponent(lines.join("\n")), "_blank");
     });
   </script>
