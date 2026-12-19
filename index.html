@@ -1,1049 +1,559 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" class="device-desktop">
+<html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SAREE MOVE | نقل وتغليف الأثاث الفاخر</title>
+  <title>MOHAMED — Atlas</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&family=Cinzel+Decorative:wght@700;900&family=IBM+Plex+Sans+Arabic:wght@500;600;700&display=swap" rel="stylesheet" />
-  <script>
-    (function () {
-      var isTouch = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
-      var isSmall = window.innerWidth <= 900;
-      var isMobileUA = /Android|iPhone|iPad|iPod|Mobile|Opera Mini|IEMobile/i.test(navigator.userAgent);
-      var mode = (isSmall || (isTouch && isMobileUA)) ? "device-mobile" : "device-desktop";
-      document.documentElement.classList.remove("device-mobile", "device-desktop");
-      document.documentElement.classList.add(mode);
-    })();
-  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800&family=Cinzel+Decorative:wght@700;900&family=Cormorant+Garamond:ital,wght@0,600;1,600&family=IBM+Plex+Sans+Arabic:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #07131d;
-      --surface: rgba(255, 255, 255, 0.84);
-      --dark: #07111a;
-      --dark-soft: rgba(13, 27, 42, 0.86);
-      --ink: #0f172a;
-      --muted: #475569;
-      --line: rgba(255, 255, 255, 0.42);
-      --mx: 50%;
-      --my: 50%;
-      --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
-      --ease-cinema-slow: cubic-bezier(0.16, 1, 0.3, 1);
-      --ease-snappy: cubic-bezier(0.2, 0.8, 0.2, 1);
-      --font-brand: "Cinzel Decorative", "Cairo", system-ui, sans-serif;
-      --font-body: "Cairo", system-ui, sans-serif;
-      --font-tx: "IBM Plex Sans Arabic", "Cairo", sans-serif;
+      --bg-tint: rgba(6, 12, 24, 0.76);
+      --accent-1: #38bdf8;
+      --accent-2: #f472b6;
+      --card-bg: rgba(9, 16, 30, 0.68);
+      --card-border: rgba(255, 255, 255, 0.14);
+      --text-main: #f8fafc;
+      --text-soft: #cbd5e1;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; scroll-padding-top: 86px; }
+    html { scroll-behavior: smooth; }
 
     body {
-      font-family: var(--font-body);
-      background: #061322;
-      color: var(--ink);
-      line-height: 1.6;
-      font-size: 14.5px;
+      font-family: "Cairo", system-ui, sans-serif;
+      color: var(--text-main);
+      background: #04070d;
       overflow-x: hidden;
-      position: relative;
+      min-height: 100vh;
     }
 
-    /* خلفية متحركة للموقع بالكامل */
-    .ambient-bg {
+    /* خلفية الطبيعة المتغيرة مع النزول */
+    .nature-backdrop {
       position: fixed;
-      inset: -18%;
-      z-index: 0;
+      inset: 0;
+      z-index: -3;
+      pointer-events: none;
+    }
+    .nature-layer {
+      position: absolute;
+      inset: -4%;
+      opacity: 0;
+      transform: scale(1.05);
+      transition: opacity 0.9s ease, transform 1.2s ease;
+    }
+    .nature-layer.active {
+      opacity: 1;
+      transform: scale(1);
+    }
+    .nature-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
       pointer-events: none;
       background:
-        radial-gradient(circle at 14% 20%, rgba(14, 165, 233, 0.34), transparent 40%),
-        radial-gradient(circle at 84% 18%, rgba(236, 72, 153, 0.28), transparent 38%),
-        radial-gradient(circle at 52% 56%, rgba(16, 185, 129, 0.25), transparent 44%),
-        radial-gradient(circle at 78% 88%, rgba(245, 158, 11, 0.28), transparent 42%),
-        linear-gradient(155deg, #061322 0%, #0d1b2e 45%, #161029 100%);
-      background-size: 140% 140%;
-      filter: blur(22px) saturate(135%);
-      animation: ambientShift 22s ease-in-out infinite alternate;
-      will-change: transform, background-position;
+        radial-gradient(circle at 18% 15%, color-mix(in srgb, var(--accent-1) 22%, transparent), transparent 45%),
+        radial-gradient(circle at 84% 78%, color-mix(in srgb, var(--accent-2) 20%, transparent), transparent 48%),
+        linear-gradient(180deg, var(--bg-tint) 0%, rgba(4, 7, 13, 0.86) 100%);
+      transition: background 0.8s ease;
     }
 
-    @keyframes ambientShift {
-      0% { transform: translate3d(0, 0, 0) scale(1); background-position: 0% 0%; }
-      50% { transform: translate3d(-2.5%, 2%, 0) scale(1.05); background-position: 65% 45%; }
-      100% { transform: translate3d(2%, -2.5%, 0) scale(1.03); background-position: 100% 100%; }
-    }
-
-    #siteShell {
-      position: relative;
-      z-index: 1;
-      opacity: 0;
-      filter: blur(10px);
-      transform: translate3d(0, 0, 0) scale(1.015);
-      will-change: opacity, filter, transform;
-      transition: opacity 1.35s var(--ease-cinema-slow), filter 1.35s var(--ease-cinema-slow), transform 1.35s var(--ease-cinema-slow);
-    }
-    body.site-revealing #siteShell,
-    body.site-ready #siteShell {
-      opacity: 1;
-      filter: blur(0);
-      transform: translate3d(0, 0, 0) scale(1);
-    }
-
-    /* ظهور من الصفر + زجاج سائل + طيران سينمائي 120fps */
-    .calc-card,
-    .card,
-    .step-card {
-      perspective: 1100px;
-      will-change: transform, opacity, border-radius;
-      backdrop-filter: blur(22px) saturate(185%);
-      -webkit-backdrop-filter: blur(22px) saturate(185%);
-    }
-
-    body.intro-active .calc-card,
-    body.intro-active .card,
-    body.intro-active .step-card {
-      opacity: 0;
-      animation: none !important;
-      transform: translate3d(0, -120px, 0) scale(0.84) rotateX(9deg);
-      border-radius: 44px 28px 46px 32px;
-    }
-
-    body.site-revealing .calc-card,
-    body.site-revealing .card,
-    body.site-revealing .step-card {
-      animation:
-        liquidCinemaIn 1.95s var(--ease-cinema-slow) var(--fly-delay, 0ms) both,
-        floatOrbit 9.5s var(--ease-editorial) calc(var(--fly-delay, 0ms) + 1.95s) infinite,
-        waterRipple 10s ease-in-out calc(var(--fly-delay, 0ms) + 1.95s) infinite;
-    }
-
-    body.site-ready .calc-card,
-    body.site-ready .card,
-    body.site-ready .step-card {
-      opacity: 1;
-    }
-
-    @keyframes liquidCinemaIn {
-      0% {
-        opacity: 0;
-        transform: translate3d(0, -120px, 0) scale(0.84) rotateX(9deg);
-        border-radius: 48px 26px 46px 30px;
-      }
-      55% {
-        opacity: 0.92;
-        border-radius: 22px 36px 24px 38px;
-      }
-      100% {
-        opacity: 1;
-        transform: translate3d(0, 0, 0) scale(1) rotateX(0deg);
-        border-radius: 26px;
-      }
-    }
-
-    .scroll-progress {
-      position: fixed; top: 0; right: 0; height: 3px; width: 0%; z-index: 80;
-      background: linear-gradient(90deg, #06b6d4, #3b82f6, #a855f7, #ec4899, #f59e0b, #10b981);
-      box-shadow: 0 0 14px rgba(56, 189, 248, 0.65);
-      pointer-events: none;
-    }
-
-    body.site-ready::after {
-      content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 20;
-      background: radial-gradient(520px circle at var(--mx) var(--my), rgba(56, 189, 248, 0.14), transparent 68%);
-    }
-
-    /* ===== مقدمة شعار SM المرسوم بقلم + تلاشي الظلام أثناء الصعود ===== */
-    #cinematic-intro {
-      position: fixed; inset: 0; z-index: 9999; background: #000000;
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      overflow: hidden; opacity: 1;
-      transition: opacity 1.35s var(--ease-cinema-slow), background 1.35s var(--ease-cinema-slow);
-    }
-    #cinematic-intro.ascend {
-      pointer-events: none;
-      background: rgba(0, 0, 0, 0);
-      opacity: 0;
-    }
-    #cinematic-intro.done { display: none; }
-
-    .intro-stage {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 16px;
-      direction: ltr;
-    }
-
-    .logo-sm-svg {
-      width: 196px;
-      height: 126px;
-      overflow: visible;
-      filter: drop-shadow(0 0 24px rgba(56, 189, 248, 0.45));
-      transition: transform 1.35s var(--ease-cinema-slow), filter 0.75s var(--ease-editorial);
-    }
-    .sm-path {
-      fill: none;
-      stroke: url(#smGrad);
-      stroke-width: 6.5;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-      stroke-dasharray: 460;
-      stroke-dashoffset: 460;
-    }
-    .sm-underline {
-      fill: none;
-      stroke: url(#smLineGrad);
-      stroke-width: 5.5;
-      stroke-linecap: round;
-      stroke-dasharray: 220;
-      stroke-dashoffset: 220;
-    }
-
-    #cinematic-intro.draw-start .sm-s { animation: drawSm 1.05s var(--ease-editorial) forwards 0.15s; }
-    #cinematic-intro.draw-start .sm-m { animation: drawSm 1.25s var(--ease-editorial) forwards 0.95s; }
-    #cinematic-intro.draw-start .sm-underline { animation: drawLine 0.8s var(--ease-editorial) forwards 1.95s; }
-
-    .intro-brand-name {
-      font-family: var(--font-brand);
-      font-size: clamp(1.65rem, 4.6vw, 2.85rem);
-      font-weight: 900;
-      letter-spacing: 0.16em;
-      background: linear-gradient(90deg, #38bdf8, #c084fc, #f472b6, #fbbf24);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      opacity: 0;
-      transform: translateY(14px);
-      transition: opacity 0.55s var(--ease-editorial), transform 0.6s var(--ease-editorial), filter 0.55s var(--ease-editorial);
-    }
-    #cinematic-intro.show-name .intro-brand-name { opacity: 1; transform: translateY(0); }
-
-    #cinematic-intro.ascend .intro-brand-name,
-    #cinematic-intro.ascend .intro-skip {
-      opacity: 0;
-      transform: translateY(12px);
-      filter: blur(6px);
-      pointer-events: none;
-    }
-    #cinematic-intro.ascend .logo-sm-svg {
-      transform: translate3d(0, calc(-42vh + 34px), 0) scale(0.34) rotate(360deg);
-      filter: drop-shadow(0 0 30px rgba(192, 132, 252, 0.9));
-    }
-
-    .intro-skip { margin-top: 6px; opacity: 0.78; transition: opacity 0.45s ease; }
-
-    @keyframes drawSm { to { stroke-dashoffset: 0; } }
-    @keyframes drawLine { to { stroke-dashoffset: 0; } }
-    @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
-    @keyframes floatOrbit { 0%, 100% { transform: translate3d(0, 0, 0); } 50% { transform: translate3d(0, -6px, 0); } }
-    @keyframes kenBurns { 0% { transform: scale(1) translate3d(0, 0, 0); } 50% { transform: scale(1.07) translate3d(-1.5%, -1%, 0); } 100% { transform: scale(1) translate3d(0, 0, 0); } }
-    @keyframes liquidGlint { 0% { transform: translateX(150%) skewX(-20deg); opacity: 0; } 35% { opacity: 0.55; } 100% { transform: translateX(-240%) skewX(-20deg); opacity: 0; } }
-    @keyframes waterRipple { 0%, 100% { border-radius: 28px 24px 30px 25px; } 50% { border-radius: 24px 30px 25px 28px; } }
-    @keyframes dialogLiquidPop {
-      0% { opacity: 0; transform: translate3d(0, 16px, 0) scale(0.92); filter: blur(8px); }
-      100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); filter: blur(0); }
-    }
-    @keyframes brandHueShift {
-      0% { background-position: 0% 50%; }
-      50% { background-position: 100% 50%; }
-      100% { background-position: 0% 50%; }
-    }
-
-    .container { max-width: 1240px; margin: 0 auto; padding: 0 28px; position: relative; z-index: 2; }
-
-    header {
-      position: sticky; top: 0; z-index: 40;
-      background: rgba(8, 22, 38, 0.62);
-      backdrop-filter: blur(22px) saturate(175%);
-      -webkit-backdrop-filter: blur(22px) saturate(175%);
-      border-bottom: 1px solid rgba(125, 211, 252, 0.35);
-      transition: background 0.35s var(--ease-editorial), box-shadow 0.35s var(--ease-editorial);
-    }
-    header.scrolled { background: rgba(7, 18, 32, 0.86); box-shadow: 0 14px 34px rgba(2, 132, 199, 0.22); }
-    .nav { display: flex; align-items: center; justify-content: space-between; min-height: 76px; padding: 8px 0; gap: 16px; flex-wrap: wrap; }
-
-    /* منطقة اسم الموقع كبيرة + أيقونتا احجز الآن والهاتف بجانبه بحجم أصغر */
-    .brand-cluster { display: inline-flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-    .brand { display: inline-flex; align-items: center; gap: 12px; font-family: var(--font-brand); font-weight: 900; font-size: clamp(1.38rem, 2.2vw, 1.85rem); color: #f8fafc; text-decoration: none; letter-spacing: 0.08em; white-space: nowrap; }
-    .brand-mark { width: 68px; height: 44px; flex-shrink: 0; transition: transform 0.6s var(--ease-editorial); }
-    .brand:hover .brand-mark { transform: rotate(360deg); }
-    .brand span {
-      background: linear-gradient(90deg, #38bdf8, #34d399, #fbbf24, #f472b6, #c084fc, #38bdf8);
-      background-size: 280% 280%;
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      animation: brandHueShift 6s linear infinite;
-    }
-    .brand-quick-actions { display: inline-flex; align-items: center; gap: 6px; }
-    .btn-mini { padding: 4px 9px; font-size: 0.7rem; border-radius: 9px; font-weight: 800; }
-    .phone-chip {
-      display: inline-flex; align-items: center; justify-content: center;
-      width: 28px; height: 28px; border-radius: 9px;
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(125, 211, 252, 0.55);
-      color: #7dd3fc; text-decoration: none; font-size: 0.78rem;
-      transition: transform 0.25s var(--ease-snappy), background 0.25s var(--ease-snappy);
-    }
-    .phone-chip:hover { transform: translateY(-1px); background: rgba(56, 189, 248, 0.25); color: #fff; }
-
-    .nav-links { display: flex; gap: 20px; list-style: none; }
-    .nav-links a { position: relative; text-decoration: none; color: #e2e8f0; font-weight: 700; font-size: 0.85rem; transition: color 0.3s var(--ease-editorial); white-space: nowrap; }
-    .nav-links a::after { content: ""; position: absolute; right: 0; bottom: -5px; width: 100%; height: 2px; background: linear-gradient(90deg, #38bdf8, #f472b6); transform: scaleX(0); transform-origin: left; transition: transform 0.38s var(--ease-editorial); }
-    .nav-links a:hover, .nav-links a.active { color: #7dd3fc; }
-    .nav-links a:hover::after, .nav-links a.active::after { transform: scaleX(1); }
-
-    .header-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 9px 16px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.28); font-weight: 800; font-size: 0.82rem; cursor: pointer; text-decoration: none; transition: transform 0.35s var(--ease-editorial), filter 0.25s var(--ease-snappy); white-space: nowrap; }
-    .btn:active { transform: scale(0.97); }
-    .btn-sm { padding: 6px 12px; font-size: 0.78rem; }
-    .btn-aqua { background: linear-gradient(135deg, #06b6d4, #3b82f6); color: #fff; box-shadow: 0 8px 20px rgba(6, 182, 212, 0.35); }
-    .btn-aqua:hover { filter: brightness(1.1); transform: translateY(-1.5px); }
-    .btn-violet { background: linear-gradient(135deg, #8b5cf6, #ec4899); color: #fff; box-shadow: 0 8px 20px rgba(168, 85, 247, 0.35); }
-    .btn-violet:hover { filter: brightness(1.1); transform: translateY(-1.5px); }
-    .btn-emerald { background: linear-gradient(135deg, #10b981, #0ea5e9); color: #fff; box-shadow: 0 8px 20px rgba(16, 185, 129, 0.32); }
-    .btn-outline-light { background: rgba(255,255,255,0.08); color: #f8fafc; border-color: rgba(125, 211, 252, 0.45); backdrop-filter: blur(10px); }
-    .btn-outline-light:hover { border-color: #f472b6; color: #fbcfe8; }
-    .btn-outline-dark { background: rgba(255,255,255,0.75); color: #0f172a; border-color: rgba(15, 23, 42, 0.16); }
-    .btn-outline-dark:hover { border-color: #0284c7; color: #0369a1; }
-    .btn-danger { background: rgba(254, 226, 226, 0.9); color: #991b1b; border-color: #fca5a5; }
-
-    .device-pill { font-size: 0.7rem; padding: 3px 9px; border-radius: 999px; border: 1px solid rgba(56, 189, 248, 0.55); background: rgba(14, 165, 233, 0.2); color: #bae6fd; cursor: pointer; font-weight: 700; }
-
-    .hero { position: relative; background: linear-gradient(135deg, rgba(6, 24, 42, 0.84) 0%, rgba(24, 14, 48, 0.82) 55%, rgba(7, 36, 46, 0.84) 100%); color: #fff; padding: 58px 0 54px; border-bottom: 1px solid rgba(125, 211, 252, 0.32); overflow: hidden; }
-    #hero-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0.85; }
-    .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 38px; align-items: center; }
-    .badge { display: inline-block; background: linear-gradient(90deg, rgba(6, 182, 212, 0.24), rgba(236, 72, 153, 0.24)); border: 1px solid rgba(165, 243, 252, 0.55); color: #e0f2fe; padding: 5px 14px; border-radius: 999px; font-size: 0.76rem; font-weight: 800; margin-bottom: 12px; backdrop-filter: blur(8px); }
-    h1 { font-size: clamp(1.7rem, 3.3vw, 2.45rem); line-height: 1.24; margin-bottom: 12px; font-weight: 900; color: #fff; }
-    h1 span { background: linear-gradient(90deg, #38bdf8, #34d399, #fbbf24); -webkit-background-clip: text; background-clip: text; color: transparent; }
-    .hero p.lead { color: #cbd5e1; font-size: 0.96rem; margin-bottom: 18px; max-width: 580px; }
-    .hero-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 20px; }
-
-    .orbit-frame { position: relative; border-radius: 30px; padding: 12px; background: linear-gradient(135deg, rgba(56, 189, 248, 0.25), rgba(168, 85, 247, 0.22)); border: 1px solid rgba(255, 255, 255, 0.35); backdrop-filter: blur(14px); box-shadow: 0 24px 60px rgba(2, 132, 199, 0.28); animation: floatOrbit 8.5s var(--ease-editorial) infinite, waterRipple 9s ease-in-out infinite; }
-    .hero-img-box { width: 100%; border-radius: 20px; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.4); position: relative; height: 210px; }
-    .hero-img-box img { width: 100%; height: 100%; object-fit: cover; animation: kenBurns 18s var(--ease-editorial) infinite; }
-    .hero-img-tag { position: absolute; bottom: 10px; right: 10px; background: rgba(7, 22, 38, 0.82); backdrop-filter: blur(10px); border: 1px solid rgba(56, 189, 248, 0.65); color: #7dd3fc; font-size: 0.74rem; font-weight: 700; padding: 4px 12px; border-radius: 999px; }
-
-    .glass-sheen { position: relative; overflow: hidden; backdrop-filter: blur(22px) saturate(185%); -webkit-backdrop-filter: blur(22px) saturate(185%); }
-    .glass-sheen::after { content: ""; position: absolute; inset: 0; width: 42%; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.46), transparent); pointer-events: none; animation: liquidGlint 6.2s var(--ease-editorial) infinite; }
-
-    .calc-card { font-family: var(--font-tx); background: linear-gradient(155deg, rgba(255, 255, 255, 0.88), rgba(224, 242, 254, 0.78)); color: var(--ink); border: 1.5px solid rgba(56, 189, 248, 0.7); border-radius: 28px; padding: 22px; box-shadow: 0 24px 55px rgba(14, 165, 233, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.9); --fly-delay: 140ms; }
-    .calc-card h3 { font-size: 1.1rem; font-weight: 800; color: #0369a1; margin-bottom: 2px; }
-    .calc-card .sub { color: var(--muted); font-size: 0.78rem; margin-bottom: 12px; }
-    .selected-pkg-banner { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 7px 11px; border-radius: 12px; background: linear-gradient(90deg, rgba(6, 182, 212, 0.16), rgba(168, 85, 247, 0.16)); border: 1px solid rgba(14, 165, 233, 0.45); color: #0f172a; font-size: 0.76rem; font-weight: 800; margin-bottom: 4px; }
-
-    .card { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 26px; padding: 20px; overflow: hidden; box-shadow: 0 18px 42px rgba(2, 6, 23, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.75); transition: transform 0.48s var(--ease-editorial), border-color 0.35s var(--ease-editorial), box-shadow 0.45s var(--ease-editorial); }
-    .card:hover { transform: translate3d(0, -5px, 0); }
-    .tone-cyan { background: linear-gradient(155deg, rgba(236, 254, 255, 0.88), rgba(207, 250, 254, 0.74)); border-color: rgba(6, 182, 212, 0.65); }
-    .tone-rose { background: linear-gradient(155deg, rgba(255, 241, 242, 0.88), rgba(254, 205, 211, 0.74)); border-color: rgba(244, 63, 94, 0.6); }
-    .tone-emerald { background: linear-gradient(155deg, rgba(236, 253, 245, 0.88), rgba(167, 243, 208, 0.74)); border-color: rgba(16, 185, 129, 0.62); }
-    .tone-amber { background: linear-gradient(155deg, rgba(255, 251, 235, 0.88), rgba(254, 243, 199, 0.76)); border-color: rgba(245, 158, 11, 0.65); }
-    .tone-violet { background: linear-gradient(155deg, rgba(245, 243, 255, 0.88), rgba(233, 213, 255, 0.76)); border-color: rgba(139, 92, 246, 0.62); }
-    .tone-blue { background: linear-gradient(155deg, rgba(239, 246, 255, 0.88), rgba(191, 219, 254, 0.76)); border-color: rgba(59, 130, 246, 0.62); }
-    .card.is-selected-pkg { box-shadow: 0 24px 56px rgba(56, 189, 248, 0.35), 0 0 0 3px rgba(236, 72, 153, 0.55); }
-
-    .reveal { opacity: 0; transform: translate3d(0, -36px, 0) scale(0.92); transition: opacity 1.1s var(--ease-cinema-slow), transform 1.45s var(--ease-cinema-slow); transition-delay: var(--reveal-delay, 0ms); }
-    .reveal.visible { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
-    .mask-title { overflow: hidden; display: block; }
-    .mask-title > * { display: block; transform: translateY(105%); transition: transform 1s var(--ease-editorial); }
-    .reveal.visible .mask-title > * { transform: translateY(0); }
-
-    .stats-bar { background: transparent; padding: 34px 0 8px; }
-    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; text-align: center; }
-    .stats-grid > div { border-radius: 999px; padding: 18px 16px; backdrop-filter: blur(18px) saturate(175%); box-shadow: 0 14px 36px rgba(0, 0, 0, 0.25); animation: floatOrbit 8.8s var(--ease-editorial) infinite; }
-    .stats-grid > div:nth-child(1) { background: rgba(6, 182, 212, 0.22); border: 1.5px solid rgba(34, 211, 238, 0.7); color: #ecfeff; }
-    .stats-grid > div:nth-child(2) { background: rgba(168, 85, 247, 0.22); border: 1.5px solid rgba(192, 132, 252, 0.7); color: #f3e8ff; }
-    .stats-grid > div:nth-child(3) { background: rgba(16, 185, 129, 0.22); border: 1.5px solid rgba(52, 211, 153, 0.7); color: #d1fae5; }
-    .stats-grid > div:nth-child(4) { background: rgba(245, 158, 11, 0.22); border: 1.5px solid rgba(251, 191, 36, 0.7); color: #fef3c7; }
-    .stat-num { font-family: var(--font-tx); font-size: 1.45rem; font-weight: 800; line-height: 1.2; font-variant-numeric: tabular-nums; }
-    .stat-lbl { font-size: 0.8rem; font-weight: 700; opacity: 0.92; }
-
-    section { padding: 68px 0; position: relative; }
-    section.alt { background: rgba(255, 255, 255, 0.04); border-top: 1px dashed rgba(125, 211, 252, 0.24); border-bottom: 1px dashed rgba(244, 114, 182, 0.24); }
-    section.dark-sec { background: rgba(7, 18, 34, 0.68); color: #fff; }
-    .section-head { text-align: center; margin-bottom: 34px; position: relative; z-index: 1; }
-    .section-tag { color: #7dd3fc; font-size: 0.78rem; font-weight: 800; letter-spacing: 0.6px; margin-bottom: 6px; display: block; }
-    .section-title { font-size: 1.62rem; font-weight: 900; margin-bottom: 6px; color: #fff; }
-    .section-sub { color: #cbd5e1; font-size: 0.9rem; max-width: 620px; margin: 0 auto; }
-
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
-    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
-    .card-img { width: 100%; height: 155px; object-fit: cover; border-radius: 16px; margin-bottom: 12px; display: block; animation: kenBurns 20s var(--ease-editorial) infinite; }
-    .service h3 { margin-bottom: 5px; font-size: 1.04rem; font-weight: 900; }
-    .service p { color: var(--muted); font-size: 0.85rem; }
-
-    .feat-icon { width: 42px; height: 42px; border-radius: 999px; background: rgba(255,255,255,0.85); color: #0f172a; border: 1.5px solid currentColor; display: inline-flex; align-items: center; justify-content: center; font-weight: 900; font-size: 0.88rem; margin-bottom: 10px; }
-    .feat h4 { font-size: 0.96rem; font-weight: 800; margin-bottom: 4px; }
-    .feat p { font-size: 0.83rem; color: var(--muted); }
-
-    .step-card { border-radius: 28px; padding: 22px; backdrop-filter: blur(18px) saturate(175%); box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28); transition: transform 0.55s var(--ease-editorial); }
-    .step-card:nth-child(1) { background: rgba(6, 182, 212, 0.16); border: 1.5px solid rgba(34, 211, 238, 0.65); }
-    .step-card:nth-child(2) { background: rgba(59, 130, 246, 0.16); border: 1.5px solid rgba(96, 165, 250, 0.65); }
-    .step-card:nth-child(3) { background: rgba(168, 85, 247, 0.16); border: 1.5px solid rgba(192, 132, 252, 0.65); }
-    .step-card:nth-child(4) { background: rgba(16, 185, 129, 0.16); border: 1.5px solid rgba(52, 211, 153, 0.65); }
-    .step-card:hover { transform: translate3d(0, -6px, 0); }
-    .step-num { display: inline-block; color: #fde68a; font-size: 0.8rem; font-weight: 900; margin-bottom: 6px; }
-    .step-card h4 { font-size: 0.98rem; margin-bottom: 4px; color: #fff; }
-    .step-card p { font-size: 0.83rem; color: #e2e8f0; }
-
-    .bento-gallery { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
-    .gallery-item { position: relative; border-radius: 28px; overflow: hidden; height: 225px; border: 2px solid rgba(255, 255, 255, 0.45); box-shadow: 0 20px 44px rgba(0, 0, 0, 0.35); animation: floatOrbit 9s var(--ease-editorial) infinite; }
-    .gallery-item:nth-child(1) { border-color: rgba(34, 211, 238, 0.85); }
-    .gallery-item:nth-child(2) { border-color: rgba(244, 114, 182, 0.85); }
-    .gallery-item:nth-child(3) { border-color: rgba(52, 211, 153, 0.85); }
-    .gallery-item:nth-child(4) { border-color: rgba(251, 191, 36, 0.85); }
-    html.device-desktop .bento-gallery .gallery-item:first-child, html.device-desktop .bento-gallery .gallery-item:last-child { grid-column: span 2; height: 250px; }
-    .gallery-item img { width: 100%; height: 100%; object-fit: cover; animation: kenBurns 22s var(--ease-editorial) infinite; }
-    .gallery-caption { position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(transparent, rgba(7, 18, 34, 0.9)); backdrop-filter: blur(8px); color: #f8fafc; padding: 18px 16px 14px; font-size: 0.84rem; font-weight: 800; text-align: right; }
-
-    .bento-reviews { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
-    html.device-desktop .bento-reviews .review:first-child { grid-column: span 2; }
-
-    .pkg-card h3 { font-size: 1.06rem; font-weight: 900; }
-    .price { font-family: var(--font-tx); font-size: 1.32rem; font-weight: 800; color: #0f172a; margin: 5px 0 12px; }
-    .list { list-style: none; color: var(--muted); font-size: 0.84rem; margin-bottom: 14px; }
-    .list li { padding: 5px 0; border-bottom: 1px dashed rgba(15, 23, 42, 0.14); }
-
-    .review p { font-size: 0.88rem; color: #1e293b; margin-bottom: 8px; }
-    .review-author { font-size: 0.82rem; font-weight: 800; color: #0f172a; }
-    .stars { color: #f59e0b; font-size: 0.86rem; margin-bottom: 6px; }
-
-    .faq-wrap { max-width: 820px; margin: 0 auto; display: grid; gap: 16px; }
-    details.faq {
-      background: rgba(9, 24, 42, 0.84);
-      backdrop-filter: blur(22px) saturate(175%);
-      -webkit-backdrop-filter: blur(22px) saturate(175%);
-      border: 1.5px solid rgba(56, 189, 248, 0.65);
-      border-radius: 24px;
-      padding: 15px 22px;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.34);
-      transition: border-color 0.35s var(--ease-editorial), box-shadow 0.4s var(--ease-editorial), transform 0.4s var(--ease-cinema-slow);
-    }
-    details.faq[open] {
-      border-color: rgba(192, 132, 252, 0.85);
-      box-shadow: 0 22px 48px rgba(56, 189, 248, 0.25);
-    }
-    details.faq summary {
-      font-size: 0.94rem; font-weight: 800; cursor: pointer; list-style: none;
-      display: flex; justify-content: space-between; align-items: center; color: #f8fafc;
-    }
-    details.faq summary::after {
-      content: "+"; color: #7dd3fc; font-weight: 900; font-size: 1.2rem;
-      transition: transform 0.45s var(--ease-cinema-slow), color 0.3s ease;
-    }
-    details.faq[open] summary::after {
-      content: "−"; color: #f472b6; transform: rotate(180deg);
-    }
-    details.faq .faq-body {
+    /* المقدمة: خلفية سوداء + نجوم + دخان + MOHAMED كامل من الشمال لليمين */
+    #intro {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: #000;
       display: grid;
-      grid-template-rows: 0fr;
-      opacity: 0;
-      transition: grid-template-rows 0.55s var(--ease-cinema-slow), opacity 0.45s var(--ease-cinema-slow);
+      place-items: center;
+      overflow: hidden;
+      transition: opacity 0.85s ease, visibility 0.85s ease;
     }
-    details.faq[open] .faq-body {
-      grid-template-rows: 1fr;
+    #intro.hide {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    #starCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+    .smoke-cloud {
+      position: absolute;
+      width: 80vw;
+      height: 34vh;
+      border-radius: 999px;
+      background:
+        radial-gradient(circle at 20% 50%, rgba(241, 245, 249, 0.34), transparent 55%),
+        radial-gradient(circle at 55% 45%, rgba(56, 189, 248, 0.25), transparent 60%),
+        radial-gradient(circle at 85% 55%, rgba(244, 114, 182, 0.22), transparent 55%);
+      filter: blur(34px);
+      transform: translateX(-100%);
+      opacity: 0;
+      transition: transform 2s cubic-bezier(0.16, 1, 0.3, 1), opacity 1.1s ease;
+      pointer-events: none;
+    }
+    #intro.play .smoke-cloud {
+      transform: translateX(10%);
       opacity: 1;
     }
-    details.faq .faq-body > div { overflow: hidden; }
-    details.faq p {
-      font-size: 0.86rem; color: #e2e8f0; margin-top: 10px; padding-top: 10px;
-      border-top: 1px dashed rgba(125, 211, 252, 0.3);
-      animation: dialogLiquidPop 0.55s var(--ease-cinema-slow) both;
+    .intro-name-wrap {
+      position: relative;
+      z-index: 2;
+      direction: ltr;
+      text-align: center;
+      width: 100%;
+      padding: 0 24px;
+      overflow: visible;
+    }
+    .intro-name {
+      display: inline-block;
+      font-family: "Cinzel Decorative", serif;
+      font-size: clamp(2.4rem, 9vw, 6.6rem);
+      font-weight: 900;
+      letter-spacing: 0.12em;
+      line-height: 1.1;
+      white-space: nowrap;
+      background: linear-gradient(90deg, #f8fafc, #7dd3fc, #f9a8d4, #fde68a);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 0 36px rgba(125, 211, 252, 0.45);
+      transform: translateX(-65vw);
+      opacity: 0;
+      transition: transform 1.9s cubic-bezier(0.16, 1, 0.3, 1), opacity 1s ease;
+    }
+    #intro.play .intro-name {
+      transform: translateX(0);
+      opacity: 1;
+    }
+    .intro-sub {
+      margin-top: 10px;
+      font-family: "Space Grotesk", sans-serif;
+      letter-spacing: 0.28em;
+      font-size: 0.78rem;
+      color: rgba(226, 232, 240, 0.78);
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.9s ease 0.9s, transform 0.9s ease 0.9s;
+    }
+    #intro.play .intro-sub {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .skip-btn {
+      position: fixed;
+      bottom: 18px;
+      left: 18px;
+      z-index: 1000;
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 6px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
     }
 
-    .vault-layout { display: grid; grid-template-columns: 0.92fr 1.08fr; gap: 30px; align-items: start; }
-    .vault-toolbar { display: flex; gap: 8px; flex-wrap: wrap; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-    .vault-list { display: grid; gap: 10px; max-height: 420px; overflow-y: auto; padding-left: 4px; font-family: var(--font-tx); }
-    .vault-item { background: rgba(255, 255, 255, 0.9); border: 1px solid rgba(14, 165, 233, 0.3); border-right: 5px solid #06b6d4; border-radius: 16px; padding: 12px 14px; transition: transform 0.35s var(--ease-editorial); }
-    .vault-item:nth-child(2n) { border-right-color: #a855f7; }
-    .vault-item:nth-child(3n) { border-right-color: #10b981; }
-    .vault-item:hover { transform: translateX(-3px); }
-    .vault-top { display: flex; justify-content: space-between; gap: 8px; align-items: center; margin-bottom: 4px; }
-    .vault-name { font-weight: 800; font-size: 0.9rem; color: #0f172a; }
-    .vault-tag { background: rgba(14, 165, 233, 0.16); color: #0369a1; font-size: 0.72rem; font-weight: 700; padding: 2px 9px; border-radius: 999px; }
-    .vault-meta { font-size: 0.78rem; color: var(--muted); margin-bottom: 6px; font-variant-numeric: tabular-nums; }
-    .vault-actions { display: flex; gap: 6px; flex-wrap: wrap; }
-    .vault-empty { text-align: center; color: var(--muted); font-size: 0.84rem; padding: 32px 14px; border: 1px dashed rgba(14, 165, 233, 0.45); border-radius: 16px; }
-
-    form, .calc-box { display: grid; gap: 9px; font-family: var(--font-tx); }
-    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    label { display: block; font-size: 0.79rem; font-weight: 700; margin-bottom: 3px; color: #0f172a; }
-    input, select, textarea { width: 100%; padding: 9px 12px; border-radius: 12px; border: 1px solid rgba(15, 23, 42, 0.18); font-family: var(--font-tx); font-size: 0.85rem; background: rgba(255, 255, 255, 0.92); color: #0f172a; font-variant-numeric: tabular-nums; }
-    input:focus, select:focus, textarea:focus { outline: 2px solid rgba(14, 165, 233, 0.35); border-color: #0284c7; }
-    .calc-summary { margin-top: 4px; padding-top: 8px; border-top: 1px dashed rgba(15, 23, 42, 0.18); display: flex; justify-content: space-between; align-items: center; }
-    .calc-note { font-size: 0.75rem; color: #0f172a; background: rgba(255, 255, 255, 0.72); padding: 7px 10px; border-radius: 12px; border: 1px solid rgba(14, 165, 233, 0.3); font-variant-numeric: tabular-nums; }
-
-    .floating-call-wrap { position: fixed; bottom: 22px; left: 22px; z-index: 60; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
-    .call-menu { display: none; flex-direction: column; gap: 8px; background: rgba(9, 24, 42, 0.86); backdrop-filter: blur(22px) saturate(175%); border: 1.5px solid rgba(56, 189, 248, 0.75); border-radius: 22px; padding: 12px; box-shadow: 0 20px 44px rgba(0, 0, 0, 0.45); min-width: 225px; }
-    .floating-call-wrap.open .call-menu { display: flex; animation: dialogLiquidPop 0.52s var(--ease-cinema-slow) both; }
-    .call-option { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 12px; border-radius: 12px; background: rgba(255, 255, 255, 0.08); color: #fff; text-decoration: none; font-size: 0.84rem; font-weight: 700; font-family: var(--font-tx); }
-    .call-option span { color: #7dd3fc; font-size: 0.76rem; }
-    .floating-call-btn { width: 62px; height: 62px; border-radius: 999px; background: linear-gradient(135deg, #06b6d4, #8b5cf6, #ec4899); color: #fff; border: 2px solid rgba(255, 255, 255, 0.75); box-shadow: 0 14px 34px rgba(56, 189, 248, 0.45); font-weight: 900; font-size: 0.84rem; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; transition: transform 0.38s var(--ease-editorial); }
-    .floating-call-btn:hover { transform: scale(1.06); }
-
-    footer { padding: 28px 0; background: rgba(6, 15, 28, 0.92); border-top: 2px solid rgba(56, 189, 248, 0.6); color: #cbd5e1; font-size: 0.84rem; text-align: center; }
-    footer a { color: #7dd3fc; font-weight: 700; text-decoration: none; }
-
-    html.device-mobile .container { padding: 0 16px; }
-    html.device-mobile .nav { min-height: 64px; padding: 8px 0; }
-    html.device-mobile .nav-links { display: none; }
-    html.device-mobile .header-actions { display: none; }
-    html.device-mobile .hero { padding: 28px 0 26px; }
-    html.device-mobile .hero-grid, html.device-mobile .vault-layout, html.device-mobile .grid-3, html.device-mobile .grid-4, html.device-mobile .bento-gallery, html.device-mobile .bento-reviews, html.device-mobile .stats-grid, html.device-mobile .row-2 { grid-template-columns: 1fr; gap: 16px; }
-    html.device-mobile section { padding: 34px 0; }
-    html.device-mobile .section-head { margin-bottom: 20px; }
-    html.device-mobile .section-title { font-size: 1.32rem; }
-    html.device-mobile .orbit-frame, html.device-mobile .calc-card, html.device-mobile .card, html.device-mobile .step-card, html.device-mobile .stats-grid > div { border-radius: 18px; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25); }
-    html.device-mobile .glass-sheen::after { display: none; }
-    html.device-mobile .gallery-item { border-radius: 22px; height: 180px; animation: none; }
-    html.device-mobile .gallery-item img, html.device-mobile .card-img, html.device-mobile .hero-img-box img { animation: none; }
-    html.device-mobile .stats-grid { grid-template-columns: 1fr 1fr; }
-    html.device-mobile .stats-grid > div { border-radius: 18px; padding: 14px 12px; }
-    html.device-mobile .floating-call-wrap { bottom: 14px; left: 14px; }
-    html.device-mobile .floating-call-btn { width: 54px; height: 54px; font-size: 0.78rem; }
-    html.device-mobile body.site-ready::after, html.device-mobile .scroll-progress { display: none; }
-
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      #hero-canvas, body.site-ready::after, .scroll-progress, .glass-sheen::after { display: none; }
-      .ambient-bg, .brand span, .reveal, .card, .calc-card, .orbit-frame, .step-card, .gallery-item, .stats-grid > div, .card-img, .gallery-item img, .hero-img-box img, details.faq p { opacity: 1; transform: none; transition: none; animation: none; }
-      .mask-title > * { transform: none; transition: none; }
+    /* واجهة مصغرة لاستيعاب صور أكتر */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(12px);
+      background: rgba(4, 8, 16, 0.72);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
     }
+    .nav {
+      max-width: 1560px;
+      margin: 0 auto;
+      padding: 8px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      font-family: "Cinzel Decorative", serif;
+      font-weight: 900;
+      font-size: 1.1rem;
+      letter-spacing: 0.1em;
+      color: #fff;
+      text-decoration: none;
+    }
+    .filters {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+    .filter-btn {
+      background: rgba(255, 255, 255, 0.08);
+      color: #e2e8f0;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.73rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+      color: #050811;
+      border-color: transparent;
+    }
+    .counter-pill {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 0.75rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.18);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: #bae6fd;
+    }
+
+    main {
+      max-width: 1560px;
+      margin: 0 auto;
+      padding: 18px 16px 64px;
+    }
+    .hero-banner {
+      text-align: center;
+      padding: 14px 10px 24px;
+    }
+    .hero-banner h1 {
+      font-family: "Cinzel Decorative", serif;
+      font-size: clamp(1.6rem, 3.6vw, 2.5rem);
+      letter-spacing: 0.1em;
+      margin-bottom: 4px;
+    }
+    .hero-banner p {
+      color: var(--text-soft);
+      max-width: 640px;
+      margin: 0 auto;
+      font-size: 0.84rem;
+    }
+
+    .category-section {
+      margin-bottom: 36px;
+    }
+    .category-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .category-head h2 {
+      font-size: 1.15rem;
+      font-weight: 800;
+    }
+    .category-head span {
+      font-family: "Space Grotesk", sans-serif;
+      color: var(--accent-1);
+      font-size: 0.76rem;
+    }
+
+    .atlas-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(148px, 1fr));
+      gap: 12px;
+      align-items: start;
+    }
+
+    .tile {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 8px;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+    .tile:hover {
+      transform: translateY(-3px);
+      border-color: var(--tile-color, #38bdf8);
+    }
+
+    .frame {
+      width: 100%;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1.5px solid var(--tile-color, rgba(255, 255, 255, 0.25));
+      margin-bottom: 7px;
+    }
+    .frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* إطارات متنوعة مصغرة */
+    .shape-square .frame { aspect-ratio: 1 / 1; border-radius: 10px; }
+    .shape-rect .frame { aspect-ratio: 16 / 10; border-radius: 9px; }
+    .shape-portrait .frame { aspect-ratio: 4 / 5; border-radius: 11px; }
+    .shape-circle .frame { aspect-ratio: 1 / 1; border-radius: 999px; }
+    .shape-pill .frame { aspect-ratio: 4 / 3; border-radius: 999px; }
+    .shape-arch .frame { aspect-ratio: 4 / 5; border-radius: 80px 80px 10px 10px; }
+    .shape-tilt .frame { aspect-ratio: 1 / 1; border-radius: 14px; transform: rotate(-2deg); }
+
+    .tile-title {
+      font-weight: 800;
+      font-size: 0.78rem;
+      color: var(--tile-color, #fff);
+      margin-bottom: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .tile-desc {
+      font-size: 0.68rem;
+      color: var(--text-soft);
+      line-height: 1.3;
+    }
+    .font-serif-italic .tile-desc { font-family: "Cormorant Garamond", serif; font-style: italic; font-size: 0.78rem; }
+    .font-tech .tile-desc { font-family: "Space Grotesk", sans-serif; font-size: 0.66rem; }
+    .font-ibm .tile-desc { font-family: "IBM Plex Sans Arabic", sans-serif; }
   </style>
 </head>
-<body class="intro-active">
-  <div class="ambient-bg" aria-hidden="true"></div>
+<body>
+  <div class="nature-backdrop" id="natureBackdrop" aria-hidden="true"></div>
+  <div class="nature-overlay" aria-hidden="true"></div>
 
-  <div id="cinematic-intro" role="presentation">
-    <div class="intro-stage">
-      <svg class="logo-sm-svg" viewBox="0 0 220 120" aria-hidden="true">
-        <defs>
-          <linearGradient id="smGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#38bdf8" />
-            <stop offset="50%" stop-color="#c084fc" />
-            <stop offset="100%" stop-color="#f472b6" />
-          </linearGradient>
-          <linearGradient id="smLineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stop-color="#38bdf8" />
-            <stop offset="50%" stop-color="#f472b6" />
-            <stop offset="100%" stop-color="#fbbf24" />
-          </linearGradient>
-        </defs>
-        <path class="sm-path sm-s" d="M96 28 C78 16, 48 18, 46 37 C44 56, 94 54, 96 76 C98 95, 64 100, 44 86" />
-        <path class="sm-path sm-m" d="M118 94 L118 24 L148 68 L178 24 L178 94" />
-        <line class="sm-underline" x1="34" y1="108" x2="188" y2="108" />
-      </svg>
-      <div class="intro-brand-name">SAREE MOVE</div>
-      <button type="button" class="btn btn-outline-light btn-sm intro-skip" id="skipIntro">تخطي</button>
+  <div id="intro">
+    <canvas id="starCanvas"></canvas>
+    <div class="smoke-cloud"></div>
+    <div class="intro-name-wrap">
+      <div class="intro-name">MOHAMED</div>
+      <div class="intro-sub">WORLDS • BOOKS • LIFE • WILDLIFE</div>
     </div>
+    <button type="button" class="skip-btn" id="skipBtn">تخطي</button>
   </div>
 
-  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
-
-  <div id="siteShell">
-    <header id="mainHeader">
-      <div class="container nav">
-        <div class="brand-cluster">
-          <a class="brand" href="#">
-            <svg class="brand-mark" viewBox="0 0 220 120" aria-hidden="true">
-              <defs>
-                <linearGradient id="hdrSmGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#38bdf8" />
-                  <stop offset="50%" stop-color="#c084fc" />
-                  <stop offset="100%" stop-color="#f472b6" />
-                </linearGradient>
-                <linearGradient id="hdrSmLine" x1="0%" y1="0%" x2="100%" y2="0%">
-                  <stop offset="0%" stop-color="#38bdf8" />
-                  <stop offset="50%" stop-color="#f472b6" />
-                  <stop offset="100%" stop-color="#fbbf24" />
-                </linearGradient>
-              </defs>
-              <path d="M96 28 C78 16, 48 18, 46 37 C44 56, 94 54, 96 76 C98 95, 64 100, 44 86" fill="none" stroke="url(#hdrSmGrad)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
-              <path d="M118 94 L118 24 L148 68 L178 24 L178 94" fill="none" stroke="url(#hdrSmGrad)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
-              <line x1="34" y1="108" x2="188" y2="108" stroke="url(#hdrSmLine)" stroke-width="9" stroke-linecap="round" />
-            </svg>
-            <span>SAREE MOVE</span>
-          </a>
-          <div class="brand-quick-actions">
-            <a class="btn btn-aqua btn-mini" href="#booking">احجز الآن</a>
-            <a class="phone-chip" href="tel:01067159079" title="اتصال 01067159079" aria-label="اتصال">☎</a>
-          </div>
-        </div>
-
-        <ul class="nav-links">
-          <li><a href="#services" data-nav="services">الخدمات</a></li>
-          <li><a href="#why" data-nav="why">مميزاتنا</a></li>
-          <li><a href="#gallery" data-nav="gallery">أعمالنا</a></li>
-          <li><a href="#packages" data-nav="packages">الباقات</a></li>
-          <li><a href="#vault" data-nav="vault">المحفوظات</a></li>
-          <li><a href="#booking" data-nav="booking">احجز الآن</a></li>
-        </ul>
-
-        <div class="header-actions">
-          <button type="button" class="device-pill" id="deviceToggleBtn" title="تبديل وضع العرض">تلقائي: PC</button>
-          <a class="btn btn-outline-light btn-sm" href="tel:01067159079">01067159079</a>
-          <a class="btn btn-outline-light btn-sm" href="tel:01158283025">01158283025</a>
-        </div>
-      </div>
-    </header>
-
-    <main>
-      <section class="hero" id="heroSec">
-        <canvas id="hero-canvas"></canvas>
-        <div class="container hero-grid">
-          <div>
-            <span class="badge">تغليف فندقي • فك وتركيب • ونش هيدروليكي</span>
-            <h1>نقل أثاثك بأناقة وأمان <span>بدون خدش واحد</span></h1>
-            <p class="lead">
-              في «SAREE MOVE» نحول يوم النقل من عبء مرهق إلى تجربة منظمة وهادئة؛ فريق مدرب، مواد تغليف مستوردة،
-              سيارات مغلقة ومبطنة، والتزام دقيق بالموعد في القاهرة وجميع المحافظات.
-            </p>
-            <div class="hero-actions">
-              <a class="btn btn-aqua" href="#booking">تأكيد الحجز بالواتساب</a>
-              <a class="btn btn-outline-light" href="https://wa.me/201067159079" target="_blank" rel="noopener">واتساب 1</a>
-              <a class="btn btn-outline-light" href="https://wa.me/201158283025" target="_blank" rel="noopener">واتساب 2</a>
-            </div>
-            <div class="orbit-frame">
-              <div class="hero-img-box">
-                <img src="https://nobili-design.com/frontend/img/nd-projects/contemporary-apartment-warm-neutrals/contemporary-apartment-warm-neutrals-living-room-1-1086.webp" alt="غرفة معيشة عصرية جاهزة للنقل" />
-                <div class="hero-img-tag">عناية فائقة بكل قطعة أثاث</div>
-              </div>
-            </div>
-          </div>
-
-          <div class="calc-card glass-sheen">
-            <h3>حاسبة تقديرية سريعة</h3>
-            <div class="sub">اختياراتك تُضاف تلقائياً إلى رسالة الحجز والمحفوظات</div>
-            <div class="calc-box">
-              <div class="selected-pkg-banner">
-                <span>الباقة المختارة:</span>
-                <strong id="selectedPkgLabel">نقل + تغليف جزئي</strong>
-              </div>
-              <div>
-                <label for="rooms">حجم الشقة / عدد الغرف</label>
-                <select id="rooms">
-                  <option value="1800">غرفة واحدة / استوديو</option>
-                  <option value="3200" selected>شقة غرفتين</option>
-                  <option value="4800">شقة 3 غرف</option>
-                  <option value="7500">فيلا / مكتب كبير</option>
-                </select>
-              </div>
-              <div>
-                <label for="area">المحافظة / المنطقة</label>
-                <select id="area">
-                  <option value="0" selected>القاهرة (مدينة نصر / مصر الجديدة / المعادي)</option>
-                  <option value="350">القاهرة الجديدة / التجمع / الشروق / العبور</option>
-                  <option value="300">الجيزة / الدقي / المهندسين / فيصل / الهرم</option>
-                  <option value="500">6 أكتوبر / الشيخ زايد / حدائق الأهرام</option>
-                  <option value="1200">القليوبية / بنها / الشرقية</option>
-                  <option value="2200">الإسكندرية / الساحل</option>
-                  <option value="2000">المنصورة / طنطا / دمياط / بورسعيد</option>
-                  <option value="1800">بني سويف / الفيوم / المنيا</option>
-                </select>
-              </div>
-              <div class="row-2">
-                <div>
-                  <label for="floor">الدور</label>
-                  <select id="floor">
-                    <option value="0">أرضي / أول</option>
-                    <option value="2">الثاني</option>
-                    <option value="3" selected>الثالث</option>
-                    <option value="4">الرابع</option>
-                    <option value="5">الخامس</option>
-                    <option value="6">السادس</option>
-                    <option value="7">السابع</option>
-                    <option value="8">الثامن</option>
-                    <option value="10">العاشر</option>
-                    <option value="12">الـ 12 فأعلى</option>
-                  </select>
-                </div>
-                <div>
-                  <label for="liftType">طريقة الرفع</label>
-                  <select id="liftType">
-                    <option value="elevator" selected>أسانسير متاح</option>
-                    <option value="stairs">سلم يدوي</option>
-                    <option value="winch">ونش هيدروليكي</option>
-                  </select>
-                </div>
-              </div>
-              <label style="display:flex; align-items:center; gap:6px; cursor:pointer; margin-top:2px;">
-                <input type="checkbox" id="packOpt" checked style="width:auto;" />
-                إضافة تغليف كامل وكراتين
-              </label>
-              <div class="calc-summary">
-                <span style="color:var(--muted); font-size:0.8rem; font-weight:700;">التقدير المبدئي:</span>
-                <strong id="estPrice" style="font-size:1.18rem; color:#0369a1;">0 ج.م</strong>
-              </div>
-              <div class="calc-note" id="calcBreakdown"></div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <div class="stats-bar" id="statsBar">
-        <div class="container stats-grid">
-          <div><div class="stat-num" data-target="2500" data-prefix="+" data-suffix="+" data-format="comma">0+</div><div class="stat-lbl">عملية نقل ناجحة</div></div>
-          <div><div class="stat-num" data-target="9" data-suffix="+" data-duration="1150">0+</div><div class="stat-lbl">سنوات خبرة</div></div>
-          <div><div class="stat-num" data-target="100" data-suffix="%" data-duration="1350">0%</div><div class="stat-lbl">التزام بالمواعيد</div></div>
-          <div><div class="stat-num" data-target="24" data-suffix="/7" data-duration="1200">0/7</div><div class="stat-lbl">دعم ومتابعة</div></div>
-        </div>
-      </div>
-
-      <section id="services">
-        <div class="container">
-          <div class="section-head reveal"><span class="section-tag">خدمات متكاملة</span><h2 class="section-title mask-title"><span>كل ما تحتاجه لنقل آمن</span></h2><p class="section-sub">نغطي جميع مراحل النقل باحترافية دقيقة من الباب للباب.</p></div>
-          <div class="grid-3">
-            <div class="card service tone-cyan glass-sheen reveal"><img class="card-img" src="https://www.packagingfirst.co.uk/wp-content/uploads/2022/12/box-covered-by-bubble-wrap-for-protection.jpg" alt="تغليف أثاث بالبابلز" /><h3>تغليف احترافي</h3><p>بابلز سميك، استرتش صناعي، كراتين مزدوجة، وزوايا حماية للشاشات والرخام والتحف.</p></div>
-            <div class="card service tone-violet glass-sheen reveal"><img class="card-img" src="https://seatup.com/blog/wp-content/uploads/2024/09/woodworking-chair.jpg" alt="نجار يركب أثاثاً خشبياً" /><h3>فك وتركيب</h3><p>نجارون متخصصون لغرف النوم والمطابخ والستائر مع ترقيم دقيق لكل قطعة لضمان التركيب.</p></div>
-            <div class="card service tone-emerald glass-sheen reveal"><img class="card-img" src="https://i0.wp.com/picjumbo.com/wp-content/uploads/white-delivery-van-in-motion-driving-on-highway.jpg?w=2210&quality=70" alt="سيارة نقل مغلقة على الطريق" /><h3>نقل وونش هيدروليكي</h3><p>سيارات مغلقة ومبطنة لحماية العفش من الأتربة والاحتكاك مع ونش للأدوار المرتفعة.</p></div>
-          </div>
-        </div>
-      </section>
-
-      <section id="why" class="alt">
-        <div class="container">
-          <div class="section-head reveal"><span class="section-tag">لماذا SAREE MOVE؟</span><h2 class="section-title mask-title"><span>معايير تضمن لك راحة البال</span></h2></div>
-          <div class="grid-4">
-            <div class="card feat tone-cyan glass-sheen reveal"><div class="feat-icon" style="color:#0891b2;">01</div><h4>ضمان سلامة الأثاث</h4><p>عناية مشددة بالزجاج والأجهزة الحساسة طوال مراحل النقل.</p></div>
-            <div class="card feat tone-amber glass-sheen reveal"><div class="feat-icon" style="color:#d97706;">02</div><h4>أسعار شفافة</h4><p>اتفاق واضح قبل التنفيذ بدون أي رسوم مفاجئة بعد الانتهاء.</p></div>
-            <div class="card feat tone-violet glass-sheen reveal"><div class="feat-icon" style="color:#7c3aed;">03</div><h4>فريق مدرب</h4><p>عمالة منظمة ونجارون ذوو خبرة طويلة في التعامل مع الأثاث.</p></div>
-            <div class="card feat tone-rose glass-sheen reveal"><div class="feat-icon" style="color:#e11d48;">04</div><h4>سرعة في التنفيذ</h4><p>خطة عمل مرتبة تُنجز النقل في أقل وقت وبأعلى جودة.</p></div>
-          </div>
-        </div>
-      </section>
-
-      <section id="how" class="dark-sec">
-        <div class="container">
-          <div class="section-head reveal"><span class="section-tag">خطوات بسيطة</span><h2 class="section-title mask-title"><span>كيف ننفذ عملية النقل؟</span></h2><p class="section-sub">أربع خطوات واضحة لنقل منزلك أو مكتبك بدون أي تعقيد.</p></div>
-          <div class="grid-4">
-            <div class="step-card reveal"><span class="step-num">الخطوة 1</span><h4>احجز عبر واتساب</h4><p>حدد التفاصيل في الحاسبة وأرسل طلبك في ثوانٍ.</p></div>
-            <div class="step-card reveal"><span class="step-num">الخطوة 2</span><h4>تأكيد السعر والموعد</h4><p>نتواصل معك فوراً لتأكيد السعر النهائي وموعد الوصول.</p></div>
-            <div class="step-card reveal"><span class="step-num">الخطوة 3</span><h4>التغليف والفك</h4><p>يصل الفريق بمواد التغليف الكاملة لفك وحماية كل قطعة.</p></div>
-            <div class="step-card reveal"><span class="step-num">الخطوة 4</span><h4>النقل والتركيب</h4><p>نقل آمن وترتيب وتركيب الأثاث في مكانك الجديد.</p></div>
-          </div>
-        </div>
-      </section>
-
-      <section id="gallery" class="alt">
-        <div class="container">
-          <div class="section-head reveal"><span class="section-tag">معرض الأعمال</span><h2 class="section-title mask-title"><span>لقطات من تنفيذاتنا</span></h2></div>
-          <div class="bento-gallery">
-            <div class="gallery-item reveal"><img src="https://www.cardboardboxes.co.uk/wp-content/uploads/2026/02/35.png" alt="كراتين مقواة وشريط لاصق" /><div class="gallery-caption">تعبئة وكراتين مقواة</div></div>
-            <div class="gallery-item reveal"><img src="https://www.packagingfirst.co.uk/wp-content/uploads/2022/12/box-covered-by-bubble-wrap-for-protection.jpg" alt="تغليف بابلز للأثاث" /><div class="gallery-caption">تغليف بابلز متكامل</div></div>
-            <div class="gallery-item reveal"><img src="https://img.magnific.com/free-photo/warehouse-with-boxes-delivery-truck_23-2151998655.jpg?semt=ais_hybrid&w=740&q=80" alt="سيارة شحن داخل مخزن كراتين" /><div class="gallery-caption">سيارات نقل ومخازن</div></div>
-            <div class="gallery-item reveal"><img src="https://rrmachinery.sg/wp-content/uploads/elementor/thumbs/Lifting-steel-beam-at-construction-site-rmpeht52u716k282t0p9f9z5u3pf92wkf8tqnguvpc.webp" alt="ونش رفع معدات" /><div class="gallery-caption">رفع بالونش الهيدروليكي</div></div>
-          </div>
-        </div>
-      </section>
-
-      <section id="packages">
-        <div class="container">
-          <div class="section-head reveal"><span class="section-tag">باقات مرنة</span><h2 class="section-title mask-title"><span>اختر الباقة المناسبة لك</span></h2></div>
-          <div class="grid-3">
-            <div class="card pkg-card tone-blue glass-sheen reveal" data-pkg="نقل فقط" data-pack="false" data-rooms="3200"><h3>نقل فقط</h3><div class="price">اقتصادية</div><ul class="list"><li>سيارة مغلقة مجهزة وسائق</li><li>تحميل وتنزيل العفش</li><li>مناسبة للأثاث المغلف مسبقاً</li></ul><button type="button" class="btn btn-outline-dark pkg-select-btn" style="width:100%">اختيار ومزامنة الباقة</button></div>
-            <div class="card pkg-card tone-violet glass-sheen is-selected-pkg reveal" data-pkg="نقل + تغليف جزئي" data-pack="true" data-rooms="3200"><h3>نقل + تغليف جزئي</h3><div class="price">الأكثر طلباً</div><ul class="list"><li>تغليف الزجاج والشاشات والرفائع</li><li>فك وتركيب الغرف الأساسية</li><li>عمالة منظمة ومدربة</li></ul><button type="button" class="btn btn-violet pkg-select-btn" style="width:100%">اختيار ومزامنة الباقة</button></div>
-            <div class="card pkg-card tone-emerald glass-sheen reveal" data-pkg="شامل (VIP)" data-pack="true" data-rooms="4800"><h3>شامل (VIP)</h3><div class="price">تسليم مفتاح</div><ul class="list"><li>تغليف كامل بكراتين وبابلز</li><li>فك وتركيب كامل + ونش عند الحاجة</li><li>أولوية في المواعيد والمتابعة</li></ul><button type="button" class="btn btn-emerald pkg-select-btn" style="width:100%">اختيار ومزامنة الباقة</button></div>
-          </div>
-        </div>
-      </section>
-
-      <section id="vault" class="dark-sec">
-        <div class="container">
-          <div class="section-head reveal"><span class="section-tag">أرشيف محلي آمن</span><h2 class="section-title mask-title"><span>منطقة حفظ المعلومات والملاحظات</span></h2><p class="section-sub">تُحفظ تلقائياً على متصفحك (طلبات الحجز + ملاحظاتك الخاصة) مع إمكانية البحث والتصدير.</p></div>
-          <div class="vault-layout">
-            <div class="card tone-cyan glass-sheen reveal">
-              <h3 style="font-size:0.98rem; font-weight:900; margin-bottom:8px; color:#0369a1;">إضافة سجل / ملاحظة جديدة</h3>
-              <form id="vaultForm">
-                <div><label for="vTitle">العنوان / اسم العميل</label><input id="vTitle" required placeholder="مثال: حجز أستاذ محمود - التجمع" /></div>
-                <div class="row-2">
-                  <div><label for="vPhone">الموبايل</label><input id="vPhone" placeholder="01xxxxxxxxx" /></div>
-                  <div><label for="vDate">الموعد / التاريخ</label><input id="vDate" type="date" /></div>
-                </div>
-                <div class="row-2">
-                  <div><label for="vFrom">من</label><input id="vFrom" placeholder="مدينة نصر" /></div>
-                  <div><label for="vTo">إلى</label><input id="vTo" placeholder="الشيخ زايد" /></div>
-                </div>
-                <div><label for="vNotes">ملاحظات وتفاصيل</label><textarea id="vNotes" rows="3" placeholder="سعر متفق عليه، عدد كراتين، قطع حساسة..."></textarea></div>
-                <button class="btn btn-aqua" type="submit">حفظ في الأرشيف</button>
-              </form>
-            </div>
-            <div class="card tone-violet glass-sheen reveal">
-              <div class="vault-toolbar">
-                <input id="vaultSearch" placeholder="ابحث بالاسم، المنطقة، أو الملاحظات..." style="max-width:260px;" />
-                <div style="display:flex; gap:6px; flex-wrap:wrap;">
-                  <button type="button" class="btn btn-outline-dark btn-sm" id="exportVault">تصدير JSON</button>
-                  <button type="button" class="btn btn-danger btn-sm" id="clearVault">مسح الكل</button>
-                </div>
-              </div>
-              <div class="vault-list" id="vaultList"></div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="alt">
-        <div class="container">
-          <div class="section-head reveal"><span class="section-tag">آراء عملائنا</span><h2 class="section-title mask-title"><span>ثقة نعتز بها</span></h2></div>
-          <div class="bento-reviews">
-            <div class="card review tone-amber glass-sheen reveal"><div class="stars">★★★★★</div><p>«نقلوا شقتي في التجمع بالكامل في يوم واحد، التغليف كان ممتاز ومافيش ولا قطعة اتخدشت.»</p><div class="review-author">م. كريم عادل — التجمع الخامس</div></div>
-            <div class="card review tone-rose glass-sheen reveal"><div class="stars">★★★★★</div><p>«النجارين فكوا وركبوا المطبخ وغرف النوم بدقة شديدة، والمواعيد مضبوطة جداً.»</p><div class="review-author">أ. سارة حسن — مدينة نصر</div></div>
-            <div class="card review tone-emerald glass-sheen reveal"><div class="stars">★★★★★</div><p>«الونش الهيدروليكي سهّل رفع العفش للدور التاسع بكل أمان وبسعر واضح من الأول.»</p><div class="review-author">د. محمد فؤاد — الشيخ زايد</div></div>
-          </div>
-        </div>
-      </section>
-
-      <section id="faq">
-        <div class="container">
-          <div class="section-head reveal"><span class="section-tag">أسئلة شائعة</span><h2 class="section-title mask-title"><span>إجابات سريعة قبل الحجز</span></h2></div>
-          <div class="faq-wrap">
-            <details class="faq reveal"><summary>هل التغليف يشمل الكراتين والبابلز؟</summary><div class="faq-body"><div><p>نعم، عند اختيار خدمة التغليف الكامل نوفر جميع الكراتين المقواة، رولات البابلز، والاسترتش الصناعي.</p></div></div></details>
-            <details class="faq reveal"><summary>كم يستغرق نقل شقة 3 غرف؟</summary><div class="faq-body"><div><p>عادةً ما بين 5 إلى 8 ساعات شاملة الفك والتغليف والنقل والتركيب حسب الدور والمسافة.</p></div></div></details>
-            <details class="faq reveal"><summary>هل السعر في الحاسبة نهائي؟</summary><div class="faq-body"><div><p>السعر في الحاسبة تقديري مبدئي، ويتم تأكيد السعر النهائي معك بعد مراجعة التفاصيل على واتساب.</p></div></div></details>
-          </div>
-        </div>
-      </section>
-
-      <section id="booking" class="alt">
-        <div class="container">
-          <div class="card tone-blue glass-sheen reveal" style="max-width: 780px; margin: 0 auto;">
-            <div class="section-head" style="margin-bottom: 14px;"><span class="section-tag" style="color:#0284c7;">تواصل سريع</span><h2 class="section-title" style="color:#0f172a;">احجز موعد النقل الآن</h2><p class="section-sub" style="color:var(--muted);">املأ البيانات لتجهيز رسالة واتساب وحفظ نسخة تلقائية في منطقة المحفوظات.</p></div>
-            <form id="bookingForm">
-              <div class="row-2">
-                <div><label for="name">الاسم</label><input id="name" required placeholder="مثال: أحمد محمود" /></div>
-                <div><label for="phone">رقم الموبايل</label><input id="phone" required placeholder="01xxxxxxxxx" /></div>
-              </div>
-              <div class="row-2">
-                <div><label for="fromArea">من منطقة / شارع</label><input id="fromArea" required placeholder="مثال: مدينة نصر - عباس العقاد" /></div>
-                <div><label for="toArea">إلى منطقة / شارع</label><input id="toArea" required placeholder="مثال: التجمع الخامس - النرجس" /></div>
-              </div>
-              <div><label for="notes">ملاحظات إضافية</label><textarea id="notes" rows="2" placeholder="قطع حساسة، موعد مفضل، أو طلبات خاصة..."></textarea></div>
-              <button class="btn btn-violet" type="submit" style="padding:11px;">إرسال الطلب عبر واتساب وحفظه</button>
-            </form>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <footer>
-      <div class="container">
-        SAREE MOVE لنقل وتغليف الأثاث — للتواصل المباشر:
-        <a href="tel:01067159079">01067159079</a> / <a href="tel:01158283025">01158283025</a>
-        — جميع الحقوق محفوظة © 2026
-      </div>
-    </footer>
-  </div>
-
-  <div class="floating-call-wrap" id="floatingCallWrap">
-    <div class="call-menu" role="menu">
-      <a class="call-option" href="tel:01067159079">اتصال 1 <span>01067159079</span></a>
-      <a class="call-option" href="tel:01158283025">اتصال 2 <span>01158283025</span></a>
+  <header>
+    <div class="nav">
+      <a class="brand" href="#">MOHAMED</a>
+      <div class="filters" id="filters"></div>
+      <div class="counter-pill" id="counterPill">120 صورة</div>
     </div>
-    <button type="button" class="floating-call-btn" id="floatingCallBtn" aria-label="اتصال سريع">اتصال</button>
-  </div>
+  </header>
+
+  <main>
+    <section class="hero-banner">
+      <h1>MOHAMED</h1>
+      <p>120 بطاقة بصرية متنوعة في واجهة مصغرة مع خلفية طبيعة تتغير تلقائياً مع النزول.</p>
+    </section>
+    <div id="atlasContainer"></div>
+  </main>
 
   <script>
-    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-    const introEl = document.getElementById("cinematic-intro");
-    const skipBtn = document.getElementById("skipIntro");
-    let introDone = false, tName = null, tAscend = null, tDone = null;
-
-    function startIntroSequence() {
-      if (!introEl || prefersReducedMotion) { completeIntroImmediate(); return; }
-      requestAnimationFrame(() => introEl.classList.add("draw-start"));
-      tName = setTimeout(() => { if (!introDone) introEl.classList.add("show-name"); }, 2350);
-      tAscend = setTimeout(() => {
-        if (introDone) return;
-        introEl.classList.add("ascend");
-        document.body.classList.add("site-revealing");
-      }, 4150);
-      tDone = setTimeout(completeIntroImmediate, 6150);
+    // نجوم المقدمة
+    const starCanvas = document.getElementById("starCanvas");
+    const sctx = starCanvas.getContext("2d");
+    let stars = [];
+    function resizeStars() {
+      starCanvas.width = window.innerWidth;
+      starCanvas.height = window.innerHeight;
+      stars = Array.from({ length: 150 }, () => ({
+        x: Math.random() * starCanvas.width,
+        y: Math.random() * starCanvas.height,
+        r: Math.random() * 1.7 + 0.4,
+        a: Math.random(),
+        s: Math.random() * 0.02 + 0.005
+      }));
     }
-
-    function completeIntroImmediate() {
-      if (introDone) return;
-      introDone = true;
-      clearTimeout(tName); clearTimeout(tAscend); clearTimeout(tDone);
-      if (introEl) introEl.classList.add("done");
-      document.body.classList.remove("intro-active");
-      document.body.classList.add("site-revealing", "site-ready");
-      updateScrollEffects();
-    }
-
-    if (skipBtn) skipBtn.addEventListener("click", completeIntroImmediate);
-    startIntroSequence();
-
-    const deviceToggleBtn = document.getElementById("deviceToggleBtn");
-    let manualDeviceMode = null;
-    function detectDeviceMode() {
-      if (manualDeviceMode) return manualDeviceMode;
-      const isTouch = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
-      const isSmall = window.innerWidth <= 900;
-      const isMobileUA = /Android|iPhone|iPad|iPod|Mobile|Opera Mini|IEMobile/i.test(navigator.userAgent);
-      return (isSmall || (isTouch && isMobileUA)) ? "mobile" : "desktop";
-    }
-    function applyDeviceMode() {
-      const mode = detectDeviceMode();
-      document.documentElement.classList.remove("device-mobile", "device-desktop");
-      document.documentElement.classList.add(mode === "mobile" ? "device-mobile" : "device-desktop");
-      if (deviceToggleBtn) deviceToggleBtn.textContent = (manualDeviceMode ? "يدوي: " : "تلقائي: ") + (mode === "mobile" ? "موبايل" : "PC");
-    }
-    applyDeviceMode(); window.addEventListener("resize", applyDeviceMode, { passive: true });
-    if (deviceToggleBtn) deviceToggleBtn.addEventListener("click", () => { manualDeviceMode = detectDeviceMode() === "mobile" ? "desktop" : "mobile"; applyDeviceMode(); });
-
-    const scrollProgressEl = document.getElementById("scrollProgress"), mainHeaderEl = document.getElementById("mainHeader"), navLinks = Array.from(document.querySelectorAll(".nav-links a[data-nav]")), trackedSections = navLinks.map(a => document.getElementById(a.dataset.nav)).filter(Boolean);
-    let scrollTicking = false;
-    function updateScrollEffects() {
-      const maxScroll = Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
-      if (scrollProgressEl) scrollProgressEl.style.width = Math.min(Math.max((window.scrollY / maxScroll) * 100, 0), 100).toFixed(2) + "%";
-      if (mainHeaderEl) mainHeaderEl.classList.toggle("scrolled", window.scrollY > 24);
-      const marker = window.scrollY + 150; let activeId = "";
-      for (const sec of trackedSections) if (sec.offsetTop <= marker) activeId = sec.id;
-      navLinks.forEach(a => a.classList.toggle("active", a.dataset.nav === activeId));
-      scrollTicking = false;
-    }
-    window.addEventListener("scroll", () => { if (!scrollTicking) { scrollTicking = true; requestAnimationFrame(updateScrollEffects); } }, { passive: true });
-
-    const callWrap = document.getElementById("floatingCallWrap"), callBtn = document.getElementById("floatingCallBtn");
-    callBtn.addEventListener("click", (e) => { e.stopPropagation(); callWrap.classList.toggle("open"); });
-    document.addEventListener("click", (e) => { if (!callWrap.contains(e.target)) callWrap.classList.remove("open"); });
-
-    let pointerX = window.innerWidth * 0.5, pointerY = window.innerHeight * 0.5;
-    window.addEventListener("pointermove", (e) => {
-      pointerX = e.clientX; pointerY = e.clientY;
-      document.documentElement.style.setProperty("--mx", ((pointerX / window.innerWidth) * 100).toFixed(1) + "%");
-      document.documentElement.style.setProperty("--my", ((pointerY / window.innerHeight) * 100).toFixed(1) + "%");
-    }, { passive: true });
-
-    function initHeroWaves() {
-      const canvas = document.getElementById("hero-canvas");
-      if (!canvas || prefersReducedMotion) return;
-      const ctx = canvas.getContext("2d");
-      let w = 0, h = 0, dpr = Math.min(window.devicePixelRatio || 1, 2), t = 0;
-      function resize() { const r = canvas.parentElement.getBoundingClientRect(); w = Math.max(r.width, 1); h = Math.max(r.height, 1); canvas.width = w * dpr; canvas.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
-      resize(); window.addEventListener("resize", resize, { passive: true });
-      const waves = [
-        { amp: 24, len: 0.006, speed: 0.015, y: 0.35, color: "rgba(56, 189, 248, 0.22)" },
-        { amp: 18, len: 0.009, speed: -0.012, y: 0.62, color: "rgba(192, 132, 252, 0.18)" },
-        { amp: 22, len: 0.007, speed: 0.009, y: 0.84, color: "rgba(52, 211, 153, 0.18)" }
-      ];
-      function tick() {
-        t += 1; ctx.clearRect(0, 0, w, h);
-        for (const wave of waves) {
-          ctx.beginPath(); ctx.moveTo(0, h);
-          for (let x = 0; x <= w; x += 14) ctx.lineTo(x, h * wave.y + Math.sin(x * wave.len + t * wave.speed) * wave.amp);
-          ctx.lineTo(w, h); ctx.closePath(); ctx.fillStyle = wave.color; ctx.fill();
-        }
-        requestAnimationFrame(tick);
+    resizeStars();
+    window.addEventListener("resize", resizeStars);
+    function drawStars() {
+      sctx.clearRect(0, 0, starCanvas.width, starCanvas.height);
+      for (const st of stars) {
+        st.a += st.s;
+        const alpha = 0.35 + Math.abs(Math.sin(st.a)) * 0.65;
+        sctx.fillStyle = `rgba(255,255,255,${alpha.toFixed(2)})`;
+        sctx.beginPath();
+        sctx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
+        sctx.fill();
       }
-      tick();
+      requestAnimationFrame(drawStars);
     }
-    initHeroWaves();
+    drawStars();
 
-    function formatStatValue(val, el) {
-      const formatted = el.dataset.format === "comma" ? Math.round(val).toLocaleString("en-US") : String(Math.round(val));
-      return `${el.dataset.prefix || ""}${formatted}${el.dataset.suffix || ""}`;
-    }
-    function runStatCounter(el) {
-      if (el.dataset.counted === "true") return;
-      el.dataset.counted = "true";
-      const target = Number(el.dataset.target) || 0, duration = Number(el.dataset.duration) || 1550;
-      if (prefersReducedMotion) { el.textContent = formatStatValue(target, el); return; }
-      const startTime = performance.now(), easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
-      function step(now) { const p = Math.min((now - startTime) / duration, 1); el.textContent = formatStatValue(target * easeOutCubic(p), el); if (p < 1) requestAnimationFrame(step); }
-      requestAnimationFrame(step);
-    }
-    const statsBarEl = document.getElementById("statsBar"), statEls = Array.from(document.querySelectorAll(".stat-num[data-target]"));
-    if (statsBarEl && statEls.length) {
-      const statsObs = new IntersectionObserver((entries) => { entries.forEach((entry) => { if (entry.isIntersecting) { statEls.forEach((el, i) => setTimeout(() => runStatCounter(el), i * 110)); statsObs.unobserve(entry.target); } }); }, { threshold: 0.25 });
-      statsObs.observe(statsBarEl);
+    const intro = document.getElementById("intro");
+    const skipBtn = document.getElementById("skipBtn");
+    setTimeout(() => intro.classList.add("play"), 120);
+    const hideIntro = () => intro.classList.add("hide");
+    const introTimer = setTimeout(hideIntro, 3600);
+    skipBtn.addEventListener("click", () => { clearTimeout(introTimer); hideIntro(); });
+
+    // مولد صور فنية مضمونة (لا تعتمد على روابط خارجية قد تتعطل)
+    function makeArtworkDataUrl(title, catName, c1, c2, idx) {
+      const c = document.createElement("canvas");
+      c.width = 360;
+      c.height = 360;
+      const ctx = c.getContext("2d");
+      const grad = ctx.createLinearGradient(0, 0, 360, 360);
+      grad.addColorStop(0, c1);
+      grad.addColorStop(1, c2);
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 360, 360);
+
+      // أشكال فنية هندسية/طبيعية مختلفة لكل صورة
+      for (let k = 0; k < 5; k++) {
+        const seed = (idx * 37 + k * 91) % 360;
+        const x = ((idx * 73 + k * 119) % 320) + 20;
+        const y = ((idx * 53 + k * 97) % 320) + 20;
+        const r = 34 + ((seed + k * 19) % 95);
+        ctx.fillStyle = k % 2 === 0 ? "rgba(255,255,255,0.14)" : "rgba(4,7,13,0.22)";
+        ctx.beginPath();
+        ctx.arc(x, y, r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      ctx.strokeStyle = "rgba(255,255,255,0.28)";
+      ctx.lineWidth = 3;
+      ctx.strokeRect(18, 18, 324, 324);
+
+      ctx.fillStyle = "rgba(255,255,255,0.92)";
+      ctx.font = "bold 24px Arial, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText(title.slice(0, 22), 180, 178);
+
+      ctx.fillStyle = "rgba(255,255,255,0.72)";
+      ctx.font = "16px Arial, sans-serif";
+      ctx.fillText(catName, 180, 214);
+      return c.toDataURL("image/jpeg", 0.82);
     }
 
-    document.querySelectorAll(".grid-3, .grid-4, .stats-grid, .bento-gallery, .bento-reviews").forEach((group) => {
-      Array.from(group.children).forEach((child, idx) => {
-        const delayMs = Math.min(idx * 160, 640);
-        if (child.classList.contains("reveal")) child.style.setProperty("--reveal-delay", `${delayMs}ms`);
-        if (child.classList.contains("card") || child.classList.contains("step-card")) child.style.setProperty("--fly-delay", `${delayMs + 140}ms`);
-      });
+    // خلفيات طبيعة مرسومة بـ Canvas تتبدل مع النزول
+    const natureBackdrop = document.getElementById("natureBackdrop");
+    const NATURE_THEMES = [
+      ["#06283d", "#1363df", "#47b5ff"],
+      ["#0b2e13", "#1e5128", "#4e9f3d"],
+      ["#2c1608", "#7c3aed", "#f59e0b"],
+      ["#1a0b2e", "#6d28d9", "#ec4899"],
+      ["#09252e", "#0f766e", "#2dd4bf"]
+    ];
+    const natureLayers = NATURE_THEMES.map((pair, idx) => {
+      const div = document.createElement("div");
+      div.className = "nature-layer" + (idx === 0 ? " active" : "");
+      div.style.backgroundImage = `url(${makeArtworkDataUrl("Nature " + (idx + 1), "Background", pair[0], pair[1], idx + 500)})`;
+      div.style.backgroundSize = "cover";
+      natureBackdrop.appendChild(div);
+      return div;
     });
-    const revealObs = new IntersectionObserver((entries) => { entries.forEach((entry) => { if (entry.isIntersecting) { entry.target.classList.add("visible"); revealObs.unobserve(entry.target); } }); }, { threshold: 0.12, rootMargin: "0px 0px -30px 0px" });
-    document.querySelectorAll(".reveal").forEach((el) => revealObs.observe(el));
 
-    const roomsEl = document.getElementById("rooms"), areaEl = document.getElementById("area"), floorEl = document.getElementById("floor"), liftTypeEl = document.getElementById("liftType"), packOptEl = document.getElementById("packOpt"), estPriceEl = document.getElementById("estPrice"), calcBreakdownEl = document.getElementById("calcBreakdown"), selectedPkgLabelEl = document.getElementById("selectedPkgLabel");
-    let currentPackageName = "نقل + تغليف جزئي", displayedPrice = 0, priceRafId = null;
-    function getSelectedText(el) { return (!el || !el.options || el.selectedIndex < 0) ? "" : el.options[el.selectedIndex].text.trim(); }
-    function animatePriceTo(targetTotal) {
-      if (priceRafId) cancelAnimationFrame(priceRafId);
-      if (prefersReducedMotion) { displayedPrice = targetTotal; estPriceEl.textContent = targetTotal.toLocaleString("ar-EG") + " ج.م"; return; }
-      const start = displayedPrice || targetTotal, startTime = performance.now(), duration = 420, easeOut = (t) => 1 - Math.pow(1 - t, 3);
-      function frame(now) { const p = Math.min((now - startTime) / duration, 1); estPriceEl.textContent = Math.round(start + (targetTotal - start) * easeOut(p)).toLocaleString("ar-EG") + " ج.م"; if (p < 1) priceRafId = requestAnimationFrame(frame); else { displayedPrice = targetTotal; estPriceEl.textContent = targetTotal.toLocaleString("ar-EG") + " ج.م"; } }
-      priceRafId = requestAnimationFrame(frame);
-    }
-    function updateEstimate() {
-      const base = Number(roomsEl.value) || 0, areaFee = Number(areaEl.value) || 0, floor = Number(floorEl.value) || 0, liftType = liftTypeEl.value, packing = packOptEl.checked ? 1000 : 0;
-      let liftFee = 0, liftNote = "أسانسير متاح (بدون رسوم رفع)";
-      if (liftType === "stairs" && floor > 1) { liftFee = (floor - 1) * 200; liftNote = "سلم يدوي: " + liftFee.toLocaleString("ar-EG") + " ج.م"; }
-      else if (liftType === "winch") { liftFee = 1200 + (floor > 4 ? (floor - 4) * 150 : 0); liftNote = "ونش هيدروليكي: " + liftFee.toLocaleString("ar-EG") + " ج.م"; }
-      animatePriceTo(base + areaFee + liftFee + packing);
-      calcBreakdownEl.textContent = "باقة: " + currentPackageName + " | أساسي: " + base.toLocaleString("ar-EG") + " | منطقة: " + areaFee.toLocaleString("ar-EG") + " | " + liftNote + " | تغليف: " + packing.toLocaleString("ar-EG");
-    }
-    [roomsEl, areaEl, floorEl, liftTypeEl, packOptEl].forEach(el => el && el.addEventListener("change", updateEstimate));
-    updateEstimate();
+    const CATEGORIES = [
+      { id: "world", name: "حول العالم", accent: "#38bdf8", tint: "rgba(7, 22, 42, 0.76)", items: ["طوكيو ليلاً", "سانتوريني", "باريس", "البتراء", "ماتشو بيتشو", "أيسلندا", "البندقية", "كيوتو", "نيويورك", "الصحراء الكبرى", "الألب", "ريو دي جانيرو"] },
+      { id: "life", name: "لحظات الحياة", accent: "#f472b6", tint: "rgba(33, 12, 32, 0.76)", items: ["قهوة الصباح", "غروب البحر", "فوانيس السوق", "مطر النافذة", "جولة دراجة", "مائدة العائلة", "نافذة القطار", "مخبز حرفي", "سطح ليلي", "دفتر ومكتب", "متجر زهور", "درج مكتبة"] },
+      { id: "books", name: "الكتب والمعرفة", accent: "#fbbf24", tint: "rgba(36, 24, 8, 0.78)", items: ["مكتبة عتيقة", "صفحات مفتوحة", "رفوف الكتب", "مخطوطات", "مصباح القراءة", "كرة أرضية", "قلم حبر", "قاعة علم", "لفائف قديمة", "شعر وقهوة", "أرشيف ورق", "قراءة هادئة"] },
+      { id: "animals", name: "عالم الحيوان", accent: "#34d399", tint: "rgba(8, 32, 26, 0.76)", items: ["أسد السافانا", "باندا حمراء", "ثعلب قطبي", "سلحفاة بحر", "بومة الغابة", "قطيع أفيال", "طائر طنان", "ذئب الجبل", "حوت الأعماق", "حرباء", "فلامنجو", "حصان المرج"] },
+      { id: "space", name: "الفضاء والنجوم", accent: "#a78bfa", tint: "rgba(18, 10, 40, 0.8)", items: ["سديم كوني", "حلقات زحل", "درب التبانة", "رائد فضاء", "فوهات القمر", "مستعر أعظم", "شفق من الفضاء", "كسوف الشمس", "مذنب", "مرصد فلكي", "سطح المريخ", "عناقيد نجمية"] },
+      { id: "art", name: "الفنون والعمارة", accent: "#fb7185", tint: "rgba(42, 12, 24, 0.76)", items: ["لوحة زيتية", "نحت رخامي", "زجاج ملون", "متحف حديث", "خزف يدوي", "أوريجامي", "فسيفساء", "جدارية فنية", "كمان", "مسرح", "معرض صور", "ألوان مائية"] },
+      { id: "nature", name: "الطبيعة والطقس", accent: "#4ade80", tint: "rgba(7, 30, 18, 0.76)", items: ["شلال استوائي", "أزهار الربيع", "طريق الخريف", "عاصفة برق", "شعاب مرجانية", "غابة خيزران", "شروق الوادي", "كهف جليدي", "حقول لافندر", "بركان", "صنوبر ضبابي", "بركة لوتس"] },
+      { id: "tech", name: "التقنية والمستقبل", accent: "#22d3ee", tint: "rgba(6, 26, 38, 0.78)", items: ["خوادم مضيئة", "مختبر روبوتات", "لوحة دوائر", "واقع افتراضي", "تصوير درون", "ألياف ضوئية", "طباعة 3D", "إطلاق صاروخ", "سيارة كهربائية", "حاسوب كمي", "عدسة كاميرا", "استوديو نيون"] },
+      { id: "food", name: "الثقافة والمذاق", accent: "#f59e0b", tint: "rgba(38, 20, 8, 0.78)", items: ["رامن ساخن", "بيتزا نابولي", "سوق توابل", "شاي ماتشا", "كرواسون", "سوشي", "مقبلات متوسطية", "شوكولاتة", "فواكه طازجة", "مشويات", "جيلاتو", "شاي تركي"] },
+      { id: "sports", name: "الحركة والرياضة", accent: "#60a5fa", tint: "rgba(10, 22, 46, 0.78)", items: ["عدّاء ماراثون", "ركوب الأمواج", "تسلق صخور", "كرة سلة", "تزلج جليدي", "تنس", "دراجات هوائية", "رماية", "تزلج غروب", "تجديف", "ملاكمة", "سباحة"] }
+    ];
 
-    const pkgCards = Array.from(document.querySelectorAll(".pkg-card[data-pkg]"));
-    pkgCards.forEach(card => {
-      const btn = card.querySelector(".pkg-select-btn");
+    const SHAPES = ["shape-square", "shape-rect", "shape-portrait", "shape-circle", "shape-pill", "shape-arch", "shape-tilt"];
+    const FONTS = ["", "font-serif-italic", "font-tech", "font-ibm"];
+    const PALETTE = [
+      ["#38bdf8", "#0284c7"],
+      ["#f472b6", "#9333ea"],
+      ["#34d399", "#0f766e"],
+      ["#fbbf24", "#ea580c"],
+      ["#a78bfa", "#4338ca"],
+      ["#fb7185", "#be123c"],
+      ["#22d3ee", "#0369a1"],
+      ["#60a5fa", "#1d4ed8"]
+    ];
+
+    const filtersEl = document.getElementById("filters");
+    const atlasEl = document.getElementById("atlasContainer");
+    const counterPill = document.getElementById("counterPill");
+
+    let totalCount = 0;
+    const allBtn = document.createElement("button");
+    allBtn.className = "filter-btn active";
+    allBtn.textContent = "الكل";
+    allBtn.dataset.cat = "all";
+    filtersEl.appendChild(allBtn);
+
+    CATEGORIES.forEach((cat, cIdx) => {
+      const btn = document.createElement("button");
+      btn.className = "filter-btn";
+      btn.textContent = cat.name;
+      btn.dataset.cat = cat.id;
+      filtersEl.appendChild(btn);
+
+      const sec = document.createElement("section");
+      sec.className = "category-section";
+      sec.dataset.cat = cat.id;
+      sec.dataset.accent = cat.accent;
+      sec.dataset.tint = cat.tint;
+      sec.dataset.bgIndex = cIdx % natureLayers.length;
+
+      sec.innerHTML = `<div class="category-head"><h2>${cat.name}</h2><span>${cat.items.length} صور</span></div><div class="atlas-grid"></div>`;
+      const grid = sec.querySelector(".atlas-grid");
+
+      cat.items.forEach((title, i) => {
+        const globalIdx = totalCount++;
+        const shape = SHAPES[(globalIdx + cIdx) % SHAPES.length];
+        const fontCls = FONTS[globalIdx % FONTS.length];
+        const pair = PALETTE[(globalIdx + cIdx) % PALETTE.length];
+        const imgUrl = makeArtworkDataUrl(title, cat.name, pair[0], pair[1], globalIdx);
+
+        const tile = document.createElement("article");
+        tile.className = `tile ${shape} ${fontCls}`;
+        tile.style.setProperty("--tile-color", pair[0]);
+        tile.innerHTML = `
+          <div class="frame">
+            <img src="${imgUrl}" alt="${title}" loading="lazy" decoding="async" />
+          </div>
+          <div class="tile-title">${title}</div>
+          <div class="tile-desc">${cat.name} • ${shape.replace("shape-", "")}</div>
+        `;
+        grid.appendChild(tile);
+      });
+
+      atlasEl.appendChild(sec);
+    });
+
+    counterPill.textContent = `${totalCount} صورة`;
+
+    filtersEl.addEventListener("click", (e) => {
+      const btn = e.target.closest(".filter-btn");
       if (!btn) return;
-      btn.addEventListener("click", () => {
-        currentPackageName = card.dataset.pkg || "نقل + تغليف جزئي";
-        if (selectedPkgLabelEl) selectedPkgLabelEl.textContent = currentPackageName;
-        if (card.dataset.pack !== undefined) packOptEl.checked = card.dataset.pack === "true";
-        if (card.dataset.rooms) roomsEl.value = card.dataset.rooms;
-        pkgCards.forEach(c => c.classList.remove("is-selected-pkg")); card.classList.add("is-selected-pkg");
-        updateEstimate(); document.getElementById("booking").scrollIntoView({ behavior: "smooth" });
+      filtersEl.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      const target = btn.dataset.cat;
+      let visible = 0;
+      document.querySelectorAll(".category-section").forEach(sec => {
+        const show = target === "all" || sec.dataset.cat === target;
+        sec.style.display = show ? "" : "none";
+        if (show) visible += sec.querySelectorAll(".tile").length;
       });
+      counterPill.textContent = `${visible} صورة`;
     });
 
-    const VAULT_KEY = "saree_move_vault_v1", vaultListEl = document.getElementById("vaultList"), vaultSearchEl = document.getElementById("vaultSearch");
-    function loadVault() { try { return JSON.parse(localStorage.getItem(VAULT_KEY) || "[]"); } catch { return []; } }
-    function saveVault(items) { localStorage.setItem(VAULT_KEY, JSON.stringify(items)); }
-    function escapeHtml(str) { return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
-    function addVaultRecord(record) { const items = loadVault(); items.unshift({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), createdAt: new Date().toLocaleString("ar-EG"), ...record }); saveVault(items); renderVault(); }
-    function renderVault() {
-      const q = (vaultSearchEl.value || "").trim().toLowerCase();
-      const items = loadVault().filter(item => [item.title, item.phone, item.from, item.to, item.notes, item.price, item.tag].join(" ").toLowerCase().includes(q));
-      if (!items.length) { vaultListEl.innerHTML = '<div class="vault-empty">لا توجد سجلات محفوظة بعد.</div>'; return; }
-      vaultListEl.innerHTML = items.map(item => `
-        <div class="vault-item" data-id="${escapeHtml(item.id)}">
-          <div class="vault-top"><span class="vault-name">${escapeHtml(item.title)}</span><span class="vault-tag">${escapeHtml(item.tag || "ملاحظة")}${item.price ? " • " + escapeHtml(item.price) : ""}</span></div>
-          <div class="vault-meta">${item.phone ? "موبايل: " + escapeHtml(item.phone) + " | " : ""}${item.date ? "موعد: " + escapeHtml(item.date) + " | " : ""}${(item.from || item.to) ? escapeHtml(item.from || "-") + " ← " + escapeHtml(item.to || "-") + " | " : ""}حُفظ: ${escapeHtml(item.createdAt)}</div>
-          ${item.notes ? `<div style="font-size:0.8rem; color:var(--ink); margin-bottom:6px;">${escapeHtml(item.notes)}</div>` : ""}
-          <div class="vault-actions"><button type="button" class="btn btn-outline-dark btn-sm" data-action="fill">نقل للحجز</button><button type="button" class="btn btn-danger btn-sm" data-action="delete">حذف</button></div>
-        </div>
-      `).join("");
-    }
-    document.getElementById("vaultForm").addEventListener("submit", function (e) { e.preventDefault(); addVaultRecord({ title: document.getElementById("vTitle").value.trim(), phone: document.getElementById("vPhone").value.trim(), date: document.getElementById("vDate").value, from: document.getElementById("vFrom").value.trim(), to: document.getElementById("vTo").value.trim(), notes: document.getElementById("vNotes").value.trim(), price: estPriceEl.textContent, tag: "يدوي" }); this.reset(); });
-    vaultListEl.addEventListener("click", function (e) {
-      const btn = e.target.closest("button[data-action]"); if (!btn) return;
-      const id = btn.closest(".vault-item")?.dataset.id, items = loadVault(), target = items.find(i => i.id === id);
-      if (!target) return;
-      if (btn.dataset.action === "delete") { saveVault(items.filter(i => i.id !== id)); renderVault(); }
-      else if (btn.dataset.action === "fill") { document.getElementById("name").value = target.title || ""; document.getElementById("phone").value = target.phone || ""; document.getElementById("fromArea").value = target.from || ""; document.getElementById("toArea").value = target.to || ""; document.getElementById("notes").value = target.notes || ""; document.getElementById("booking").scrollIntoView({ behavior: "smooth" }); }
-    });
-    vaultSearchEl.addEventListener("input", renderVault);
-    document.getElementById("exportVault").addEventListener("click", function () { const url = URL.createObjectURL(new Blob([JSON.stringify(loadVault(), null, 2)], { type: "application/json" })); const a = document.createElement("a"); a.href = url; a.download = "saree-move-vault.json"; a.click(); URL.revokeObjectURL(url); });
-    document.getElementById("clearVault").addEventListener("click", function () { if (loadVault().length && confirm("هل أنت متأكد من مسح كل السجلات المحفوظة؟")) { saveVault([]); renderVault(); } });
-    renderVault();
-
-    document.getElementById("bookingForm").addEventListener("submit", function (e) {
-      e.preventDefault();
-      const waNumber = "201067159079", name = document.getElementById("name").value.trim(), phone = document.getElementById("phone").value.trim(), fromArea = document.getElementById("fromArea").value.trim(), toArea = document.getElementById("toArea").value.trim(), notes = document.getElementById("notes").value.trim();
-      addVaultRecord({ title: name, phone, from: fromArea, to: toArea, notes: ["الباقة: " + currentPackageName, getSelectedText(roomsEl), getSelectedText(areaEl), getSelectedText(floorEl), getSelectedText(liftTypeEl), packOptEl.checked ? "تغليف كامل" : "بدون تغليف كامل", notes].filter(Boolean).join(" • "), price: estPriceEl.textContent, tag: "طلب واتساب" });
-      const lines = ["طلب نقل وتغليف أثاث:", "الباقة: " + currentPackageName, "الاسم: " + name, "الموبايل: " + phone, "المحافظة/المنطقة: " + getSelectedText(areaEl), "حجم العفش: " + getSelectedText(roomsEl), "الدور: " + getSelectedText(floorEl), "طريقة الرفع: " + getSelectedText(liftTypeEl), "تغليف كامل: " + (packOptEl.checked ? "نعم" : "لا"), "من: " + fromArea, "إلى: " + toArea, "التقدير المبدئي: " + estPriceEl.textContent, "ملاحظات: " + (notes || "لا يوجد")];
-      window.open("https://wa.me/" + waNumber + "?text=" + encodeURIComponent(lines.join("\n")), "_blank");
-    });
+    const sections = Array.from(document.querySelectorAll(".category-section"));
+    const bgObs = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const sec = entry.target;
+        const bgIdx = Number(sec.dataset.bgIndex || 0);
+        natureLayers.forEach((layer, idx) => layer.classList.toggle("active", idx === bgIdx));
+        document.documentElement.style.setProperty("--accent-1", sec.dataset.accent || "#38bdf8");
+        document.documentElement.style.setProperty("--bg-tint", sec.dataset.tint || "rgba(6, 12, 24, 0.76)");
+      });
+    }, { threshold: 0.2 });
+    sections.forEach(sec => bgObs.observe(sec));
   </script>
 </body>
 </html>
