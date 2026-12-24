@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mohamed Attia — Full-Stack Developer</title>
+
+  <!-- Fonts: Wide Geometric Display + Clean UI Body -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700&family=Unbounded:wght@500;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- External Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Background Grid & Ambient Radial Glows -->
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-top" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-mid" aria-hidden="true"></div>
+
+  <!-- Floating Right-Edge Scroll Progress Orb -->
+  <button id="scrollOrb" class="scroll-orb" type="button" aria-label="Scroll to top">
+    <svg class="orb-ring" viewBox="0 0 60 60">
+      <circle class="orb-ring-bg" cx="30" cy="30" r="26" />
+      <circle id="orbProgress" class="orb-ring-fill" cx="30" cy="30" r="26" />
+    </svg>
+    <span class="orb-core"><i class="fa-solid fa-arrow-up"></i></span>
+  </button>
+
+  <!-- INTRO / PRELOADER ANIMATION (MOHAMED ATTIA) -->
+  <div id="preloader" class="preloader" aria-hidden="false">
+    <div class="preloader-grid"></div>
+    <div class="preloader-glow"></div>
+    <div class="preloader-inner">
+      <svg class="preloader-emblem name-emblem" viewBox="0 0 420 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="introOrange" x1="0" y1="0" x2="420" y2="120" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#ffb347" />
+            <stop offset="50%" stop-color="#ff6a00" />
+            <stop offset="100%" stop-color="#ff2e00" />
+          </linearGradient>
+          <filter id="neonGlow" x="-20%" y="-40%" width="140%" height="180%">
+            <feGaussianBlur stdDeviation="4" result="blur" />
+            <feMerge>
+              <feMergeNode in="blur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+        </defs>
+        <!-- Top Crescent Visor Arc -->
+        <path class="draw-arc-wide" d="M70 36 C150 6, 270 6, 350 36" stroke="url(#introOrange)" stroke-width="4" stroke-linecap="round" filter="url(#neonGlow)" />
+        <!-- Animated Name Wordmark -->
+        <text x="210" y="74" text-anchor="middle" class="draw-name-text" font-family="Unbounded, sans-serif" font-weight="900" font-size="30" letter-spacing="2" fill="url(#introOrange)" stroke="url(#introOrange)" stroke-width="1" filter="url(#neonGlow)">
+          MOHAMED
+        </text>
+        <text x="210" y="104" text-anchor="middle" class="draw-sub-text" font-family="Unbounded, sans-serif" font-weight="600" font-size="16" letter-spacing="9" fill="#ffffff">
+          ATTIA
+        </text>
+      </svg>
+      <div class="preloader-bar">
+        <div class="preloader-bar-fill"></div>
+      </div>
+      <span class="preloader-tag">INITIALIZING SYSTEM</span>
+    </div>
+  </div>
+
+  <!-- FLOATING PILL NAVBAR -->
+  <header class="nav-wrapper">
+    <nav class="navbar" aria-label="Primary Navigation">
+      <a href="#home" class="nav-logo name-nav-logo" aria-label="Mohamed Attia Home">
+        <span>M.</span><span class="accent">ATTIA</span>
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home" class="active" data-i18n="navHome">Home</a></li>
+        <li><a href="#about" data-i18n="navAbout">About</a></li>
+        <li><a href="#services" data-i18n="navServices">Services</a></li>
+        <li><a href="#projects" data-i18n="navProjects">Projects</a></li>
+        <li><a href="#skills" data-i18n="navSkills">Skills</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button id="langToggle" class="lang-pill" type="button" aria-label="Toggle language">
+          <span class="lang-dot"></span>
+          <span id="langLabel">EN</span>
+        </button>
+        <button id="menuToggle" class="menu-toggle" type="button" aria-label="Menu">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- 1. HERO SECTION -->
+    <section id="home" class="hero container">
+      <div class="hero-left reveal-blur">
+        <p class="hero-hi" data-i18n="heroHi">Hi I am</p>
+        <h1 class="hero-name">Mohamed Attia</h1>
+        <div class="hero-type-wrap">
+          <span id="typewriter" class="hero-type"></span><span class="cursor">|</span>
+        </div>
+
+        <div class="hero-socials">
+          <a href="https://wa.me/201067159079" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+          <a href="https://linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a href="https://github.com/" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+          <a href="https://instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        </div>
+
+        <div class="hero-ctas">
+          <a href="#contact" class="btn-gradient" data-i18n="hireMe">Hire Me</a>
+          <button id="downloadCvBtn" type="button" class="btn-outline" data-i18n="downloadCv">Download CV</button>
+        </div>
+      </div>
+
+      <div class="hero-right reveal-blur">
+        <div class="portrait-frame">
+          <div class="portrait-offset-border"></div>
+          <div class="portrait-card">
+            <img src="profile.png" alt="Mohamed Attia" />
+          </div>
+          <div class="hero-badge">
+            <span class="badge-icon">&lt;/&gt;</span>
+            <span>Full-Stack Engineer</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. ABOUT ME -->
+    <section id="about" class="section container">
+      <h2 class="section-heading reveal-blur" data-i18n="aboutTitle">About Me</h2>
+
+      <div class="about-grid">
+        <div class="about-content reveal-blur">
+          <p class="about-text" data-i18n="aboutP1">
+            I am a Front-End Developer specialized in React.js, Next.js and modern web technologies, passionate about creating high-performance, scalable and visually engaging web applications.
+          </p>
+          <p class="about-text" data-i18n="aboutP2">
+            Combining strong technical skills with analytical thinking, adaptability, and effective communication, I bring clarity and momentum to every team and environment.
+          </p>
+          <p class="about-text" data-i18n="aboutP3">
+            My focus is building intuitive user experiences, writing clean maintainable code and continuously improving my skills to deliver modern digital solutions with real business value.
+          </p>
+
+          <div class="highlights-grid">
+            <div class="highlight-card">
+              <i class="fa-solid fa-code"></i>
+              <h3>React &amp; Next.js</h3>
+              <p data-i18n="hl1">Modern Front-End Development</p>
+            </div>
+            <div class="highlight-card">
+              <i class="fa-solid fa-mobile-screen-button"></i>
+              <h3>Responsive UI</h3>
+              <p data-i18n="hl2">Mobile First Design Approach</p>
+            </div>
+            <div class="highlight-card">
+              <i class="fa-solid fa-globe"></i>
+              <h3>Languages</h3>
+              <p data-i18n="hl3">Arabic • English</p>
+            </div>
+            <div class="highlight-card">
+              <i class="fa-solid fa-circle-check"></i>
+              <h3>Available</h3>
+              <p data-i18n="hl4">Open For Opportunities</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="about-visual reveal-blur">
+          <div class="portrait-card about-portrait">
+            <img src="profile.png" alt="Mohamed Attia" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. INTERACTIVE DIVIDER -->
+    <div class="container">
+      <div class="scroll-divider reveal-blur">
+        <div class="mouse-icon">
+          <span class="mouse-wheel"></span>
+        </div>
+        <span>SCROLL TO PLAY</span>
+      </div>
+    </div>
+
+    <!-- 4. SCROLL-DRIVEN STORYTELLING SEQUENCE -->
+    <section class="story-section container">
+      <!-- Beat 1 -->
+      <div class="story-block reveal-blur">
+        <span class="eyebrow">MORE THAN WEBSITES</span>
+        <h2 class="story-title">
+          I DON'T JUST<br />
+          <span class="accent arc-underline">BUILD.</span>
+        </h2>
+        <p class="story-desc">
+          I design digital experiences that become useful products, connected workflows, and systems that actually move a business forward.
+        </p>
+      </div>
+
+      <!-- Beat 2 -->
+      <div class="story-block reveal-blur">
+        <span class="eyebrow">PROCESS / DELIVERY</span>
+        <h2 class="story-title">
+          <span class="peach">IDEAS</span> <span class="accent">&rarr;</span> CODE
+        </h2>
+        <p class="story-desc">
+          I translate business intent into clean architecture, reliable implementation, and production-ready systems. <strong>Every decision has a purpose.</strong>
+        </p>
+        <div class="delivery-line">
+          <div class="delivery-arrow"></div>
+          <div class="delivery-steps">
+            <div class="step-badge">
+              <i class="fa-regular fa-lightbulb"></i>
+              <span>CONCEPT</span>
+            </div>
+            <div class="step-badge">
+              <i class="fa-solid fa-code"></i>
+              <span>BUILD</span>
+            </div>
+            <div class="step-badge">
+              <i class="fa-solid fa-wand-magic-sparkles"></i>
+              <span>SHIP</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Beat 3 -->
+      <div class="story-block reveal-blur">
+        <span class="eyebrow">01 / DIGITAL EXPERIENCE</span>
+        <h2 class="story-title"><span class="arc-underline">WEBSITES</span></h2>
+        <p class="story-desc">
+          Interfaces built to communicate, <strong>convert attention,</strong> and make a product feel as strong as the technology behind it.
+        </p>
+        <div class="mini-icon-row">
+          <span><i class="fa-regular fa-window-maximize"></i></span>
+          <span><i class="fa-solid fa-mobile-screen"></i></span>
+          <span><i class="fa-solid fa-globe"></i></span>
+        </div>
+      </div>
+
+      <!-- Beat 4 -->
+      <div class="story-block reveal-blur">
+        <span class="eyebrow">02 / APPLICATION</span>
+        <h2 class="story-title"><span class="accent">WEB</span> APPS</h2>
+        <p class="story-desc">
+          From dashboards to complex workflows, <strong>every interaction is designed around a real user action.</strong>
+        </p>
+        <div class="check-card">
+          <div class="check-rings">
+            <svg viewBox="0 0 120 120" class="check-svg">
+              <rect x="20" y="20" width="80" height="80" rx="22" stroke="rgba(255,106,0,0.35)" stroke-width="2" fill="rgba(255,106,0,0.06)" />
+              <circle cx="60" cy="60" r="30" stroke="#ff6a00" stroke-width="2.5" fill="rgba(255,106,0,0.12)" />
+              <path class="draw-check" d="M46 61 L56 71 L75 50" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Beat 5 -->
+      <div class="story-block reveal-blur">
+        <span class="eyebrow">03 / SYSTEMS</span>
+        <div class="core-diagram">
+          <div class="core-ring r1"></div>
+          <div class="core-ring r2"></div>
+          <div class="core-ring r3"></div>
+          <div class="core-node">CORE</div>
+          <span class="orbit-dot d1"></span>
+          <span class="orbit-dot d2"></span>
+          <span class="orbit-dot d3"></span>
+          <span class="orbit-dot d4"></span>
+        </div>
+        <h2 class="story-title"><span class="accent">SYSTEMS</span></h2>
+        <p class="story-desc">
+          Websites are only one layer. <strong>I connect interfaces, data, logic, users, and automation into one coherent digital architecture.</strong>
+        </p>
+      </div>
+
+      <!-- Beat 6: CRM Mockup -->
+      <div class="story-block reveal-blur">
+        <div class="crm-card">
+          <div class="crm-head">
+            <div class="crm-title"><span class="accent">CRM</span> MANAGEMENT SYSTEM</div>
+            <div class="crm-status"><span class="status-dot"></span> ONLINE</div>
+          </div>
+          <div class="crm-stats">
+            <div class="crm-stat">
+              <span>USERS</span>
+              <strong>1,248</strong>
+            </div>
+            <div class="crm-stat">
+              <span>LEADS</span>
+              <strong>384</strong>
+            </div>
+            <div class="crm-stat">
+              <span>CONVERSION</span>
+              <strong class="accent">92%</strong>
+            </div>
+          </div>
+          <div class="crm-chart">
+            <svg viewBox="0 0 500 130" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="rgba(255,106,0,0.4)" />
+                  <stop offset="100%" stop-color="rgba(255,106,0,0)" />
+                </linearGradient>
+              </defs>
+              <path d="M0,108 L80,90 L165,98 L250,65 L335,54 L420,30 L500,16 L500,130 L0,130 Z" fill="url(#areaGrad)" />
+              <polyline class="chart-line" points="0,108 80,90 165,98 250,65 335,54 420,30 500,16" fill="none" stroke="#ff6a00" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="80" cy="90" r="4" fill="#ffb347" />
+              <circle cx="165" cy="98" r="4" fill="#ffb347" />
+              <circle cx="250" cy="65" r="4" fill="#ffb347" />
+              <circle cx="335" cy="54" r="4" fill="#ffb347" />
+              <circle cx="420" cy="30" r="4" fill="#ffb347" />
+              <circle cx="500" cy="16" r="5" fill="#fff" />
+            </svg>
+          </div>
+          <div class="crm-foot">Customer activity • Real-time data • Automated workflow</div>
+        </div>
+      </div>
+
+      <!-- Beat 7: Intelligence -->
+      <div class="story-block reveal-blur">
+        <div class="hex-diagram">
+          <svg viewBox="0 0 220 200" class="hex-svg">
+            <polygon points="110,15 190,60 190,140 110,185 30,140 30,60" fill="rgba(255,106,0,0.04)" stroke="rgba(255,106,0,0.5)" stroke-width="1.5" />
+            <circle cx="110" cy="100" r="52" fill="none" stroke="rgba(255,106,0,0.25)" stroke-dasharray="5 5" />
+            <line x1="110" y1="15" x2="110" y2="185" stroke="rgba(255,106,0,0.22)" />
+            <line x1="30" y1="60" x2="190" y2="140" stroke="rgba(255,106,0,0.22)" />
+            <line x1="190" y1="60" x2="30" y2="140" stroke="rgba(255,106,0,0.22)" />
+            <circle cx="110" cy="100" r="14" fill="#ff6a00" />
+            <circle cx="110" cy="15" r="5" fill="#ffb347" />
+            <circle cx="190" cy="60" r="5" fill="#ffb347" />
+            <circle cx="190" cy="140" r="5" fill="#ffb347" />
+            <circle cx="110" cy="185" r="5" fill="#ffb347" />
+            <circle cx="30" cy="140" r="5" fill="#ffb347" />
+            <circle cx="30" cy="60" r="5" fill="#ffb347" />
+          </svg>
+        </div>
+        <span class="eyebrow">INTELLIGENCE</span>
+        <h2 class="story-title">INTELLIGENCE<br /><span class="accent">IN MOTION.</span></h2>
+        <p class="story-desc">
+          AI becomes useful when it connects to the system around it. <strong>Automation, decision support, intelligent workflows, and real integrations.</strong>
+        </p>
+      </div>
+
+      <!-- Beat 8: Finale -->
+      <div class="story-block finale reveal-blur">
+        <span class="eyebrow">THAT'S WHAT I BUILD</span>
+        <h2 class="finale-title">DIGITAL<br /><span class="accent">SYSTEMS.</span></h2>
+        <p class="finale-stack">WEB APPS • CRM • AI • AUTOMATION</p>
+        <p class="story-desc">
+          Not isolated pages. <strong>Connected experiences.</strong><br />
+          Not just features. <span class="accent"><strong>Complete systems.</strong></span>
+        </p>
+        <a href="#projects" class="finale-arrow" aria-label="Explore projects">&rarr;</a>
+      </div>
+    </section>
+
+    <!-- 5. MY SKILLS -->
+    <section id="skills" class="section container">
+      <h2 class="section-heading reveal-blur" data-i18n="skillsTitle">My Skills</h2>
+      <div id="skillsGrid" class="skills-grid"></div>
+    </section>
+
+    <!-- 6. SERVICES -->
+    <section id="services" class="section container">
+      <h2 class="section-heading reveal-blur" data-i18n="servicesTitle">Services</h2>
+      <div id="servicesGrid" class="services-grid"></div>
+    </section>
+
+    <!-- 7. MY PROJECTS -->
+    <section id="projects" class="section container">
+      <h2 class="section-heading reveal-blur" data-i18n="projectsTitle">My projects</h2>
+      <div id="projectsGrid" class="projects-grid"></div>
+    </section>
+
+    <!-- 8. CERTIFICATES -->
+    <section id="certificates" class="section container">
+      <h2 class="section-heading reveal-blur" data-i18n="certsTitle">Certificates</h2>
+      <div class="certs-grid">
+        <div class="cert-card reveal-blur">
+          <div class="cert-paper">
+            <i class="fa-solid fa-award"></i>
+            <h3>Certificate 01</h3>
+            <p>Full-Stack Diploma — Add Issuer &amp; Date</p>
+          </div>
+        </div>
+        <div class="cert-card reveal-blur">
+          <div class="cert-paper">
+            <i class="fa-solid fa-certificate"></i>
+            <h3>Certificate 02</h3>
+            <p>Web Development Internship — Add Issuer</p>
+          </div>
+        </div>
+        <div class="cert-card reveal-blur">
+          <div class="cert-paper">
+            <i class="fa-solid fa-medal"></i>
+            <h3>Certificate 03</h3>
+            <p>Web Development Program — Add Issuer</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. CONTACT -->
+    <section id="contact" class="section container">
+      <h2 class="section-heading reveal-blur" data-i18n="contactTitle">Let's Work Together</h2>
+      <p class="section-sub reveal-blur" data-i18n="contactSub">
+        Have a project in mind or want to discuss an opportunity? Feel free to reach out through any of the platforms below.
+      </p>
+
+      <div class="contact-grid">
+        <a href="mailto:yourmail@gmail.com" class="contact-card reveal-blur">
+          <i class="fa-solid fa-envelope"></i>
+          <h3>Email</h3>
+          <p>Send me an email anytime.</p>
+        </a>
+        <a href="https://linkedin.com/" target="_blank" rel="noopener noreferrer" class="contact-card reveal-blur">
+          <i class="fa-brands fa-linkedin-in"></i>
+          <h3>LinkedIn</h3>
+          <p>Connect and let's discuss opportunities.</p>
+        </a>
+        <a href="https://github.com/" target="_blank" rel="noopener noreferrer" class="contact-card reveal-blur">
+          <i class="fa-brands fa-github"></i>
+          <h3>GitHub</h3>
+          <p>Explore my projects and code.</p>
+        </a>
+        <a href="https://wa.me/201067159079" target="_blank" rel="noopener noreferrer" class="contact-card reveal-blur">
+          <i class="fa-brands fa-whatsapp"></i>
+          <h3>WhatsApp</h3>
+          <p>01067159079 — Quick chat for projects.</p>
+        </a>
+      </div>
+
+      <div class="contact-cta reveal-blur">
+        <a href="https://wa.me/201067159079" target="_blank" rel="noopener noreferrer" class="btn-gradient btn-lg">Start a Conversation</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- 10. FOOTER (THE LAST FRAME) -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top reveal-blur">
+        <div class="footer-brand">
+          <span class="eyebrow">&mdash; THE LAST FRAME</span>
+          <h2 class="footer-headline">
+            LET'S BUILD<br />
+            <span class="accent">SOMETHING<br />THAT<br />MATTERS.</span>
+          </h2>
+          <p class="footer-desc">
+            Digital experiences should feel clear, intentional, and alive. I build modern interfaces and powerful web solutions that turn ideas into something people can actually experience.
+          </p>
+        </div>
+
+        <div class="footer-cols">
+          <div>
+            <h4>NAVIGATION</h4>
+            <ul>
+              <li><a href="#home">Home &rarr;</a></li>
+              <li><a href="#about">About &rarr;</a></li>
+              <li><a href="#skills">Skills &rarr;</a></li>
+              <li><a href="#services">Services &rarr;</a></li>
+              <li><a href="#projects">Projects &rarr;</a></li>
+              <li><a href="#contact">Contact &rarr;</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>WHAT I BUILD</h4>
+            <ul>
+              <li>Web Experiences</li>
+              <li>Web Applications</li>
+              <li>Digital Systems</li>
+              <li>Interactive Interfaces</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-mid reveal-blur">
+        <span>REACT &middot; NEXT.JS &middot; GSAP &middot; TAILWIND</span>
+        <span>DESIGNED &amp; BUILT BY <strong class="accent">MOHAMED ATTIA</strong></span>
+      </div>
+
+      <div class="footer-bottom reveal-blur">
+        <span class="socials-label">SOCIALS</span>
+        <div class="footer-socials">
+          <a href="https://wa.me/201067159079" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+          <a href="https://linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a href="https://github.com/" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+          <a href="https://instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Project Details Modal -->
+  <div id="projectModal" class="modal-backdrop" hidden>
+    <div class="modal-box">
+      <button id="closeModal" class="modal-close" type="button" aria-label="Close">&times;</button>
+      <div id="modalBanner" class="modal-banner"></div>
+      <div class="modal-body">
+        <h3 id="modalTitle" class="accent"></h3>
+        <p id="modalDesc"></p>
+        <div id="modalBadges" class="project-badges"></div>
+        <div class="modal-links">
+          <a id="modalLive" href="#" target="_blank" rel="noopener noreferrer" class="btn-gradient btn-sm">Live Site <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+          <a id="modalCode" href="#" target="_blank" rel="noopener noreferrer" class="btn-outline btn-sm"><i class="fa-brands fa-github"></i> GitHub</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- External JavaScript -->
+  <script src="script.js"></script>
+</body>
+</html>
